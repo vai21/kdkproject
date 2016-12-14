@@ -1,0 +1,113 @@
+* {
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+.navbar {
+    margin-bottom: 20px;
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -999;
+    background-image: url("/static/themes/images/headertop.png");
+    background-repeat: repeat-x;
+    background-size: 10px 100px;
+    height: 120px;
+}
+
+.logo {
+    margin-top: 25px;
+}
+
+.nav-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.kdk-nav {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 0px;
+    list-style: none;
+    background: rgb(229, 36, 40);
+    border-radius: 5px;
+    display: inline-block;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.kdk-nav li {
+    display: inline;
+}
+
+.kdk-nav .active a {
+    background: rgb(147, 24, 19);
+    padding: 12px;
+}
+
+.kdk-nav a {
+    padding-left: 15px;
+    padding-right: 15px;
+    color: white;
+}
+
+.kdk-nav a:hover {
+    background: rgb(147, 24, 19);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-decoration: none;
+}
+
+.gap {
+    margin-bottom: 30px;
+}
+
+.table tr th {
+    text-align: center;
+    font-size: 13px;
+}
+
+.table a {
+    text-align: center;
+    display: block;
+}
+
+.error {
+    color: rgb(147, 24, 19);
+}
+
+.btn-red {
+    background: #E52428;
+    color: #FFFFFF;
+}
+
+.btn-red:hover {
+    background: rgb(147, 24, 19);
+    color: #FFFFFF;
+}
+
+.btn-blue {
+    background: #245269;
+    color: #FFFFFF;
+
+}
+
+.btn-blue:hover {
+    background: #093247;
+    color: #FFFFFF;
+
+}
+
+.form-group{
+overflow: hidden;
+padding-bottom: 10px;
+}
+label{
+display: block;
+margin: 0px;
+}

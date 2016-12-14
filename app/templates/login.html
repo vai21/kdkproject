@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block css %}
+    {{ super() }}
+    <style type="text/css">
+        .error{
+            color: rgb(147, 24, 19);
+        }
+        .btn-red{
+            background: #E52428;
+            color: #FFFFFF;
+            font-style: italic;
+            font-weight: bold;
+        }
+        .btn-red:hover{
+            background: rgb(147, 24, 19);
+            color: #FFFFFF;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .form-group{
+          overflow: hidden;
+          padding-bottom: 10px;
+        }
+
+        label{
+          display: block;
+          margin: 0px;
+        }
+
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-12">
+            <form action="{{ url_for('index') }}" method="post" class="loginForm">
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label for="username" class="col-sm-2 control-label">Username:</label>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="text" name="username" id="username" class="form-control username" placeholder="Username" />
+                        <label id="username_message" class="error" for="username"></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label for="password" class="col-sm-2 control-label">Password:</label>
+                    </div>
+                    <div class="col-sm-10">
+                        <input type="password" name="password" id="password" class="form-control password" placeholder="password" />
+                        <label id="password_message" class="error" for="password"></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <button type="submit" id="btn" class="btn btn-red">Login</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block js %}
+    <script type="text/javascript" src="/static/themes/js/lib.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if (getparam("messages")){
+                var messages = getparam("messages");
+                $("#username_message").html(messages);
+            }
+
+            $(".loginForm").validate({
+                rules: {
+                    username: {
+                        required : true
+                    },
+                    password: {
+                        required : true
+                    }
+                },
+                messages: {
+                    username: {
+                        required: constants.MESSAGE_USERNAME_MUST_BE_FILLED
+                    },
+                    password: {
+                        required: constants.MESSAGE_PASSWORD_MUST_BE_FILLED
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

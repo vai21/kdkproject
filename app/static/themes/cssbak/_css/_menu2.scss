@@ -1,0 +1,244 @@
+
+#wrapper {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+
+}
+
+#header {
+  //position: relative;
+  width: 100%;
+  height: 200px;
+  background-image: url("../images/header.png");
+  background-repeat: no-repeat;
+  padding: 0;
+  margin-bottom: 90px;
+
+
+}
+
+.menu {
+  width: 1050px;
+  height: auto;
+  float: left;
+  display: inline;
+  padding: 60px 0 0 200px;
+}
+
+.menu ul {
+  height:auto;
+  margin-top:0px;
+ // margin-left: 60px;
+}
+.menu ul li {
+  position: relative;
+  float: left;
+  color: #FFFFFF;
+  margin: 0 0 0 40px;
+  padding: 0;
+  font-family: "arial";
+  font-style: italic;
+  font-size: 20px;
+  list-style: none outside none;
+
+}
+
+//isi
+
+.isi {
+  position: relative;
+  margin: 0 auto;
+  padding: 0 auto;
+  width: 1150px;
+  height: 550px;
+  border: 1px solid #3C3C3B;
+  //background-color: #fff000;
+}
+
+//menu isi kiri
+
+.menu-kiri {
+  width: 420px;
+  height: 200px;
+  margin: 90px 0 0 40px;
+}
+
+.username-user {
+  width: 100px;
+  height: auto;
+  //background-color: #fff000;
+  color: #1C1C1B;
+  font-family: arial;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: bold;
+  margin: 20px;
+  position: absolute;
+}
+
+#form-name {
+  width: 213px;
+  height:30px;
+  position: absolute;
+  background: none;
+  border: 1px solid #1C1C1B;
+  margin: 0 0 0 150px;
+}
+
+.password-user {
+  width: 120px;
+  height: auto;
+  color: #1C1C1B;
+  font-family: arial;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: bold;
+  margin: 90px 20px;
+  position: absolute;
+}
+
+#form-password {
+  width: 213px;
+  height:30px;
+  position: absolute;
+  background: none;
+  border: 1px solid #1C1C1B;
+  margin: 70px 0 0 150px;
+}
+
+//button login
+
+#find {
+  width: 70px;
+  height: 35px;
+  background: #E52428;
+  border: none;
+  margin: 140px 35px 0 0;
+  color: #FFFFFF;
+  font-family: arial;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: bold;
+}
+
+
+//menu isi kanan
+
+.menu-kanan {
+  width: 650px;
+  height: 450px;
+  float: right;
+  margin: 35px 0px 0 0;
+  //background-color: #FFFFFF;
+
+}
+
+.isi-kanan {
+  width: 650px;
+  height: 420px;
+  float: right;
+  //background-color: #FFFFFF;
+  line-height: 3em;
+  overflow: auto;
+  padding: 3px;
+
+}
+
+/*//scroolbar
+
+::-webkit-scrollbar {
+  width: 10px;
+  height:420px;
+  background: #1C1C1B;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+}
+
+
+.isi-kanan ul {
+  height: auto;
+  margin: 0 auto;
+}
+*/
+
+.isi-kanan ul li {
+  list-style: none outside none;
+  font-size: 13px;
+  color: #3C3C3B;
+  font-style: italic;
+  font-family: arial;
+  font-weight: bold;
+  margin: 20px;
+  padding: 0;
+}
+
+input[type=submit] {
+  background: #E52428;
+  color: #FFF;
+  width: 110px;
+  height: 40px;
+  font-family: arial;
+  font-style: italic;
+  font-variant: initial;
+  float: right;
+  margin: 10px 15px 0 0px;
+  border: none;
+}
+
+input[type=submit]:hover {
+  cursor: pointer;
+}
+
+input[type=submit]:active {
+  background: #931813;
+}
+
+//menu bawah
+
+.menu-bawah {
+  width: 250px;
+  height: 40px;
+  float: right;
+  margin: 15px 50px 0 100px;
+  position: relative;
+}
+
+.comment-edit {
+  position: absolute;
+  width: 85px;
+  height: 10px;
+  background-color: #E52428;
+  float:left;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 12px;
+  font-family: arial;
+  font-style: italic;
+  font-weight: bold;
+  padding: 15px;
+}
+
+.menu-bawah a:link{
+  color:#666666;
+  text-decoration: underline;
+}
+
+.button-save {
+  position: absolute;
+  width: 85px;
+  height: 10px;
+  background-color: #E52428;
+  float:right;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 12px;
+  font-family: arial;
+  font-style: italic;
+  font-weight: bold;
+  padding: 15px;
+  margin-left: 150px;
+}

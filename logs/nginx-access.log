@@ -1,0 +1,4 @@
+182.253.32.24 - - [01/Dec/2016:11:29:27 +0700] "GET / HTTP/1.1" 502 584 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36"
+182.253.32.24 - - [01/Dec/2016:11:29:27 +0700] "GET /favicon.ico HTTP/1.1" 502 584 "http://103.43.46.64:8013/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36"
+182.253.32.24 - - [01/Dec/2016:11:44:05 +0700] "GET / HTTP/1.1" 502 584 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36"
+182.253.32.24 - - [01/Dec/2016:11:44:05 +0700] "GET /favicon.ico HTTP/1.1" 502 584 "http://103.43.46.64:8028/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36"

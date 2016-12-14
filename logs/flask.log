@@ -1,0 +1,1536 @@
+2016-11-07 14:16:04,418 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:16:58,529 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:16:59,510 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:16:59,728 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:16:59,963 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:17:44,620 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:19:52,005 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:23:21,014 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:24:20,170 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:24:40,189 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:26:44,454 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:32:17,257 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:33:11,180 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:34:11,150 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:35:41,921 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:35:45,701 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:37:41,489 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:39:10,505 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:39:54,633 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:41:50,509 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:41:51,936 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:43:51,596 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:43:54,732 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:45:34,582 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:50:01,786 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:54:28,948 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:55:39,637 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:56:09,380 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:57:06,224 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:57:36,943 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:57:55,578 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 14:59:39,532 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:00:27,776 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:01:13,935 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:01:39,121 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:02:23,252 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:02:54,607 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:03:50,178 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:04:23,451 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:07:23,339 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:09:51,212 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:11:53,551 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:12:01,512 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:12:01,870 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:12:02,302 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:12:02,500 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:12:02,676 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:12:02,876 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:13:27,756 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:23:48,010 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:25:24,698 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:28:01,436 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:29:33,662 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:31:24,997 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:33:02,852 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:34:52,866 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:36:01,052 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 15:36:27,174 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:02:20,416 - app.accounts.controllers - ERROR - type object 'LogAdmin' has no attribute 'created_at'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 256, in log_view
+    filter(cast(LogAdmin.created_at, Date).between(from_date, to_date)).\
+AttributeError: type object 'LogAdmin' has no attribute 'created_at'
+2016-11-07 19:03:02,797 - app.accounts.controllers - ERROR - type object 'LogAdmin' has no attribute 'created_at'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 256, in log_view
+    filter(cast(LogAdmin.created_at, Date).between(from_date, to_date)).\
+AttributeError: type object 'LogAdmin' has no attribute 'created_at'
+2016-11-07 19:03:40,014 - app.accounts.controllers - ERROR - type object 'LogAdmin' has no attribute 'created_at'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 256, in log_view
+    filter(cast(LogAdmin.created_at, Date).between(from_date, to_date)).\
+AttributeError: type object 'LogAdmin' has no attribute 'created_at'
+2016-11-07 19:32:59,186 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:35:04,334 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:37:26,915 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:40:04,593 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:42:18,355 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:44:46,054 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(asddas2edas) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'asddas2edas', 'created_at': datetime.datetime(2016, 11, 7, 12, 44, 46, 52464), 'updated_at': datetime.datetime(2016, 11, 7, 12, 44, 46, 52512), 'email': u'asd2asdasd@gmail.com', 'address': u'ad asdsdas dsad', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 228, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(asddas2edas) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'asddas2edas', 'created_at': datetime.datetime(2016, 11, 7, 12, 44, 46, 52464), 'updated_at': datetime.datetime(2016, 11, 7, 12, 44, 46, 52512), 'email': u'asd2asdasd@gmail.com', 'address': u'ad asdsdas dsad', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+2016-11-07 19:44:50,246 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(asddas2edas) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'asddas2edas', 'created_at': datetime.datetime(2016, 11, 7, 12, 44, 50, 244509), 'updated_at': datetime.datetime(2016, 11, 7, 12, 44, 50, 244532), 'email': u'asd2asdasd@gmail.com', 'address': u'ad asdsdas dsad', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 228, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(asddas2edas) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'asddas2edas', 'created_at': datetime.datetime(2016, 11, 7, 12, 44, 50, 244509), 'updated_at': datetime.datetime(2016, 11, 7, 12, 44, 50, 244532), 'email': u'asd2asdasd@gmail.com', 'address': u'ad asdsdas dsad', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+2016-11-07 19:45:03,398 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:51:24,822 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 19:52:36,240 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(vanyaviranda) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'vanyaviranda', 'created_at': datetime.datetime(2016, 11, 7, 12, 52, 36, 238248), 'updated_at': datetime.datetime(2016, 11, 7, 12, 52, 36, 238303), 'level_user_id': 1, 'address': u'detik detik', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'fanta@gmail.com'}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 228, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(vanyaviranda) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'vanyaviranda', 'created_at': datetime.datetime(2016, 11, 7, 12, 52, 36, 238248), 'updated_at': datetime.datetime(2016, 11, 7, 12, 52, 36, 238303), 'level_user_id': 1, 'address': u'detik detik', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'fanta@gmail.com'}]
+2016-11-07 19:52:45,940 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 20:00:01,407 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 20:00:48,793 - app.accounts.controllers - ERROR - __init__() got an unexpected keyword argument 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 231, in accounts
+    PixUtil.generate_log(admin.username, username, constants.DESCRIPTION_LOG_USER_CREATED)
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 118, in generate_log
+    log = LogAdmin(description=desc, username=username)
+TypeError: __init__() got an unexpected keyword argument 'username'
+2016-11-07 20:02:27,056 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(monolixas) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'monolixas', 'created_at': datetime.datetime(2016, 11, 7, 13, 2, 27, 54130), 'updated_at': datetime.datetime(2016, 11, 7, 13, 2, 27, 54168), 'level_user_id': 1, 'address': u'huashduahuh', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'pokaksoadk@gmail.com'}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 228, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(monolixas) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'monolixas', 'created_at': datetime.datetime(2016, 11, 7, 13, 2, 27, 54130), 'updated_at': datetime.datetime(2016, 11, 7, 13, 2, 27, 54168), 'level_user_id': 1, 'address': u'huashduahuh', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'pokaksoadk@gmail.com'}]
+2016-11-07 20:02:41,636 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 20:04:44,180 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-07 20:05:21,433 - app.common.util - ERROR - __init__() takes exactly 4 arguments (3 given)
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 119, in generate_log
+    log = LogAdmin(description=desc, username=username)
+TypeError: __init__() takes exactly 4 arguments (3 given)
+2016-11-07 20:06:29,873 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 69, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-08 10:32:21,017 - app.common.util - ERROR - tuple index out of range
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 118, in generate_log
+    desc = "{} {} {}".format(username, description, target=None)
+IndexError: tuple index out of range
+2016-11-08 10:32:46,417 - app.common.util - ERROR - tuple index out of range
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 118, in generate_log
+    desc = "{} {} {}".format(username, description, target=None)
+IndexError: tuple index out of range
+2016-11-08 10:33:30,027 - app.common.util - ERROR - tuple index out of range
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 118, in generate_log
+    desc = "{} {} {}".format(username, description, target=None)
+IndexError: tuple index out of range
+2016-11-08 10:34:32,718 - app.common.util - ERROR - tuple index out of range
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 118, in generate_log
+    desc = "{} {} {}".format(username, description, target=None)
+IndexError: tuple index out of range
+2016-11-08 10:35:26,325 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-08 10:36:04,791 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-08 10:38:44,781 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 68, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-08 10:59:10,501 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 71, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-08 11:07:11,215 - app.accounts.controllers - ERROR - '_AppCtxGlobals' object has no attribute 'user'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    admin = g.user
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/local.py", line 338, in __getattr__
+    return getattr(self._get_current_object(), name)
+AttributeError: '_AppCtxGlobals' object has no attribute 'user'
+2016-11-08 11:09:48,203 - app.accounts.controllers - ERROR - 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    username = session['username']
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/local.py", line 368, in <lambda>
+    __getitem__ = lambda x, i: x._get_current_object()[i]
+KeyError: 'username'
+2016-11-08 11:10:31,509 - app.accounts.controllers - ERROR - 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    username = session['username']
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/local.py", line 368, in <lambda>
+    __getitem__ = lambda x, i: x._get_current_object()[i]
+KeyError: 'username'
+2016-11-08 11:11:21,476 - app.accounts.controllers - ERROR - 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 48, in logout
+    username = session['username']
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/local.py", line 368, in <lambda>
+    __getitem__ = lambda x, i: x._get_current_object()[i]
+KeyError: 'username'
+2016-11-08 11:13:10,033 - app.common.util - ERROR - (psycopg2.ProgrammingError) can't adapt type 'LocalProxy' [SQL: 'INSERT INTO log_admin (username, description, created_at) VALUES (%(username)s, %(description)s, %(created_at)s) RETURNING log_admin.id'] [parameters: {'username': <SecureCookieSession {u'user_id': 5}>, 'created_at': datetime.datetime(2016, 11, 8, 4, 13, 10, 32268), 'description': ' Logout'}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 121, in generate_log
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+ProgrammingError: (psycopg2.ProgrammingError) can't adapt type 'LocalProxy' [SQL: 'INSERT INTO log_admin (username, description, created_at) VALUES (%(username)s, %(description)s, %(created_at)s) RETURNING log_admin.id'] [parameters: {'username': <SecureCookieSession {u'user_id': 5}>, 'created_at': datetime.datetime(2016, 11, 8, 4, 13, 10, 32268), 'description': ' Logout'}]
+2016-11-08 11:14:29,775 - app.common.util - ERROR - (psycopg2.ProgrammingError) can't adapt type 'LocalProxy' [SQL: 'INSERT INTO log_admin (username, description, created_at) VALUES (%(username)s, %(description)s, %(created_at)s) RETURNING log_admin.id'] [parameters: {'username': <SecureCookieSession {u'user_id': 5}>, 'created_at': datetime.datetime(2016, 11, 8, 4, 14, 29, 774231), 'description': ' Logout'}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/common/util.py", line 121, in generate_log
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+ProgrammingError: (psycopg2.ProgrammingError) can't adapt type 'LocalProxy' [SQL: 'INSERT INTO log_admin (username, description, created_at) VALUES (%(username)s, %(description)s, %(created_at)s) RETURNING log_admin.id'] [parameters: {'username': <SecureCookieSession {u'user_id': 5}>, 'created_at': datetime.datetime(2016, 11, 8, 4, 14, 29, 774231), 'description': ' Logout'}]
+2016-11-08 11:19:52,912 - app.accounts.controllers - ERROR - 'BaseQuery' object has no attribute 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 50, in logout
+    PixUtil.generate_log(user.username, constants.DESCRIPTION_LOG_LOGOUT)
+AttributeError: 'BaseQuery' object has no attribute 'username'
+2016-11-08 11:21:12,451 - app.accounts.controllers - ERROR - 'BaseQuery' object has no attribute 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 50, in logout
+    PixUtil.generate_log(user.username, constants.DESCRIPTION_LOG_LOGOUT)
+AttributeError: 'BaseQuery' object has no attribute 'username'
+2016-11-08 11:22:06,500 - app.accounts.controllers - ERROR - filter_by() takes exactly 1 argument (2 given)
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    user = User.query.filter_by(User.id == user_id)
+TypeError: filter_by() takes exactly 1 argument (2 given)
+2016-11-08 11:22:15,906 - app.accounts.controllers - ERROR - filter_by() takes exactly 1 argument (2 given)
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    user = User.query.filter_by(User.id == user_id)
+TypeError: filter_by() takes exactly 1 argument (2 given)
+2016-11-08 11:22:46,740 - app.accounts.controllers - ERROR - 'BaseQuery' object has no attribute 'username'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 50, in logout
+    PixUtil.generate_log(user.username, constants.DESCRIPTION_LOG_LOGOUT)
+AttributeError: 'BaseQuery' object has no attribute 'username'
+2016-11-08 11:46:26,286 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-08 12:24:06,097 - app.guaranty.controllers - ERROR - time data '12-09-2016' does not match format '%d/%m/%Y'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 281, in api_add_guaranty
+    buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
+  File "/usr/lib/python2.7/_strptime.py", line 332, in _strptime
+    (data_string, format))
+ValueError: time data '12-09-2016' does not match format '%d/%m/%Y'
+2016-11-08 12:54:26,075 - app.guaranty.controllers - ERROR - time data '12-09-2016' does not match format '%d/%m/%Y'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 281, in api_add_guaranty
+    buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
+  File "/usr/lib/python2.7/_strptime.py", line 332, in _strptime
+    (data_string, format))
+ValueError: time data '12-09-2016' does not match format '%d/%m/%Y'
+2016-11-08 13:07:40,918 - app.guaranty.controllers - ERROR - time data '12-09-2016' does not match format '%d/%m/%Y'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 282, in api_add_guaranty
+    buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
+  File "/usr/lib/python2.7/_strptime.py", line 332, in _strptime
+    (data_string, format))
+ValueError: time data '12-09-2016' does not match format '%d/%m/%Y'
+2016-11-08 13:37:42,203 - app.guaranty.controllers - ERROR - time data '12-09-2016' does not match format '%d/%m/%Y'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 283, in api_add_guaranty
+    buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
+  File "/usr/lib/python2.7/_strptime.py", line 332, in _strptime
+    (data_string, format))
+ValueError: time data '12-09-2016' does not match format '%d/%m/%Y'
+2016-11-08 13:43:46,239 - app.guaranty.controllers - ERROR - time data '12-09-2016' does not match format '%d/%m/%Y'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 287, in api_add_guaranty
+    buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
+  File "/usr/lib/python2.7/_strptime.py", line 332, in _strptime
+    (data_string, format))
+ValueError: time data '12-09-2016' does not match format '%d/%m/%Y'
+2016-11-08 16:42:34,953 - app.guaranty.controllers - ERROR - 404: Not Found
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 150, in guaranty_view
+    pagination = Guaranty.query.order_by(desc(Guaranty.id)).paginate(page, constants.PAGING_PER_PAGE)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/flask_sqlalchemy/__init__.py", line 433, in paginate
+    abort(404)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/exceptions.py", line 605, in __call__
+    raise self.mapping[code](*args, **kwargs)
+NotFound: 404: Not Found
+2016-11-08 16:42:41,573 - app.guaranty.controllers - ERROR - 404: Not Found
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 150, in guaranty_view
+    pagination = Guaranty.query.order_by(desc(Guaranty.id)).paginate(page, constants.PAGING_PER_PAGE)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/flask_sqlalchemy/__init__.py", line 433, in paginate
+    abort(404)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/exceptions.py", line 605, in __call__
+    raise self.mapping[code](*args, **kwargs)
+NotFound: 404: Not Found
+2016-11-08 16:42:49,661 - app.guaranty.controllers - ERROR - 404: Not Found
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 150, in guaranty_view
+    pagination = Guaranty.query.order_by(desc(Guaranty.id)).paginate(page, constants.PAGING_PER_PAGE)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/flask_sqlalchemy/__init__.py", line 433, in paginate
+    abort(404)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/exceptions.py", line 605, in __call__
+    raise self.mapping[code](*args, **kwargs)
+NotFound: 404: Not Found
+2016-11-08 16:44:45,931 - app.guaranty.controllers - ERROR - 404: Not Found
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 150, in guaranty_view
+    pagination = Guaranty.query.order_by(desc(Guaranty.id)).paginate(page, constants.PAGING_PER_PAGE)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/flask_sqlalchemy/__init__.py", line 433, in paginate
+    abort(404)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/exceptions.py", line 605, in __call__
+    raise self.mapping[code](*args, **kwargs)
+NotFound: 404: Not Found
+2016-11-09 10:45:38,212 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-09 11:35:18,959 - app.guaranty.controllers - ERROR - 'ExcelRequest' object has no attribute 'body'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 225, in api_add_guaranty
+    test = request.body
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/local.py", line 338, in __getattr__
+    return getattr(self._get_current_object(), name)
+AttributeError: 'ExcelRequest' object has no attribute 'body'
+2016-11-09 12:00:21,719 - app.accounts.controllers - ERROR - (psycopg2.DataError) invalid input syntax for integer: "Cahyooku"
+LINE 3: WHERE "user".id = 'Cahyooku' 
+                          ^
+ [SQL: 'SELECT "user".id AS user_id, "user".username AS user_username, "user".email AS user_email, "user".password AS user_password, "user".salt AS user_salt, "user".address AS user_address, "user".level_user_id AS user_level_user_id, "user".created_at AS user_created_at, "user".updated_at AS user_updated_at \nFROM "user" \nWHERE "user".id = %(id_1)s \n LIMIT %(param_1)s'] [parameters: {'id_1': 'Cahyooku', 'param_1': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    user = User.query.filter_by(id=user_id).first()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2444, in first
+    ret = list(self[0:1])
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2280, in __getitem__
+    return list(res)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2515, in __iter__
+    return self._execute_and_instances(context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2530, in _execute_and_instances
+    result = conn.execute(querycontext.statement, self._params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+DataError: (psycopg2.DataError) invalid input syntax for integer: "Cahyooku"
+LINE 3: WHERE "user".id = 'Cahyooku' 
+                          ^
+ [SQL: 'SELECT "user".id AS user_id, "user".username AS user_username, "user".email AS user_email, "user".password AS user_password, "user".salt AS user_salt, "user".address AS user_address, "user".level_user_id AS user_level_user_id, "user".created_at AS user_created_at, "user".updated_at AS user_updated_at \nFROM "user" \nWHERE "user".id = %(id_1)s \n LIMIT %(param_1)s'] [parameters: {'id_1': 'Cahyooku', 'param_1': 1}]
+2016-11-09 12:00:32,117 - app.accounts.controllers - ERROR - (psycopg2.DataError) invalid input syntax for integer: "Cahyooku"
+LINE 3: WHERE "user".id = 'Cahyooku' 
+                          ^
+ [SQL: 'SELECT "user".id AS user_id, "user".username AS user_username, "user".email AS user_email, "user".password AS user_password, "user".salt AS user_salt, "user".address AS user_address, "user".level_user_id AS user_level_user_id, "user".created_at AS user_created_at, "user".updated_at AS user_updated_at \nFROM "user" \nWHERE "user".id = %(id_1)s \n LIMIT %(param_1)s'] [parameters: {'id_1': 'Cahyooku', 'param_1': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    user = User.query.filter_by(id=user_id).first()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2444, in first
+    ret = list(self[0:1])
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2280, in __getitem__
+    return list(res)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2515, in __iter__
+    return self._execute_and_instances(context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2530, in _execute_and_instances
+    result = conn.execute(querycontext.statement, self._params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+DataError: (psycopg2.DataError) invalid input syntax for integer: "Cahyooku"
+LINE 3: WHERE "user".id = 'Cahyooku' 
+                          ^
+ [SQL: 'SELECT "user".id AS user_id, "user".username AS user_username, "user".email AS user_email, "user".password AS user_password, "user".salt AS user_salt, "user".address AS user_address, "user".level_user_id AS user_level_user_id, "user".created_at AS user_created_at, "user".updated_at AS user_updated_at \nFROM "user" \nWHERE "user".id = %(id_1)s \n LIMIT %(param_1)s'] [parameters: {'id_1': 'Cahyooku', 'param_1': 1}]
+2016-11-09 12:00:34,713 - app.accounts.controllers - ERROR - (psycopg2.DataError) invalid input syntax for integer: "Cahyooku"
+LINE 3: WHERE "user".id = 'Cahyooku' 
+                          ^
+ [SQL: 'SELECT "user".id AS user_id, "user".username AS user_username, "user".email AS user_email, "user".password AS user_password, "user".salt AS user_salt, "user".address AS user_address, "user".level_user_id AS user_level_user_id, "user".created_at AS user_created_at, "user".updated_at AS user_updated_at \nFROM "user" \nWHERE "user".id = %(id_1)s \n LIMIT %(param_1)s'] [parameters: {'id_1': 'Cahyooku', 'param_1': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 49, in logout
+    user = User.query.filter_by(id=user_id).first()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2444, in first
+    ret = list(self[0:1])
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2280, in __getitem__
+    return list(res)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2515, in __iter__
+    return self._execute_and_instances(context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/query.py", line 2530, in _execute_and_instances
+    result = conn.execute(querycontext.statement, self._params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+DataError: (psycopg2.DataError) invalid input syntax for integer: "Cahyooku"
+LINE 3: WHERE "user".id = 'Cahyooku' 
+                          ^
+ [SQL: 'SELECT "user".id AS user_id, "user".username AS user_username, "user".email AS user_email, "user".password AS user_password, "user".salt AS user_salt, "user".address AS user_address, "user".level_user_id AS user_level_user_id, "user".created_at AS user_created_at, "user".updated_at AS user_updated_at \nFROM "user" \nWHERE "user".id = %(id_1)s \n LIMIT %(param_1)s'] [parameters: {'id_1': 'Cahyooku', 'param_1': 1}]
+2016-11-09 12:24:03,930 - app.guaranty.controllers - ERROR - '_AppCtxGlobals' object has no attribute 'address'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/guaranty/controllers.py", line 38, in guaranty_search
+    user = g.address
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/werkzeug/local.py", line 338, in __getattr__
+    return getattr(self._get_current_object(), name)
+AttributeError: '_AppCtxGlobals' object has no attribute 'address'
+2016-11-25 17:54:17,214 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 17:54:57,421 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 17:55:50,168 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:04:09,512 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:05:06,550 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:06:02,860 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:06:34,791 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:06:36,305 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:06:36,758 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:06:37,022 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:06:37,406 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:10:15,693 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:21:16,543 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 21, 16, 541789), 'updated_at': datetime.datetime(2016, 11, 25, 11, 21, 16, 541810), 'level_user_id': 1, 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'sambalado@gmail.com'}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 243, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 21, 16, 541789), 'updated_at': datetime.datetime(2016, 11, 25, 11, 21, 16, 541810), 'level_user_id': 1, 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'sambalado@gmail.com'}]
+2016-11-25 18:21:39,576 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:21:58,698 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:23:24,322 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 23, 24, 321030), 'updated_at': datetime.datetime(2016, 11, 25, 11, 23, 24, 321052), 'level_user_id': 1, 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'sambalado@gmail.com'}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 243, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 23, 24, 321030), 'updated_at': datetime.datetime(2016, 11, 25, 11, 23, 24, 321052), 'level_user_id': 1, 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'email': u'sambalado@gmail.com'}]
+2016-11-25 18:23:34,147 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:25:27,756 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 25, 27, 754816), 'updated_at': datetime.datetime(2016, 11, 25, 11, 25, 27, 754852), 'email': u'sambalado@gmail.com', 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 243, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 25, 27, 754816), 'updated_at': datetime.datetime(2016, 11, 25, 11, 25, 27, 754852), 'email': u'sambalado@gmail.com', 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+2016-11-25 18:25:32,222 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:26:08,894 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 26, 8, 893454), 'updated_at': datetime.datetime(2016, 11, 25, 11, 26, 8, 893479), 'email': u'sambalado@gmail.com', 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 243, in accounts
+    db.session.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/maxi/Envs/kdkproject/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(sambalado) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'sambalado', 'created_at': datetime.datetime(2016, 11, 25, 11, 26, 8, 893454), 'updated_at': datetime.datetime(2016, 11, 25, 11, 26, 8, 893479), 'email': u'sambalado@gmail.com', 'address': u'asdads', 'password': '472c48cb59c838b34ce00248c8186a2ede8ece45d4cd507e7385b73b6d7faca3', 'salt': 'WfX8ipxXDA', 'level_user_id': 1}]
+2016-11-25 18:28:42,618 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:30:56,770 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:31:40,249 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:44:26,040 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:44:56,197 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:46:22,984 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:47:05,959 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:48:10,477 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:50:43,747 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:52:34,261 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:53:34,050 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:55:04,969 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 18:55:39,795 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 19:01:56,211 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:15:09,724 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:16:17,866 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:18:05,014 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:18:45,556 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:25:07,284 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:42:45,920 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:43:04,307 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:43:05,740 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-25 20:43:05,902 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:15:40,263 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:01,084 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:04,586 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:18,745 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:24,346 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:25,345 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:25,721 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:16:26,057 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:17:30,347 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:20:01,891 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:20:04,718 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:20:11,293 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:20:24,892 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:54:00,033 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:54:02,532 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:54:42,454 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 10:55:23,154 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:06:37,841 - app.accounts.controllers - ERROR - int() argument must be a string or a number, not 'User'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+TypeError: int() argument must be a string or a number, not 'User'
+2016-11-29 11:06:52,383 - app.accounts.controllers - ERROR - int() argument must be a string or a number, not 'User'
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+TypeError: int() argument must be a string or a number, not 'User'
+2016-11-29 11:31:56,860 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:32:16,228 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:32:29,229 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:34:18,899 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:37:55,836 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:39:19,466 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:40:50,999 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:43:37,609 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-29 11:43:54,657 - app.accounts.controllers - ERROR - invalid literal for int() with base 10: ''
+Traceback (most recent call last):
+  File "/home/maxi/Projects/kdkproject/app/accounts/controllers.py", line 78, in check_username
+    accountid = int(accountid)
+ValueError: invalid literal for int() with base 10: ''
+2016-11-30 17:04:24,899 - app.accounts.controllers - ERROR - (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(testing20) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'testing20', 'created_at': datetime.datetime(2016, 11, 30, 10, 4, 24, 897992), 'updated_at': datetime.datetime(2016, 11, 30, 10, 4, 24, 897999), 'level_user_id': 2, 'address': u'test', 'password': '017b923e6f1271896a86ac9b5739de5f4d6ae34cf7118f3421e39bfc9ff3bfa9', 'salt': 'WfX8ipxXDA', 'email': u'testing20@gmail.com'}]
+Traceback (most recent call last):
+  File "/home/yong_admin/kdkproject/app/accounts/controllers.py", line 274, in accounts
+    db.session.commit()
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/scoping.py", line 150, in do
+    return getattr(self.registry(), name)(*args, **kwargs)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 790, in commit
+    self.transaction.commit()
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 392, in commit
+    self._prepare_impl()
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 372, in _prepare_impl
+    self.session.flush()
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2004, in flush
+    self._flush(objects)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2122, in _flush
+    transaction.rollback(_capture_exception=True)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/util/langhelpers.py", line 60, in __exit__
+    compat.reraise(exc_type, exc_value, exc_tb)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/session.py", line 2086, in _flush
+    flush_context.execute()
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 373, in execute
+    rec.execute(self)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/unitofwork.py", line 532, in execute
+    uow
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 174, in save_obj
+    mapper, table, insert)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/orm/persistence.py", line 761, in _emit_insert_statements
+    execute(statement, params)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 914, in execute
+    return meth(self, multiparams, params)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/sql/elements.py", line 323, in _execute_on_connection
+    return connection._execute_clauseelement(self, multiparams, params)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1010, in _execute_clauseelement
+    compiled_sql, distilled_params
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1146, in _execute_context
+    context)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1339, in _handle_dbapi_exception
+    exc_info
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/util/compat.py", line 199, in raise_from_cause
+    reraise(type(exception), exception, tb=exc_tb)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/engine/base.py", line 1139, in _execute_context
+    context)
+  File "/home/yong_admin/kdkproject_env/local/lib/python2.7/site-packages/sqlalchemy/engine/default.py", line 442, in do_execute
+    cursor.execute(statement, parameters)
+IntegrityError: (psycopg2.IntegrityError) duplicate key value violates unique constraint "user_username_key"
+DETAIL:  Key (username)=(testing20) already exists.
+ [SQL: 'INSERT INTO "user" (username, email, password, salt, address, level_user_id, created_at, updated_at) VALUES (%(username)s, %(email)s, %(password)s, %(salt)s, %(address)s, %(level_user_id)s, %(created_at)s, %(updated_at)s) RETURNING "user".id'] [parameters: {'username': u'testing20', 'created_at': datetime.datetime(2016, 11, 30, 10, 4, 24, 897992), 'updated_at': datetime.datetime(2016, 11, 30, 10, 4, 24, 897999), 'level_user_id': 2, 'address': u'test', 'password': '017b923e6f1271896a86ac9b5739de5f4d6ae34cf7118f3421e39bfc9ff3bfa9', 'salt': 'WfX8ipxXDA', 'email': u'testing20@gmail.com'}]

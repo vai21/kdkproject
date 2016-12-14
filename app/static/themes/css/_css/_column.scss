@@ -1,0 +1,186 @@
+
+#wrapper {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+
+}
+
+#header {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  background-image: url("../images/headertop.png");
+  background-repeat: repeat-x;
+  background-size: 1px 100px;
+  padding: 0;
+}
+
+#header img {
+  width: 116px;
+  height: 118px;
+  background-image: url("../images/logo.png");
+  background-repeat: repeat-x;
+  background-size: 116px 118px;
+  margin-top: 30px;
+  margin-left: 40px;
+}
+
+
+#header image {
+  width: 116px;
+  height:118px;
+}
+
+.color {
+  width: 100%;
+  height: 30px;
+  background-color: #E52428;
+}
+
+.menu {
+  width: 1050px;
+  height: auto;
+  float: left;
+  display: inline;
+  padding: 60px 0 0 200px;
+}
+
+// date
+
+.date-page {
+  width: 92%;
+  height: auto;
+  margin: 0 auto;
+  position: relative;
+}
+
+.date-from {
+  width: 92%;
+  height: auto;
+  background-color: #245269;
+  margin: 0 auto;
+  margin-top: 30px;
+  position: relative;
+  top: 30px;
+}
+
+.search {
+  width: 92%;
+  height: auto;
+  margin: 0 auto;
+  position: relative;
+  top: 70px;
+  margin-bottom: 20px;
+}
+
+.column-date {
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  position: absolute;
+  margin-top: 10px;
+
+}
+
+#date {
+  width: 60%;
+  font-size: 12px;
+  position: absolute;
+  left: 200px;
+  margin: 0 auto;
+}
+
+/* tampilan column di tr */
+
+.font {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: bold;
+  text-align: center;
+  background-color: #A52836;
+  color: #FFFFFF;
+}
+
+.column-table {
+  width: auto;
+  height: auto;
+  margin:60px;
+
+}
+//convert to excel
+.view {
+  width: auto;
+  border: 1 solid #fff000;
+  left: 35em;
+  font-size: 20px;
+  font-family: arial;
+  font-style: italic;
+  color: #A52836;
+  position: absolute;
+}
+
+.convert {
+  width: 140px;
+  height: 40px;
+  font-size: 11px;
+  font-family: arial;
+  color: #FFFFFF;
+  background: #E52428;
+  border: none;
+  position: absolute;
+}
+
+.export {
+  width: 50%;
+  height: auto;
+  background-color: #fff000;
+  margin: 0 auto;
+  position: relative;
+  float: left;
+  top: 70px;
+  bottom: 60px;
+}
+//menu bawah
+
+.content-bottom {
+  width: 200px;
+  height: 60px;
+  background-color: #080808;
+  float: right;
+  margin: 0 6em;
+
+}
+
+#edit-comment {
+  width: 150px;
+  height: 30px;
+  background-color: #204d74;
+}
+
+.table-form {
+  width: auto;
+  height: auto;
+  margin: 50px;
+}
+
+// number page
+
+.number {
+    width: 100%;
+    height: 40px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.one {
+  width: 2.5%;
+  height: 40px;
+  margin-left: 5px;
+  margin-right: 5px;
+  float: left;
+  position: relative;
+  background-color: #245269;
+  padding: 12px;
+  color: #ffffff;
+}
