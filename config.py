@@ -19,7 +19,7 @@ class Config(object):
     CSRF_ENABLED = True
     SECRET_KEY = SECRET_KEY_VALUE
     # SQLALCHEMY_DATABASE_URI = os.environ['DATABASE_URL']
-    SQLALCHEMY_DATABASE_URI = 'postgresql://localhost/kdk?user=usman&password=usman'
+    SQLALCHEMY_DATABASE_URI = 'postgresql://localhost/kdk?user=cyan&password=5S8hgRj6bgVwRW'
 
 
 class ProductionConfig(Config):

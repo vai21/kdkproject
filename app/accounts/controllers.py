@@ -275,6 +275,7 @@ def accounts(page):
                 from app.common.util import PixUtil
                 admin = g.user
                 PixUtil.generate_log(admin.username, username, constants.DESCRIPTION_LOG_USER_CREATED)
+		return redirect(url_for('.accounts'))
             except Exception as e:
                 logger.exception(e)
                 db.session.rollback()
@@ -286,7 +287,6 @@ def accounts(page):
 
     return render_template('accounts/accounts.html', users=users, level_users=level_users, pagination=pagination,
                            super_user=super_user)
-
 
 @mod.route('/log', methods=['GET'], defaults={'page': 1})
 @mod.route('/log/<int:page>', methods=['GET'])
