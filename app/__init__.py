@@ -1,7 +1,7 @@
 import os
 import sys
 
-from flask import Flask, render_template
+from flask import Flask, render_template, Blueprint
 from flask.ext.sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
@@ -49,6 +49,9 @@ app.register_blueprint(accounts_module)
 
 from app.guaranty.controllers import mod as guaranty_module
 app.register_blueprint(guaranty_module)
+
+from app.main_category.controllers import mod as main_category_module
+app.register_blueprint(main_category_module)
 
 # Later on you'll import the other blueprints the same way:
 # from app.comments.views import mod as commentsModule
