@@ -53,6 +53,9 @@ app.register_blueprint(guaranty_module)
 from app.main_category.controllers import mod as main_category_module
 app.register_blueprint(main_category_module)
 
+from app.sub_category.controllers import mod as sub_category_module
+app.register_blueprint(sub_category_module)
+
 # Later on you'll import the other blueprints the same way:
 # from app.comments.views import mod as commentsModule
 #from app.posts.views import mod as postsModule

@@ -4,7 +4,7 @@ from flask import Blueprint, Response
 
 from app.main_category.models import MainCategory
 
-mod = Blueprint('main_category', __name__, url_prefix='/v2/category')
+mod = Blueprint('main_category', __name__, url_prefix='/api/v2/main-category')
 
 
 @mod.route('/', methods=['GET', 'POST'])
