@@ -7,7 +7,17 @@ from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 app.config.from_object('config.DevelopmentConfig')
 # app.config.from_object('config.ProductionConfig')
+
 db = SQLAlchemy(app)
+csrf = CsrfProtect(app)
+recaptcha = ReCaptcha(app=app)
+
+
+@app.before_request
+def before_request():
+    session.permanent = True
+    app.permanent_session_lifetime = timedelta(minutes=10)
+    session.modified = True
 
 
 ########################
