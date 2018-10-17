@@ -1,13 +1,13 @@
 import os
 import sys
 
-from flask import Flask, render_template, Blueprint
+from flask import Flask, render_template, Blueprint, send_from_directory
 from flask.ext.sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
 app.config.from_object('config.DevelopmentConfig')
 # app.config.from_object('config.ProductionConfig')
-
+app.config['UPLOAD_FOLDER'] = 'assets/'
 db = SQLAlchemy(app)
 
 
@@ -55,6 +55,12 @@ app.register_blueprint(main_category_module)
 
 from app.sub_category.controllers import mod as sub_category_module
 app.register_blueprint(sub_category_module)
+
+
+@app.route('/public/<filename>')
+def uploaded_file(filename):
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+
 
 # Later on you'll import the other blueprints the same way:
 # from app.comments.views import mod as commentsModule
