@@ -8,3 +8,4 @@ class MainCategory(Base):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String())
+    image = db.Column(db.String())
