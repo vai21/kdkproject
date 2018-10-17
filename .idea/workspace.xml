@@ -403,7 +403,6 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="65" y="24" width="1301" height="744" extended-state="0" />
-    <editor active="true" />
     <layout>
       <window_info anchor="bottom" id="TODO" order="6" weight="0.3287037" />
       <window_info id="DB Browser" order="2" weight="0.3296875" />
@@ -467,6 +466,10 @@
   </component>
   <component name="VcsContentAnnotationSettings">
     <option name="myLimit" value="2678400000" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Merge remote-tracking branch 'remotes/origin/master' into v2&#10;&#10;# Conflicts:&#10;#&#9;app/__init__.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge remote-tracking branch 'remotes/origin/master' into v2&#10;&#10;# Conflicts:&#10;#&#9;app/__init__.py" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
