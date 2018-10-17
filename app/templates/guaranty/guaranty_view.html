@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block meta %}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+{% endblock %}
+
 {% block title %}List of Accounts{% endblock %}
 
 {% block css %}
@@ -160,6 +164,16 @@
     <script type="text/javascript" src="/static/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
     <script type="text/javascript" src="/static/themes/js/lib.js"></script>
     <script type="text/javascript">
+        var csrftoken = $('meta[name=csrf-token]').attr('content');
+
+        $.ajaxSetup({
+            beforeSend: function(xhr, settings) {
+                if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+                    xhr.setRequestHeader("X-CSRFToken", csrftoken)
+                }
+            }
+        });
+
         var data = null;
         var page = 1;
         var paging = 10;
@@ -239,7 +253,7 @@
                     data: {guarantyId: guarantyId},
                     dataType: "text",
                     beforeSend: function (jqXHR, settings) {
-                        jqXHR.setRequestHeader('X-CSRFToken', '{{ csrf_token }}' );
+                        jqXHR.setRequestHeader('X-CSRFToken', csrftoken );
                         //console.log("sabar");
                         ajaxindicatorstart('Loading data.. please wait..');
                     }

@@ -38,6 +38,7 @@ MESSAGE_PASS_CONFIRM_NOT_SIMILAR = "Confirm Password not same"
 MESSAGE_LEVEL_USER_MUST_BE_SELECTED = "Level User must be selected"
 MESSAGE_YOU_NOT_AUTHORIZE = "You\'re not authorize"
 MESSAGE_COMMENT_MUST_BE_FILLED = "Comment must be filled"
+MESSAGE_CAPTCHA_NOT_VALID = "Captcha not valid"
 
 
 MESSAGE_KD_NUMBER_MUST_BE_FILLED = "KD Nomor harus di isi"

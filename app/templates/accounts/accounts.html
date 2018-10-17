@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block meta %}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+{% endblock %}
+
 {% block title %}List of Accounts{% endblock %}
 
 {% block css %}
@@ -28,6 +32,7 @@
                     <h4 class="modal-title" id="myModalLabel">Create/Edit Accounts</h4>
                 </div>
                 <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" id="accountForm" class="form-horizontal accountForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
                         <input type="hidden" name="accountId" value="" class="accountId" />
                         <input type="hidden" name="typeAction" id="typeAction" value="" class="typeAction" />
@@ -197,14 +202,16 @@
                 var modal = $("#modalAccount");
                 modal.modal({show: true});
             }
-{#            checkAccountSuccess = function(response) {#}
-{#                if(response == "true") {#}
-{#                    return true;#}
-{#                } else {#}
-{#                    alert("Account Username already exists!");#}
-{#                    return false;#}
-{#                }#}
-{#            };#}
+
+            var csrftoken = $('meta[name=csrf-token]').attr('content');
+
+            $.ajaxSetup({
+                beforeSend: function(xhr, settings) {
+                    if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+                        xhr.setRequestHeader("X-CSRFToken", csrftoken)
+                    }
+                }
+            });
 
             $(".accountForm").validate({
                 rules: {

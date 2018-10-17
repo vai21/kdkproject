@@ -1,7 +1,7 @@
 from flask import render_template, Blueprint, request, url_for, redirect, session, g, jsonify, Response
 from sqlalchemy import and_, desc, cast, Date
 from wtforms.validators import Email, ValidationError
-from app import app, db
+from app import app, db, recaptcha
 from app.accounts.models import User, LevelUser, LogAdmin
 from app.common import constants
 import logging
@@ -17,6 +17,9 @@ def index():
         return redirect(url_for('guaranty.guaranty_search'))
 
     if request.method == 'POST':
+        if not recaptcha.verify():
+            return redirect(url_for('index', messages=constants.MESSAGE_CAPTCHA_NOT_VALID))
+
         username = request.form.get('username', None)
         password = request.form.get('password', None)
 
@@ -67,6 +70,16 @@ def before_request():
         g.user = User.query.get(session['user_id'])
 
 
+@mod.route('/', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/<int:page>', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/check_username', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/check_password', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/log', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/log/<int:page>', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+def not_allowed(*args, **kwargs):
+    return Response('', status=405)
+
+
 @mod.route('/check_username', methods=['POST'])
 @requires_login
 def check_username():
@@ -104,6 +117,7 @@ def check_username():
         return Response(response="",
                         status=200, mimetype="application/json")
 
+
 @mod.route('/check_password', methods=['POST'])
 @requires_login
 def check_password():
@@ -134,6 +148,7 @@ def check_password():
     else:
         return Response(response="",
                         status=200, mimetype="application/json")
+
 
 @mod.route('/', methods=['GET', 'POST'], defaults={'page': 1})
 @mod.route('/<int:page>', methods=['GET', 'POST'])
@@ -275,7 +290,6 @@ def accounts(page):
                 from app.common.util import PixUtil
                 admin = g.user
                 PixUtil.generate_log(admin.username, username, constants.DESCRIPTION_LOG_USER_CREATED)
-		return redirect(url_for('.accounts'))
             except Exception as e:
                 logger.exception(e)
                 db.session.rollback()
@@ -287,6 +301,7 @@ def accounts(page):
 
     return render_template('accounts/accounts.html', users=users, level_users=level_users, pagination=pagination,
                            super_user=super_user)
+
 
 @mod.route('/log', methods=['GET'], defaults={'page': 1})
 @mod.route('/log/<int:page>', methods=['GET'])

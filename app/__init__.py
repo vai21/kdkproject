@@ -1,14 +1,27 @@
 import os
 import sys
 
-from flask import Flask, render_template
+from flask import Flask, render_template, session
 from flask.ext.sqlalchemy import SQLAlchemy
+from flask_wtf.csrf import CsrfProtect
+from datetime import timedelta
+from flask_recaptcha import ReCaptcha
+
 
 app = Flask(__name__)
 app.config.from_object('config.DevelopmentConfig')
 # app.config.from_object('config.ProductionConfig')
 
 db = SQLAlchemy(app)
+csrf = CsrfProtect(app)
+recaptcha = ReCaptcha(app=app)
+
+
+@app.before_request
+def before_request():
+    session.permanent = True
+    app.permanent_session_lifetime = timedelta(minutes=10)
+    session.modified = True
 
 
 ########################

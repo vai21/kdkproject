@@ -1,6 +1,7 @@
-from flask import Blueprint, render_template, request, jsonify, redirect, url_for, session, g
+from flask import Blueprint, render_template, request, jsonify,\
+    redirect, url_for, session, g, Response
 from sqlalchemy import and_, desc, cast, Date
-from app import db
+from app import db, csrf
 from app.accounts.models import User
 from app.common import constants
 from app.common.decorators import requires_login, nocache
@@ -24,6 +25,19 @@ def before_request():
     g.user = None
     if 'user_id' in session:
         g.user = User.query.get(session['user_id'])
+
+
+@mod.route('/', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/search', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/add', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/view', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/view/<int:page>', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/comment', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/export_filter', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/api/add_warranty', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/api/v2/add_warranty', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+def not_allowed(*args, **kwargs):
+    return Response('', status=405)
 
 
 @mod.route('/', methods=['GET', 'POST'])
@@ -219,6 +233,7 @@ def export_filter():
     else:
         return redirect(url_for('.guaranty_view'))
 
+@csrf.exempt
 @mod.route('/api/add_warranty', methods=['POST'])
 def api_add_guaranty():
     kd_number = request.form.get('kd_number', None)
@@ -418,6 +433,7 @@ def api_add_guaranty():
 #     return jsonify(message=cipher.encrypt_internal(constants.MESSAGE_GUARANTY_ADD_SUCCESS))
 
 # encrypt, decrypt
+@csrf.exempt
 @mod.route('/api/v2/add_warranty', methods=['POST'])
 def api_add_guaranty_v2():
     cipher = CipherPy()
