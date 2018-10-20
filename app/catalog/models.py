@@ -29,6 +29,9 @@ class Model(Base):
     image = db.Column(db.String())
     subcategory = db.Column(db.ForeignKey('subcategory.id'))
     type = db.Column(db.String())
+    description = db.Column(db.String())
+    dimension = db.Column(db.String())
+    specification = db.Column(db.String())
 
 
 class BannerVersion(Base):

@@ -39,7 +39,12 @@ def index():
                             res_model_home.append({
                                 'id': result_model_home.id,
                                 'name': result_model_home.name,
-                                'image': result_model_home.image
+                                'product_detail': {
+                                    'image': result_model_home.image,
+                                    'description': result_model_home.description,
+                                    'dimension': result_model_home.dimension,
+                                    'specification': result_model_home.specification
+                                }
                             })
                         res_sub_category_home.append({
                             'id': result_sub_category_home.id,
@@ -55,7 +60,12 @@ def index():
                             res_model_industry.append({
                                 'id': result_model_industry.id,
                                 'name': result_model_industry.name,
-                                'image': result_model_industry.image
+                                'product_detail': {
+                                    'image': result_model_home.image,
+                                    'description': result_model_home.description,
+                                    'dimension': result_model_home.dimension,
+                                    'specification': result_model_home.specification
+                                }
                             })
                         res_sub_category_industry.append({
                             'id': result_sub_category_industry.id,
