@@ -1,0 +1,83 @@
+import json
+
+from flask import Blueprint, Response, request
+from sqlalchemy.orm.exc import NoResultFound
+
+from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
+
+mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
+
+
+@mod.route('/', methods=['GET', 'POST'])
+def index():
+    version = request.args.get('version')
+    print version
+    try:
+        version_result = CatalogVersion.query.filter(CatalogVersion.version == version).one()
+        print version_result.version
+        if version_result.current is False:
+            result = {'status': 'failed', 'code': 200, 'messages': 'Version already satisfied'}
+        else:
+            try:
+                res_main_category = []
+                results_main_category = MainCategory.query.all()
+
+                for result_main_category in results_main_category:
+                    res_sub_category_home = []
+                    res_sub_category_industry = []
+                    results_sub_category_home = SubCategory.query.filter_by(maincategory=result_main_category.id,
+                                                                            type="Home") \
+                        .all()
+                    results_sub_category_industry = SubCategory.query.filter_by(maincategory=result_main_category.id,
+                                                                                type="Industry").all()
+                    for result_sub_category_home in results_sub_category_home:
+                        res_model_home = []
+                        results_model_home = Model.query.filter_by(subcategory=result_sub_category_home.id, type="Home")
+                        for result_model_home in results_model_home:
+                            res_model_home.append({
+                                'id': result_model_home.id,
+                                'name': result_model_home.name,
+                                'image': result_model_home.image
+                            })
+                        res_sub_category_home.append({
+                            'id': result_sub_category_home.id,
+                            'name': result_sub_category_home.name,
+                            'image': result_sub_category_home.image,
+                            'models': res_model_home
+                        })
+                    for result_sub_category_industry in results_sub_category_industry:
+                        res_model_industry = []
+                        results_model_industry = Model.query.filter_by(subcategory=result_sub_category_industry.id,
+                                                                       type="Industry")
+                        for result_model_industry in results_model_industry:
+                            res_model_industry.append({
+                                'id': result_model_industry.id,
+                                'name': result_model_industry.name,
+                                'image': result_model_industry.image
+                            })
+                        res_sub_category_industry.append({
+                            'id': result_sub_category_industry.id,
+                            'name': result_sub_category_industry.name,
+                            'image': result_sub_category_industry.name,
+                            'models': res_model_industry
+                        })
+
+                    res_main_category.append({
+                        'id': result_main_category.id,
+                        'name': result_main_category.name,
+                        'image': result_main_category.image,
+                        'sub_category': {'home': res_sub_category_home, 'industry': res_sub_category_industry}
+                    })
+
+                result = {
+                    'status': 'success',
+                    'code': 200, 'messages': '',
+                    'results': res_main_category,
+                    'version': version_result.version
+                }
+            except():
+                result = {'status': 'failed', 'code': 200, 'messages': ''}
+    except NoResultFound:
+        result = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}
+
+    return Response(response=json.dumps(result), mimetype="application/json")
