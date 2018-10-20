@@ -1,6 +1,7 @@
 import json
 
 from flask import Blueprint, Response, request
+from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
 
 from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
@@ -14,8 +15,9 @@ def index():
     print version
     try:
         version_result = CatalogVersion.query.filter(CatalogVersion.version == version).one()
+        version_result_current = CatalogVersion.query.order_by(desc(CatalogVersion.id)).first()
         print version_result.version
-        if version_result.current is False:
+        if int(version) == int(version_result_current.version):
             result = {'status': 'failed', 'code': 200, 'messages': 'Version already satisfied'}
         else:
             try:
@@ -73,7 +75,7 @@ def index():
                     'status': 'success',
                     'code': 200, 'messages': '',
                     'results': res_main_category,
-                    'version': version_result.version
+                    'version': version_result_current.version
                 }
             except():
                 result = {'status': 'failed', 'code': 200, 'messages': ''}
