@@ -20,16 +20,6 @@ class ServiceCenter(Base):
     city = db.Column(db.Integer, db.ForeignKey('city.id'))
 
 
-class Dealer(Base):
-    __tablename__ = 'dealer'
-
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String())
-    address = db.Column(db.String())
-    phone = db.Column(db.String())
-    city = db.Column(db.Integer, db.ForeignKey('city.id'))
-
-
 class ServiceCenterVersion(Base):
     __tablename__ = 'servicecenterversion'
 

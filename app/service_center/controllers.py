@@ -23,9 +23,19 @@ def index():
                 results_city = db.session.query(City.id, City.name, ServiceCenter.city).filter(City.id == ServiceCenter.city)\
                     .group_by(City.id, ServiceCenter.city).all()
                 for result_city in results_city:
+                    res_service_center = []
+                    results_service_center = ServiceCenter.query.filter_by(city=result_city.id).all()
+                    for result_service_center in results_service_center:
+                        res_service_center.append({
+                            'id': result_service_center.id,
+                            'name': result_service_center.name,
+                            'address': result_service_center.address,
+                            'phone': result_service_center.phone
+                        })
                     res_city.append({
                         'id': result_city.id,
-                        'name': result_city.name
+                        'name': result_city.name,
+                        'service_center': res_service_center
                     })
                 result = {
                     'status': 'success',

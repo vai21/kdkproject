@@ -68,6 +68,9 @@ app.register_blueprint(main_catalog_module)
 from app.service_center.controllers import mod as mod_service_center_module
 app.register_blueprint(mod_service_center_module)
 
+from app.dealer.controllers import mod as mod_dealer_module
+app.register_blueprint(mod_dealer_module)
+
 # Later on you'll import the other blueprints the same way:
 # from app.comments.views import mod as commentsModule
 #from app.posts.views import mod as postsModule
