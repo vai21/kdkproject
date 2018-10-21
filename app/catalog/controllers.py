@@ -9,14 +9,11 @@ from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
 mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
 
 
-@mod.route('/', methods=['GET', 'POST'])
+@mod.route('/', methods=['GET'])
 def index():
     version = request.args.get('version')
-    print version
     try:
-        version_result = CatalogVersion.query.filter(CatalogVersion.version == version).one()
         version_result_current = CatalogVersion.query.order_by(desc(CatalogVersion.id)).first()
-        print version_result.version
         if int(version) == int(version_result_current.version):
             result = {'status': 'failed', 'code': 200, 'messages': 'Version already satisfied'}
         else:

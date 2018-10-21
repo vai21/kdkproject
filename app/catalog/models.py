@@ -50,18 +50,4 @@ class CatalogVersion(Base):
     current = db.Column(db.Boolean)
 
 
-class ServiceCenterVersion(Base):
-    __tablename__ = 'servicecenterversion'
-
-    id = db.Column(db.Integer, primary_key=True)
-    version = db.Column(db.Integer)
-    current = db.Column(db.Boolean)
-
-
-class DealerVersion(Base):
-    __tablename__ = 'dealerversion'
-
-    id = db.Column(db.Integer, primary_key=True)
-    version = db.Column(db.Integer)
-    current = db.Column(db.Boolean)
 
