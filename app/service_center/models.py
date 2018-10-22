@@ -20,6 +20,22 @@ class ServiceCenter(Base):
     city = db.Column(db.Integer, db.ForeignKey('city.id'))
 
 
+class ServiceCenterPhone(Base):
+    __tablename__ = 'servicecenterphone'
+
+    id = db.Column(db.Integer, primary_key=True)
+    phone = db.Column(db.String())
+    servicecenter = db.Column(db.Integer, db.ForeignKey('servicecenter.id'))
+
+
+class ServiceCenterFax(Base):
+    __tablename__ = 'servicecenterfax'
+
+    id = db.Column(db.Integer, primary_key=True)
+    fax = db.Column(db.String())
+    servicecenter = db.Column(db.Integer, db.ForeignKey('servicecenter.id'))
+
+
 class ServiceCenterVersion(Base):
     __tablename__ = 'servicecenterversion'
 
