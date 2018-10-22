@@ -84,7 +84,7 @@ def index():
                     'results': res_main_category,
                     'version': version_result_current.version
                 }
-            except():
+            except:
                 result = {'status': 'failed', 'code': 200, 'messages': ''}
     except NoResultFound:
         result = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}

@@ -34,14 +34,6 @@ class Model(Base):
     specification = db.Column(db.String())
 
 
-class BannerVersion(Base):
-    __tablename__ = 'bannerversion'
-
-    id = db.Column(db.Integer, primary_key=True)
-    version = db.Column(db.Integer)
-    date_version = db.Column(db.DateTime)
-
-
 class CatalogVersion(Base):
     __tablename__ = 'catalogversion'
 

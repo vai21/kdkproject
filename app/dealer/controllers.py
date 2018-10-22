@@ -44,7 +44,7 @@ def index():
                     'results': res_city,
                     'version': version_result_current.version
                 }
-            except():
+            except:
                 result = {'status': 'failed', 'code': 200, 'messages': ''}
     except NoResultFound:
         result = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}
