@@ -13,6 +13,22 @@ class Dealer(Base):
     city = db.Column(db.Integer, db.ForeignKey('city.id'))
 
 
+class DealerPhone(Base):
+    __tablename__ = 'dealerphone'
+
+    id = db.Column(db.Integer, primary_key=True)
+    phone = db.Column(db.String())
+    dealer = db.Column(db.Integer, db.ForeignKey('dealer.id'))
+
+
+class DealerFax(Base):
+    __tablename__ = 'dealerfax'
+
+    id = db.Column(db.Integer, primary_key=True)
+    fax = db.Column(db.String())
+    dealer = db.Column(db.Integer, db.ForeignKey('dealer.id'))
+
+
 class DealerVersion(Base):
     __tablename__ = 'dealerversion'
 

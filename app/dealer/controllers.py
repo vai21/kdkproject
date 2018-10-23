@@ -6,7 +6,7 @@ from sqlalchemy.orm.exc import NoResultFound
 
 from app import db
 from app.service_center.models import City
-from app.dealer.models import Dealer, DealerVersion
+from app.dealer.models import Dealer, DealerVersion, DealerPhone, DealerFax
 
 mod = Blueprint('dealer', __name__, url_prefix='/api/v2/dealer')
 
@@ -25,13 +25,26 @@ def index():
                     .group_by(City.id, Dealer.city).all()
                 for result_city in results_city:
                     res_dealer = []
-                    results_service_center = Dealer.query.filter_by(city=result_city.id).all()
-                    for result_service_center in results_service_center:
+                    results_delaer = Dealer.query.filter_by(city=result_city.id).all()
+                    for result_dealer in results_delaer:
+                        res_dealer_phone = []
+                        results_dealer_phone = DealerPhone.query.filter_by(dealer=result_dealer.id).all()
+                        for result_dealer_phone in results_dealer_phone:
+                            res_dealer_phone.append({
+                                'number': result_dealer_phone.phone
+                            })
+                        res_dealer_fax = []
+                        results_dealer_fax = DealerFax.query.filter_by(dealer=result_dealer.id).all()
+                        for result_dealer_fax in results_dealer_fax:
+                            res_dealer_fax.append({
+                                'number': result_dealer_fax.fax
+                            })
                         res_dealer.append({
-                            'id': result_service_center.id,
-                            'name': result_service_center.name,
-                            'address': result_service_center.address,
-                            'phone': result_service_center.phone
+                            'id': result_dealer.id,
+                            'name': result_dealer.name,
+                            'address': result_dealer.address,
+                            'phone': res_dealer_phone,
+                            'fax': res_dealer_fax
                         })
                     res_city.append({
                         'id': result_city.id,
