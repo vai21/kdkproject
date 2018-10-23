@@ -73,6 +73,9 @@ app.register_blueprint(mod_dealer_module)
 
 from app.banner.controllers import mod as mod_banner_module
 app.register_blueprint(mod_banner_module)
+
+from app.model_made.controllers import mod as mod_model_made_module
+app.register_blueprint(mod_model_made_module)
 # Later on you'll import the other blueprints the same way:
 # from app.comments.views import mod as commentsModule
 #from app.posts.views import mod as postsModule
