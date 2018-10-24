@@ -548,8 +548,9 @@ def api_add_guaranty_v2():
 def index():
     if request.method == 'POST':
         try:
-            data = request.data
-            decode = jwt.decode(data, '\2Lx:S', algorithms=['HS256'])
+            req_data = request.get_json()
+            data = req_data['payload']
+            decode = jwt.decode(data, '2Lx:S', algorithms=['HS256'])
             guaranty = Guaranty(
                 kd_number=str(decode.get('kd_number')),
                 name=str(decode.get('name')),
