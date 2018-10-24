@@ -1,3 +1,6 @@
+import json
+
+import jwt
 from flask import Blueprint, render_template, request, jsonify,\
     redirect, url_for, session, g, Response
 from sqlalchemy import and_, desc, cast, Date
@@ -15,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 mod = Blueprint('guaranty', __name__, url_prefix='/warranty')
+mod_v2 = Blueprint("warranty", __name__, url_prefix='/api/v2/warranty')
 
 
 @mod.before_request
@@ -537,3 +541,36 @@ def api_add_guaranty_v2():
             return jsonify(message=cipher.encrypt(constants.MESSAGE_SERVER_PROBLEM))
 
     return jsonify(message=cipher.encrypt(constants.MESSAGE_GUARANTY_ADD_SUCCESS))
+
+
+@csrf.exempt
+@mod_v2.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        try:
+            data = request.data
+            decode = jwt.decode(data, '\2Lx:S', algorithms=['HS256'])
+            guaranty = Guaranty(
+                kd_number=str(decode.get('kd_number')),
+                name=str(decode.get('name')),
+                address=str(decode.get('address')),
+                phone=str(decode.get('phone')),
+                buying_date=str(decode.get('buying_date')),
+                store_name=str(decode.get('store_name')),
+                store_address=str(decode.get('store_address')),
+                item_type=str(decode.get('item_type')),
+                item_model=str(decode.get('item_model')),
+                serial_number=str(decode.get('serial_number')),
+                reg_number=str(decode.get('reg_number')),
+                city=str(decode.get('city'))
+            )
+            db.session.add(guaranty)
+            db.session.commit()
+            result = {'status': 'success', 'code': 200, 'messages': ''}
+            return Response(response=json.dumps(result), mimetype="application/json")
+        except:
+            result = {'status': 'failed', 'code': 200, 'messages': ''}
+            return Response(response=json.dumps(result), mimetype="application/json")
+
+    if request.method == 'GET':
+        return Response('Ok')

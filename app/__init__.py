@@ -76,6 +76,9 @@ app.register_blueprint(mod_banner_module)
 
 from app.model_made.controllers import mod as mod_model_made_module
 app.register_blueprint(mod_model_made_module)
+
+from app.guaranty.controllers import mod_v2 as mod_guaranty_v2
+app.register_blueprint(mod_guaranty_v2)
 # Later on you'll import the other blueprints the same way:
 # from app.comments.views import mod as commentsModule
 #from app.posts.views import mod as postsModule
