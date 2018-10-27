@@ -4,6 +4,8 @@ import jwt
 from flask import Blueprint, render_template, request, jsonify,\
     redirect, url_for, session, g, Response
 from sqlalchemy import and_, desc, cast, Date
+from sqlalchemy.exc import IntegrityError
+
 from app import db, csrf
 from app.accounts.models import User
 from app.common import constants
@@ -550,7 +552,7 @@ def index():
         try:
             req_data = request.get_json()
             data = req_data['payload']
-            decode = jwt.decode(data, '2Lx:S', algorithms=['HS256'])
+            decode = jwt.decode(data, 'Y-6*=zdsd$n??#3YYT&SEj3fg', algorithms=['HS256'])
             guaranty = Guaranty(
                 kd_number=str(decode.get('kd_number')),
                 name=str(decode.get('name')),
@@ -569,8 +571,8 @@ def index():
             db.session.commit()
             result = {'status': 'success', 'code': 200, 'messages': ''}
             return Response(response=json.dumps(result), mimetype="application/json")
-        except:
-            result = {'status': 'failed', 'code': 200, 'messages': ''}
+        except IntegrityError:
+            result = {'status': 'failed', 'code': 200, 'messages': 'KD No sudah ada di database'}
             return Response(response=json.dumps(result), mimetype="application/json")
 
     if request.method == 'GET':
