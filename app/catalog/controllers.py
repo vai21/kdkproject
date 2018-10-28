@@ -40,7 +40,8 @@ def index():
                                     'image': result_model_home.image,
                                     'description': result_model_home.description,
                                     'dimension': result_model_home.dimension,
-                                    'specification': result_model_home.specification
+                                    'specification': result_model_home.specification,
+                                    'graph': result_model_home.graph
                                 }
                             })
                         res_sub_category_home.append({
@@ -58,10 +59,11 @@ def index():
                                 'id': result_model_industry.id,
                                 'name': result_model_industry.name,
                                 'product_detail': {
-                                    'image': result_model_home.image,
-                                    'description': result_model_home.description,
-                                    'dimension': result_model_home.dimension,
-                                    'specification': result_model_home.specification
+                                    'image': result_model_industry.image,
+                                    'description': result_model_industry.description,
+                                    'dimension': result_model_industry.dimension,
+                                    'specification': result_model_industry.specification,
+                                    'graph': result_model_industry.graph
                                 }
                             })
                         res_sub_category_industry.append({
