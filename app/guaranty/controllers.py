@@ -552,7 +552,7 @@ def index():
         try:
             req_data = request.get_json()
             data = req_data['payload']
-            decode = jwt.decode(data, 'Y-6*=zdsd$n??#3YYT&SEj3fg', algorithms=['HS256'])
+            decode = jwt.decode(data, 'WS02Kj16ZHNkJG4/PyMzWVlUJlNFajNmZw==', algorithms=['HS256'])
             guaranty = Guaranty(
                 kd_number=str(decode.get('kd_number')),
                 name=str(decode.get('name')),
