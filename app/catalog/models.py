@@ -32,6 +32,7 @@ class Model(Base):
     description = db.Column(db.String())
     dimension = db.Column(db.String())
     specification = db.Column(db.String())
+    graph = db.Column(db.String())
 
 
 class CatalogVersion(Base):
