@@ -549,34 +549,6 @@ def api_add_guaranty_v2():
 @mod_v2.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'POST':
-    #     req_jwt = 1
-    #     req_jwt = request.args.get('jwt')
-    #     secret = request.args.get('secret')
-    #     if int(req_jwt) == 0 and secret == "dsaipofdiewrqdf":
-    #         try:
-    #             req_data = request.get_json()
-    #             guaranty = Guaranty(
-    #                 kd_number=req_data['kd_number'],
-    #                 name=req_data['name'],
-    #                 address=req_data['address'],
-    #                 phone=req_data['phone'],
-    #                 buying_date=req_data['buying_date'],
-    #                 store_name=req_data['store_name'],
-    #                 store_address=req_data['store_address'],
-    #                 item_type=req_data['item_type'],
-    #                 item_model=req_data['item_model'],
-    #                 serial_number=req_data['serial_number'],
-    #                 reg_number=req_data['reg_number'],
-    #                 city=req_data['city']
-    #             )
-    #             db.session.add(guaranty)
-    #             db.session.commit()
-    #             result = {'status': 'success', 'code': 200, 'messages': ''}
-    #             return Response(response=json.dumps(result), mimetype="application/json")
-    #         except IntegrityError:
-    #             result = {'status': 'failed', 'code': 200, 'messages': 'KD No sudah ada di database'}
-    #             return Response(response=json.dumps(result), mimetype="application/json")
-
         try:
             req_data = request.get_json()
             data = req_data['payload']
