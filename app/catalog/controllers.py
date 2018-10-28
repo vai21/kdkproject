@@ -1,12 +1,13 @@
 import json
 
-from flask import Blueprint, Response, request
+from flask import Blueprint, Response, request, render_template
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
 
 from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
 
 mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
+mod_view = Blueprint('catalog_view', __name__, url_prefix='/catalog')
 
 
 @mod.route('/', methods=['GET'])
@@ -92,3 +93,8 @@ def index():
         result = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}
 
     return Response(response=json.dumps(result), mimetype="application/json")
+
+
+@mod_view.route('/', methods=['GET'])
+def index():
+    return render_template('accounts/accounts.html')
