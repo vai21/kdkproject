@@ -5,6 +5,7 @@ from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
 
 from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
+from app import db
 
 mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
 mod_view = Blueprint('catalog_view', __name__, url_prefix='/catalog')
@@ -97,4 +98,10 @@ def index():
 
 @mod_view.route('/', methods=['GET'])
 def index():
-    return render_template('accounts/accounts.html')
+    main_categories = MainCategory.query.all()
+    sub_categories = db.session.query(SubCategory, MainCategory)\
+        .filter(SubCategory.maincategory == MainCategory.id).all()
+    models = db.session.query(Model, SubCategory)\
+        .filter(Model.subcategory == SubCategory.id).all()
+    return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
+                           models=models)
