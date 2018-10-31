@@ -33,7 +33,7 @@ def index():
                                                                                 type="Industry").all()
                     for result_sub_category_home in results_sub_category_home:
                         res_model_home = []
-                        results_model_home = Model.query.filter_by(subcategory=result_sub_category_home.id, type="Home")
+                        results_model_home = Model.query.filter_by(subcategory=result_sub_category_home.id)
                         for result_model_home in results_model_home:
                             res_model_home.append({
                                 'id': result_model_home.id,
@@ -54,8 +54,7 @@ def index():
                         })
                     for result_sub_category_industry in results_sub_category_industry:
                         res_model_industry = []
-                        results_model_industry = Model.query.filter_by(subcategory=result_sub_category_industry.id,
-                                                                       type="Industry")
+                        results_model_industry = Model.query.filter_by(subcategory=result_sub_category_industry.id)
                         for result_model_industry in results_model_industry:
                             res_model_industry.append({
                                 'id': result_model_industry.id,
@@ -96,12 +95,13 @@ def index():
     return Response(response=json.dumps(result), mimetype="application/json")
 
 
-@mod_view.route('/', methods=['GET'])
+@mod_view.route('/', methods=['GET', 'POST'])
 def index():
-    main_categories = MainCategory.query.all()
-    sub_categories = db.session.query(SubCategory, MainCategory)\
-        .filter(SubCategory.maincategory == MainCategory.id).all()
-    models = db.session.query(Model, SubCategory)\
-        .filter(Model.subcategory == SubCategory.id).all()
-    return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
-                           models=models)
+    if request.method == 'GET':
+        main_categories = MainCategory.query.order_by(MainCategory.id).all()
+        sub_categories = db.session.query(SubCategory, MainCategory)\
+            .filter(SubCategory.maincategory == MainCategory.id).order_by(SubCategory.id).all()
+        models = db.session.query(Model, SubCategory)\
+            .filter(Model.subcategory == SubCategory.id).order_by(Model.id).all()
+        return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
+                               models=models)

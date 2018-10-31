@@ -1,13 +1,15 @@
 import json
 
-from flask import Blueprint, request, Response
+from flask import Blueprint, request, Response, render_template
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
 
 from app import db
+from app.dealer.models import Dealer, DealerPhone, DealerFax
 from app.service_center.models import ServiceCenterVersion, City, ServiceCenter, ServiceCenterPhone, ServiceCenterFax
 
-mod = Blueprint('service-center', __name__, url_prefix='/api/v2/service-center')
+mod = Blueprint('service_center', __name__, url_prefix='/api/v2/service-center')
+mod_view = Blueprint('service_center_view', __name__, url_prefix='/dealer-service-center')
 
 
 @mod.route('/', methods=['GET'])
@@ -63,3 +65,42 @@ def index():
         result = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}
 
     return Response(response=json.dumps(result), mimetype="application/json")
+
+
+@mod_view.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'GET':
+        cities = City.query.order_by(City.id).all()
+        service_centers = db.session.query(ServiceCenter, City)\
+            .join(City, ServiceCenter.city == City.id)\
+            .order_by(ServiceCenter.id)\
+            .all()
+        res_sc = []
+        for service_center in service_centers:
+            rs_scp = ServiceCenterPhone.query.filter_by(servicecenter=service_center.ServiceCenter.id).all()
+            rs_scf = ServiceCenterFax.query.filter_by(servicecenter=service_center.ServiceCenter.id).all()
+            res_sc.append({
+                'id': service_center.ServiceCenter.id,
+                'name': service_center.ServiceCenter.name,
+                'address': service_center.ServiceCenter.address,
+                'phone': rs_scp,
+                'fax': rs_scf,
+                'city': service_center.City.name
+            })
+        dealers = db.session.query(Dealer, City)\
+            .join(City, Dealer.city == City.id)\
+            .order_by(Dealer.id)\
+            .all()
+        res_d = []
+        for dealer in dealers:
+            rs_dp = DealerPhone.query.filter_by(dealer=dealer.Dealer.id).all()
+            rs_df = DealerFax.query.filter_by(dealer=dealer.Dealer.id).all()
+            res_d.append({
+                'id': dealer.Dealer.id,
+                'name': dealer.Dealer.name,
+                'address': dealer.Dealer.address,
+                'phone': rs_dp,
+                'fax': rs_df,
+                'city': dealer.City.name
+            })
+        return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d)

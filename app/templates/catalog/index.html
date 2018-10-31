@@ -4,7 +4,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 {% endblock %}
 
-{% block title %}List of Accounts{% endblock %}
+{% block title %}List of Catalog{% endblock %}
 
 {% block css %}
     {{ super() }}
@@ -18,6 +18,8 @@
 
 {% block content %}
     <div class="gap"></div>
+
+<!-- Modal Create Category -->
     <div id="createMainCategory" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createMainCategory" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -58,6 +60,7 @@
         </div>
     </div>
 
+<!-- Modal Sub Category -->
     <div id="createSubCategory" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createMainCategory" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -65,7 +68,7 @@
                     <button type="button" class="close" data-dismiss="modal">
                         <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
                     </button>
-                    <h4 class="modal-title" id="createSubCategoryTitle">Create Main Category</h4>
+                    <h4 class="modal-title" id="createSubCategoryTitle">Create Sub Category</h4>
                 </div>
                 <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" class="form-horizontal accountForm">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
@@ -114,13 +117,85 @@
         </div>
     </div>
 
+<!-- Modal Model -->
+    <div id="createModel" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createModel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="createModelTitle">Create Model Category</h4>
+                </div>
+                <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" class="form-horizontal accountForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <input type="hidden" name="accountId" value="" class="accountId" />
+                        <input type="hidden" name="typeAction" value="" class="typeAction" />
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="name" class="form-control" placeholder="name" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="image" class="form-control" placeholder="Image" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Sub Category:</label>
+                                    <div class="col-sm-10">
+                                        <select name="mainCategory" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Description:</label>
+                                    <div class="col-sm-10">
+                                        <textarea name="description" class="form-control" placeholder="description" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Dimension:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="dimension" class="form-control" placeholder="Dimension" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Specification:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="specification" class="form-control" placeholder="specification" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Graph:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="graph" class="form-control" placeholder="Graph" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Success -->
     <div class="modal fade" id="modalRemove" tabindex="-1" role="dialog" aria-labelledby="modalRemove" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-            <h4 class="modal-title" id="myModalLabel">Delete Account</h4>
+            <h4 class="modal-title">Delete Account</h4>
           </div>
           <div class="modal-body">
             Are you sure to delete this account?
@@ -144,7 +219,7 @@
         <div class="modal-content">
           <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-            <h4 class="modal-title" id="myModalLabel">Create Account Success</h4>
+            <h4 class="modal-title">Create Account Success</h4>
           </div>
           <div class="modal-body">
             Data is successfully saved.
@@ -156,7 +231,7 @@
     </div>
     <!-- Modal -->
 
-
+<!-- data main category -->
     <div class="row">
         <button class="btn btn-primary btn-lg createData" data-toggle="modal" data-target="#createMainCategory">
             Create Main Category
@@ -176,9 +251,14 @@
                     <tr>
                         <td>{{ main_category.id }}</td>
                         <td>{{ main_category.name}}</td>
-                        <td><img src="{{ main_category.image}}" width="40px" /></td>
-                        <td><a href="{{ url_for('accounts.accounts') }}" class="btn btn-blue editData">Edit</a></td>
-                        <td><a href="{{ url_for('accounts.accounts') }}" class="btn btn-red triggerRemove">Delete</a></td>
+                        <td>{% if main_category.image != None %}
+                            <a href="{{ main_category.image}}" target="_blank">
+                                <img src="{{ main_category.image}}" width="40px" />
+                            </a>
+                            {% endif %}
+                        </td>
+                        <td><a href="" class="btn btn-blue">Edit</a></td>
+                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
             </table>
@@ -202,6 +282,7 @@
             </nav>
         </div>
     </div>
+<!-- Data Sub Category -->
     <div class="row">
         <button class="btn btn-primary btn-lg createData" data-toggle="modal" data-target="#createSubCategory">
             Create Sub Category
@@ -224,10 +305,15 @@
                         <td>{{ sub_category.SubCategory.id }}</td>
                         <td>{{ sub_category.SubCategory.name }}</td>
                         <td>{{ sub_category.SubCategory.type }}</td>
-                        <td><img src="{{ sub_category.SubCategory.image }}" width="40px"/> </td>
+                        <td>{% if sub_category.SubCategory.image != None %}
+                            <a href="{{ sub_category.SubCategory.image }}" target="_blank">
+                                <img src="{{ sub_category.SubCategory.image }}" width="40px"/>
+                            </a>
+                            {% endif %}
+                        </td>
                         <td>{{ sub_category.MainCategory.name }}</td>
-                        <td><a href="{{ url_for('accounts.accounts') }}" class="btn btn-blue editData">Edit</a></td>
-                        <td><a href="{{ url_for('accounts.accounts') }}" class="btn btn-red triggerRemove">Delete</a></td>
+                        <td><a href="" class="btn btn-blue">Edit</a></td>
+                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
             </table>
@@ -251,8 +337,9 @@
             </nav>
         </div>
     </div>
+<!-- Data Model -->
     <div class="row">
-        <button class="btn btn-primary btn-lg createData" data-toggle="modal" data-target="#modalAccount">
+        <button class="btn btn-primary btn-lg createData" data-toggle="modal" data-target="#createModel">
             Create Model
         </button>
 
@@ -277,14 +364,24 @@
                         <td>{{ model.Model.id}}</td>
                         <td>{{ model.Model.name}}</td>
                         <td><img src="{{ model.Model.image}}" width="40px"/></td>
-                        <td>{{ model.Model.type}}</td>
+                        <td>{{ model.SubCategory.type}}</td>
                         <td>{{ model.Model.description}}</td>
-                        <td>{% if model.Model.dimension != None %}<img src="{{ model.Model.dimension}}" width="40px"/>{% endif %}</td>
-                        <td>{% if model.Model.specification != None %}<img src="{{ model.Model.specification}}" width="40px" />{% endif %}</td>
-                        <td>{% if model.Model.graph != None %}<img src="{{ model.Model.graph}}" width="40px" />{% endif %}</td>
+                        <td>{% if model.Model.dimension != None %}
+                            <a href="{{ model.Model.dimension}}" target="_blank">
+                                <img src="{{ model.Model.dimension}}" width="40px"/>
+                            </a>
+                            {% endif %}
+                        </td>
+                        <td>{% if model.Model.specification != None %}{{ model.Model.specification}}{% endif %}</td>
+                        <td>{% if model.Model.graph != None %}
+                            <a href="{{ model.Model.graph}}" target="_blank">
+                                <img src="{{ model.Model.graph}}" width="40px" />
+                            </a>
+                            {% endif %}
+                        </td>
                         <td>{{ model.SubCategory.name}}</td>
-                        <td><a href="{{ url_for('accounts.accounts') }}" class="btn btn-blue editData">Edit</a></td>
-                        <td><a href="{{ url_for('accounts.accounts') }}" class="btn btn-red triggerRemove">Delete</a></td>
+                        <td><a href="" class="btn btn-blue">Edit</a></td>
+                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
             </table>

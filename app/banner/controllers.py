@@ -1,12 +1,13 @@
 import json
 
-from flask import Blueprint, request, Response
+from flask import Blueprint, request, Response, render_template
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
 
 from app.banner.models import Banner, BannerVersion
 
 mod = Blueprint('banner', __name__, url_prefix='/api/v2/banner')
+mod_view = Blueprint('banner_view', __name__, url_prefix='/banner')
 
 
 @mod.route('/', methods=['GET'])
@@ -38,3 +39,10 @@ def index():
     except NoResultFound:
         result = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}
     return Response(response=json.dumps(result), mimetype="application/json")
+
+
+@mod_view.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'GET':
+        results = Banner.query.order_by(Banner.id).all()
+        return render_template('banner/index.html', results=results)

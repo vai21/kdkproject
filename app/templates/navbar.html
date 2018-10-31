@@ -7,6 +7,13 @@
 <li {% if page == "catalog" %} class="{{ active }}" {% endif %}>
     <a href="{{ url_for('catalog_view.index') }}">Catalog</a>
 </li>
+<li {% if page == "dealer_service_center" %} class="{{ active }}" {% endif %}>
+    <a href="{{ url_for('service_center_view.index') }}">Dealer and Service Center</a>
+</li>
+<li {% if page == "banner" %} class="{{ active }}" {% endif %}>
+    <a href="{{ url_for('banner_view.index') }}">Banner</a>
+</li>
+</li>
 <li {% if page == "guaranty_search" %} class="{{ active }}" {% endif %}>
     <a href="{{ url_for('guaranty.guaranty_search') }}">Warranty Search</a>
 </li>
