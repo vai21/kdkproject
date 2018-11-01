@@ -239,18 +239,23 @@
 
         <div class="row">&nbsp;</div>
 
-        <div class="table-responsive">
+        <div class="table-responsive" id="mainCategories">
+            <input class="search" placeholder="search" />
+            <button class="sort" data-sort="name">
+                Sort by Main Category Name
+            </button>
             <table class="table table-striped table-bordered table-hover">
-                <tr>
+                <thead>
                     <th>Id</th>
                     <th>Name</th>
                     <th>Image</th>
                     <th colspan="2">Action</th>
-                </tr>
+                </thead>
+                <tbody class="list">
                 {% for main_category in main_categories %}
                     <tr>
                         <td>{{ main_category.id }}</td>
-                        <td>{{ main_category.name}}</td>
+                        <td class="name">{{ main_category.name}}</td>
                         <td>{% if main_category.image != None %}
                             <a href="{{ main_category.image}}" target="_blank">
                                 <img src="{{ main_category.image}}" width="40px" />
@@ -261,25 +266,10 @@
                         <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
-            </table>
+                <tbody>
 
-            <nav>
-                <ul class="pagination">
-                    {% if pagination %}
-                        {%- for page in pagination.iter_pages() %}
-                            {% if page %}
-                                {% if page != pagination.page %}
-                                    <li><a href="{{ url_for('accounts.accounts', page=page) }}">{{ page }}</a></li>
-                                {% else %}
-                                    <li class="active"><a href="javascript:void(0);">{{ page }}</a></li>
-                                {% endif %}
-                            {% else %}
-                                <li><span class=ellipsis>…</span></li>
-                            {% endif %}
-                        {%- endfor %}
-                    {% endif %}
-                </ul>
-            </nav>
+            </table>
+            <ul class="pagination"></ul>
         </div>
     </div>
 <!-- Data Sub Category -->
@@ -290,21 +280,26 @@
 
         <div class="row">&nbsp;</div>
 
-        <div class="table-responsive">
+        <div class="table-responsive" id="subCategories">
+            <input class="search" placeholder="search" />
+            <button class="sort" data-sort="name">
+                Sort by Sub Category Name
+            </button>
             <table class="table table-striped table-bordered table-hover">
-                <tr>
+                <thead>
                     <th>Id</th>
                     <th>Name</th>
                     <th>Type</th>
                     <th>Image</th>
                     <th>Main Category</th>
                     <th colspan="2">Action</th>
-                </tr>
+                </thead>
+                <tbody class="list">
                 {% for sub_category in sub_categories %}
                     <tr>
                         <td>{{ sub_category.SubCategory.id }}</td>
-                        <td>{{ sub_category.SubCategory.name }}</td>
-                        <td>{{ sub_category.SubCategory.type }}</td>
+                        <td class="name">{{ sub_category.SubCategory.name }}</td>
+                        <td class="type">{{ sub_category.SubCategory.type }}</td>
                         <td>{% if sub_category.SubCategory.image != None %}
                             <a href="{{ sub_category.SubCategory.image }}" target="_blank">
                                 <img src="{{ sub_category.SubCategory.image }}" width="40px"/>
@@ -316,25 +311,9 @@
                         <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
+                </tbody>
             </table>
-
-            <nav>
-                <ul class="pagination">
-                    {% if pagination %}
-                        {%- for page in pagination.iter_pages() %}
-                            {% if page %}
-                                {% if page != pagination.page %}
-                                    <li><a href="{{ url_for('accounts.accounts', page=page) }}">{{ page }}</a></li>
-                                {% else %}
-                                    <li class="active"><a href="javascript:void(0);">{{ page }}</a></li>
-                                {% endif %}
-                            {% else %}
-                                <li><span class=ellipsis>…</span></li>
-                            {% endif %}
-                        {%- endfor %}
-                    {% endif %}
-                </ul>
-            </nav>
+            <ul class="pagination"></ul>
         </div>
     </div>
 <!-- Data Model -->
@@ -345,9 +324,13 @@
 
         <div class="row">&nbsp;</div>
 
-        <div class="table-responsive">
+        <div class="table-responsive" id="models">
+            <input class="search" placeholder="search" />
+            <button class="sort" data-sort="name">
+                Sort by Model Name
+            </button>
             <table class="table table-striped table-bordered table-hover">
-                <tr>
+                <thead>
                     <th>Id</th>
                     <th>Name</th>
                     <th>Image</th>
@@ -358,13 +341,14 @@
                     <th>Graph</th>
                     <th>Sub Category</th>
                     <th colspan="2">Action</th>
-                </tr>
+                </thead>
+                <tbody class="list">
                 {% for model in models %}
                     <tr>
                         <td>{{ model.Model.id}}</td>
-                        <td>{{ model.Model.name}}</td>
+                        <td class="name">{{ model.Model.name}}</td>
                         <td><img src="{{ model.Model.image}}" width="40px"/></td>
-                        <td>{{ model.SubCategory.type}}</td>
+                        <td class="type">{{ model.SubCategory.type}}</td>
                         <td>{{ model.Model.description}}</td>
                         <td>{% if model.Model.dimension != None %}
                             <a href="{{ model.Model.dimension}}" target="_blank">
@@ -384,25 +368,9 @@
                         <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
+                </tbody>
             </table>
-
-            <nav>
-                <ul class="pagination">
-                    {% if pagination %}
-                        {%- for page in pagination.iter_pages() %}
-                            {% if page %}
-                                {% if page != pagination.page %}
-                                    <li><a href="{{ url_for('accounts.accounts', page=page) }}">{{ page }}</a></li>
-                                {% else %}
-                                    <li class="active"><a href="javascript:void(0);">{{ page }}</a></li>
-                                {% endif %}
-                            {% else %}
-                                <li><span class=ellipsis>…</span></li>
-                            {% endif %}
-                        {%- endfor %}
-                    {% endif %}
-                </ul>
-            </nav>
+            <ul class="pagination"></ul>
         </div>
     </div>
 {% endblock %}
@@ -410,5 +378,25 @@
 
 {% block js %}
     <script type="text/javascript" src="/static/themes/js/lib.js"></script>
-
+    <script src="//cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+    <script>
+    var optionsMainCategories = {
+        valueNames: [ 'name' ],
+        page: 10,
+        pagination: true
+    };
+    var mainCategoriesList = new List('mainCategories', optionsMainCategories);
+    var optionsSubCategories = {
+        valueNames: [ 'name', 'type' ],
+        page: 10,
+        pagination: true
+    };
+    var subCategoriesList = new List('subCategories', optionsSubCategories);
+    var optionsModels = {
+        valueNames: [ 'name', 'type' ],
+        page: 10,
+        pagination: true
+    };
+    var modelList = new List('models', optionsModels);
+    </script>
 {% endblock %}
