@@ -1,10 +1,14 @@
 import json
+import os
 
-from flask import Blueprint, request, Response, render_template
+from flask import Blueprint, request, Response, render_template, redirect, url_for
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
+from werkzeug.utils import secure_filename
 
 from app import db
+from app.banner.controllers import allowed_file
+from app.common import constants
 from app.dealer.models import Dealer, DealerPhone, DealerFax
 from app.service_center.models import ServiceCenterVersion, City, ServiceCenter, ServiceCenterPhone, ServiceCenterFax
 
@@ -104,3 +108,17 @@ def index():
                 'city': dealer.City.name
             })
         return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d)
+    elif request.method == 'POST':
+        city = request.args.get('city')
+        if city:
+            try:
+                result = City(
+                    name=request.form['name']
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))

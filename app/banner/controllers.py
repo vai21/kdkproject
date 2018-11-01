@@ -1,10 +1,14 @@
 import json
+import os
 
-from flask import Blueprint, request, Response, render_template
+from flask import Blueprint, request, Response, render_template, url_for, redirect
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
-
+from werkzeug.utils import secure_filename
 from app.banner.models import Banner, BannerVersion
+from app.common import constants
+from app import db
+from app.common.decorators import allowed_file
 
 mod = Blueprint('banner', __name__, url_prefix='/api/v2/banner')
 mod_view = Blueprint('banner_view', __name__, url_prefix='/banner')
@@ -46,3 +50,39 @@ def index():
     if request.method == 'GET':
         results = Banner.query.order_by(Banner.id).all()
         return render_template('banner/index.html', results=results)
+    elif request.method == 'POST':
+        try:
+            filename = ''
+            if 'src' not in request.files:
+                print('No file part')
+            file = request.files['src']
+            if file.filename == '':
+                print('No selected file')
+            if file and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                file.save(os.path.join(constants.banner_path_insert, filename))
+
+            result = Banner(
+                name=request.form['name'],
+                src=constants.banner_path_view + filename,
+            )
+            db.session.add(result)
+            db.session.commit()
+
+            version = BannerVersion.query.order_by(BannerVersion.id.desc()).first()
+            version.current = False
+            db.session.add(version)
+            db.session.commit()
+
+            new_version = int(version.version) + 1
+            update = BannerVersion(
+                version=new_version,
+                current=True
+            )
+            db.session.add(update)
+            db.session.commit()
+
+            return redirect(url_for('banner_view.index'))
+
+        except():
+            return redirect(url_for('banner_view.index', message='Can not process'))
