@@ -305,7 +305,7 @@
                         <td>{{ city.id }}</td>
                         <td class="name">{{ city.name}}</td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('service_center_view.index') }}?delete-city=1&id={{ city.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -351,9 +351,9 @@
                             {% endfor %}
                         </td>
                         <td class="city">{{ dealer.city }}</td>
-                        <td><a href="" class="btn btn-default createPhoneDealer" data-id="{{ dealer.id }}" data-toggle="modal" data-target="#createPhoneDealer">Add Phone / Fax</a></td>
+                        <td><a href="#" class="btn btn-default createPhoneDealer" data-id="{{ dealer.id }}" data-toggle="modal" data-target="#createPhoneDealer">Add Phone / Fax</a></td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('service_center_view.index') }}?delete-dealer=1&id={{ dealer.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -400,9 +400,9 @@
                             {% endfor %}
                         </td>
                         <td class="city">{{ service_center.city }}</td>
-                        <td><a href="" class="btn btn-default createPhoneServiceCenter" data-id="{{ service_center.id }}" data-toggle="modal" data-target="#createPhoneServiceCenter">Add Phone / Fax</a></td>
+                        <td><a href="#" class="btn btn-default createPhoneServiceCenter" data-id="{{ service_center.id }}" data-toggle="modal" data-target="#createPhoneServiceCenter">Add Phone / Fax</a></td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('service_center_view.index') }}?delete-service-center=1&id={{ service_center.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>

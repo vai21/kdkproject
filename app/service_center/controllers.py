@@ -1,7 +1,8 @@
 import json
 
 from flask import Blueprint, request, Response, render_template, redirect, url_for
-from sqlalchemy import desc
+from sqlalchemy import desc, func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import NoResultFound
 
 from app import db
@@ -70,40 +71,116 @@ def index():
 @mod_view.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        cities = City.query.order_by(City.id).all()
-        service_centers = db.session.query(ServiceCenter, City)\
-            .join(City, ServiceCenter.city == City.id)\
-            .order_by(ServiceCenter.id)\
-            .all()
-        res_sc = []
-        for service_center in service_centers:
-            rs_scp = ServiceCenterPhone.query.filter_by(servicecenter=service_center.ServiceCenter.id).all()
-            rs_scf = ServiceCenterFax.query.filter_by(servicecenter=service_center.ServiceCenter.id).all()
-            res_sc.append({
-                'id': service_center.ServiceCenter.id,
-                'name': service_center.ServiceCenter.name,
-                'address': service_center.ServiceCenter.address,
-                'phone': rs_scp,
-                'fax': rs_scf,
-                'city': service_center.City.name
-            })
-        dealers = db.session.query(Dealer, City)\
-            .join(City, Dealer.city == City.id)\
-            .order_by(Dealer.id)\
-            .all()
-        res_d = []
-        for dealer in dealers:
-            rs_dp = DealerPhone.query.filter_by(dealer=dealer.Dealer.id).all()
-            rs_df = DealerFax.query.filter_by(dealer=dealer.Dealer.id).all()
-            res_d.append({
-                'id': dealer.Dealer.id,
-                'name': dealer.Dealer.name,
-                'address': dealer.Dealer.address,
-                'phone': rs_dp,
-                'fax': rs_df,
-                'city': dealer.City.name
-            })
-        return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d)
+        delete_city = request.args.get('delete-city')
+        delete_dealer = request.args.get('delete-dealer')
+        delete_service_center = request.args.get('delete-service-center')
+        if delete_city:
+            try:
+                id = request.args.get('id')
+                City.query.filter_by(id=id).delete()
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except IntegrityError:
+                return redirect(url_for('service_center_view.index', message='This data have related data linked'))
+        elif delete_dealer:
+            try:
+                id = request.args.get('id')
+
+                count_dealer_phone = db.session.query(func.count(DealerPhone.id)).filter_by(dealer=id).scalar()
+                if count_dealer_phone > 0:
+                    DealerPhone.query.filter_by(dealer=id).delete()
+                    db.session.commit()
+
+                count_dealer_fax = db.session.query(func.count(DealerFax.id)).filter_by(dealer=id).scalar()
+                if count_dealer_fax > 0:
+                    DealerFax.query.filter_by(dealer=id).delete()
+                    db.session.commit()
+
+                Dealer.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except IntegrityError:
+                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+        elif delete_service_center:
+            try:
+                id = request.args.get('id')
+
+                count_service_center_phone = db.session.query(func.count(ServiceCenterPhone.id)).filter_by(servicecenter=id).scalar()
+                if count_service_center_phone > 0:
+                    ServiceCenterPhone.query.filter_by(servicecenter=id).delete()
+                    db.session.commit()
+
+                count_service_center_fax = db.session.query(func.count(ServiceCenterFax.id)).filter_by(servicecenter=id).scalar()
+                if count_service_center_fax > 0:
+                    ServiceCenterFax.query.filter_by(servicecenter=id).delete()
+                    db.session.commit()
+
+                ServiceCenter.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except IntegrityError:
+                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+        else:
+            cities = City.query.order_by(City.id).all()
+            service_centers = db.session.query(ServiceCenter, City)\
+                .join(City, ServiceCenter.city == City.id)\
+                .order_by(ServiceCenter.id)\
+                .all()
+            res_sc = []
+            for service_center in service_centers:
+                rs_scp = ServiceCenterPhone.query.filter_by(servicecenter=service_center.ServiceCenter.id).all()
+                rs_scf = ServiceCenterFax.query.filter_by(servicecenter=service_center.ServiceCenter.id).all()
+                res_sc.append({
+                    'id': service_center.ServiceCenter.id,
+                    'name': service_center.ServiceCenter.name,
+                    'address': service_center.ServiceCenter.address,
+                    'phone': rs_scp,
+                    'fax': rs_scf,
+                    'city': service_center.City.name
+                })
+            dealers = db.session.query(Dealer, City)\
+                .join(City, Dealer.city == City.id)\
+                .order_by(Dealer.id)\
+                .all()
+            res_d = []
+            for dealer in dealers:
+                rs_dp = DealerPhone.query.filter_by(dealer=dealer.Dealer.id).all()
+                rs_df = DealerFax.query.filter_by(dealer=dealer.Dealer.id).all()
+                res_d.append({
+                    'id': dealer.Dealer.id,
+                    'name': dealer.Dealer.name,
+                    'address': dealer.Dealer.address,
+                    'phone': rs_dp,
+                    'fax': rs_df,
+                    'city': dealer.City.name
+                })
+            return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d)
     elif request.method == 'POST':
         city = request.args.get('city')
         dealer = request.args.get('dealer')
@@ -120,7 +197,7 @@ def index():
 
                 return redirect(url_for('service_center_view.index'))
 
-            except:
+            except():
                 return redirect(url_for('service_center_view.index', message='Can not process'))
         elif dealer:
             try:
