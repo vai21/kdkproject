@@ -1,15 +1,11 @@
 import json
-import os
 
 from flask import Blueprint, request, Response, render_template, redirect, url_for
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
-from werkzeug.utils import secure_filename
 
 from app import db
-from app.banner.controllers import allowed_file
-from app.common import constants
-from app.dealer.models import Dealer, DealerPhone, DealerFax
+from app.dealer.models import Dealer, DealerPhone, DealerFax, DealerVersion
 from app.service_center.models import ServiceCenterVersion, City, ServiceCenter, ServiceCenterPhone, ServiceCenterFax
 
 mod = Blueprint('service_center', __name__, url_prefix='/api/v2/service-center')
@@ -110,6 +106,10 @@ def index():
         return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d)
     elif request.method == 'POST':
         city = request.args.get('city')
+        dealer = request.args.get('dealer')
+        service_center = request.args.get('service-center')
+        phone_dealer = request.args.get('phone-dealer')
+        phone_service_center = request.args.get('phone-service-center')
         if city:
             try:
                 result = City(
@@ -120,5 +120,127 @@ def index():
 
                 return redirect(url_for('service_center_view.index'))
 
+            except:
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif dealer:
+            try:
+                result = Dealer(
+                    name=request.form['name'],
+                    address=request.form['address'],
+                    city=request.form['city'],
+                    phone=" "
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif service_center:
+            try:
+                result = ServiceCenter(
+                    name=request.form['name'],
+                    address=request.form['address'],
+                    city=request.form['city'],
+                    phone=" "
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif phone_dealer:
+            try:
+                type = request.form['type']
+                if type == 'Phone':
+                    result = DealerPhone(
+                        phone=request.form['number'],
+                        dealer=request.form['id']
+                    )
+                    db.session.add(result)
+                    db.session.commit()
+                elif type == 'Fax':
+                    result = DealerFax(
+                        fax=request.form['number'],
+                        dealer=request.form['id']
+                    )
+                    db.session.add(result)
+                    db.session.commit()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif phone_service_center:
+            try:
+                type = request.form['type']
+                if type == 'Phone':
+                    result = ServiceCenterPhone(
+                        phone=request.form['number'],
+                        servicecenter=request.form['id']
+                    )
+                    db.session.add(result)
+                    db.session.commit()
+                elif type == 'Fax':
+                    result = ServiceCenterFax(
+                        fax=request.form['number'],
+                        servicecenter=request.form['id']
+                    )
+                    db.session.add(result)
+                    db.session.commit()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
             except():
                 return redirect(url_for('service_center_view.index', message='Can not process'))

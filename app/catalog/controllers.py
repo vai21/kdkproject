@@ -1,11 +1,15 @@
 import json
+import os
 
-from flask import Blueprint, Response, request, render_template
+from flask import Blueprint, Response, request, render_template, url_for
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
+from werkzeug.utils import secure_filename, redirect
 
 from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
 from app import db
+from app.common import constants
+from app.common.decorators import allowed_file
 
 mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
 mod_view = Blueprint('catalog_view', __name__, url_prefix='/catalog')
@@ -98,10 +102,232 @@ def index():
 @mod_view.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        main_categories = MainCategory.query.order_by(MainCategory.id).all()
-        sub_categories = db.session.query(SubCategory, MainCategory)\
-            .filter(SubCategory.maincategory == MainCategory.id).order_by(SubCategory.id).all()
-        models = db.session.query(Model, SubCategory)\
-            .filter(Model.subcategory == SubCategory.id).order_by(Model.id).all()
-        return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
-                               models=models)
+        delete_main_category = request.args.get('delete-main-category')
+        delete_sub_category = request.args.get('delete-sub-category')
+        delete_model = request.args.get('delete-model')
+        if delete_main_category:
+            try:
+                id = request.args.get('id')
+                result = MainCategory.query.filter_by(id=id).first()
+                filename = result.image
+                if os.path.exists('app' + str(filename)):
+                    os.remove('app' + str(filename))
+
+                MainCategory.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('catalog_view.index'))
+            except():
+                return redirect(url_for('catalog_view.index', message='Can not process'))
+        elif delete_sub_category:
+            try:
+                id = request.args.get('id')
+                result = SubCategory.query.filter_by(id=id).first()
+                filename = result.image
+                if os.path.exists('app' + str(filename)):
+                    os.remove('app' + str(filename))
+
+                SubCategory.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('catalog_view.index'))
+            except():
+                return redirect(url_for('catalog_view.index', message='Can not process'))
+        elif delete_model:
+            try:
+                id = request.args.get('id')
+                result = Model.query.filter_by(id=id).first()
+                image = result.image
+                dimension = result.dimension
+                graph = result.graph
+
+                if os.path.exists('app' + str(image)):
+                    os.remove('app' + str(image))
+                if os.path.exists('app' + str(dimension)):
+                    os.remove('app' + str(dimension))
+                if os.path.exists('app' + str(graph)):
+                    os.remove('app' + str(graph))
+
+                Model.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('catalog_view.index'))
+            except():
+                return redirect(url_for('catalog_view.index', message='Can not process'))
+        else:
+            main_categories = MainCategory.query.order_by(MainCategory.id).all()
+            sub_categories = db.session.query(SubCategory, MainCategory)\
+                .filter(SubCategory.maincategory == MainCategory.id).order_by(SubCategory.id).all()
+            models = db.session.query(Model, SubCategory)\
+                .filter(Model.subcategory == SubCategory.id).order_by(Model.id).all()
+            return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
+                                   models=models)
+    elif request.method == 'POST':
+        main_category = request.args.get('main-category')
+        sub_category = request.args.get('sub-category')
+        model = request.args.get('model')
+        if main_category:
+            try:
+                filename = ''
+                if 'image' not in request.files:
+                    print('No file part')
+                file = request.files['image']
+                if file.filename == '':
+                    print('No selected file')
+                if file and allowed_file(file.filename):
+                    filename = secure_filename(file.filename)
+                    file.save(os.path.join(constants.main_category_path_insert, filename))
+
+                result = MainCategory(
+                    name=request.form['name'],
+                    image=constants.main_category_path_view + filename,
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('catalog_view.index'))
+            except():
+                return redirect(url_for('catalog_view.index', message='Can not process'))
+        elif sub_category:
+            try:
+                filename = ''
+                if 'image' not in request.files:
+                    print('No file part')
+                file = request.files['image']
+                if file.filename == '':
+                    print('No selected file')
+                if file and allowed_file(file.filename):
+                    filename = secure_filename(file.filename)
+                    file.save(os.path.join(constants.sub_category_path_insert, filename))
+
+                result = SubCategory(
+                    name=request.form['name'],
+                    image=constants.sub_category_path_view + filename,
+                    type=request.form['type'],
+                    maincategory=request.form['maincategory']
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('catalog_view.index'))
+            except():
+                return redirect(url_for('catalog_view.index', message='Can not process'))
+        elif model:
+            try:
+                if 'image' not in request.files:
+                    print('No file part')
+                file = request.files['image']
+                if file.filename == '':
+                    print('No selected file')
+                if file and allowed_file(file.filename):
+                    filename = secure_filename(file.filename)
+                    file.save(os.path.join(constants.model_path_insert, filename))
+
+                if 'dimension' not in request.files:
+                    print('No file part')
+                file_dimensi = request.files['dimension']
+                if file_dimensi.filename == '':
+                    print('No selected file')
+                if file_dimensi and allowed_file(file_dimensi.filename):
+                    filename_dimensi = secure_filename(file_dimensi.filename)
+                    file.save(os.path.join(constants.model_dimensi_path_insert, filename_dimensi))
+
+                if 'graph' not in request.files:
+                    print('No file part')
+                file_graph = request.files['graph']
+                if file_graph.filename == '':
+                    print('No selected file')
+                if file_graph and allowed_file(file_graph.filename):
+                    filename_graph = secure_filename(file_graph.filename)
+                    file.save(os.path.join(constants.model_graph_path_insert, filename_graph))
+
+                result = Model(
+                    name=request.form['name'],
+                    image=constants.model_path_view + filename,
+                    dimension=constants.model_dimensi_path_view + filename_dimensi,
+                    graph=constants.model_graph_path_view + filename_graph,
+                    description=request.form['description'],
+                    specification=request.form['specification'],
+                    subcategory=request.form['subcategory']
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('catalog_view.index'))
+            except():
+                return redirect(url_for('catalog_view.index', message='Can not process'))

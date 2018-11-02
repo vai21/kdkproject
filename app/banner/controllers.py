@@ -48,8 +48,35 @@ def index():
 @mod_view.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        results = Banner.query.order_by(Banner.id).all()
-        return render_template('banner/index.html', results=results)
+        delete = request.args.get('delete')
+        if delete:
+            try:
+                id = request.args.get('id')
+                result = Banner.query.filter_by(id=id).first()
+                filename = result.src
+                if os.path.exists('app' + str(filename)):
+                    os.remove('app' + str(filename))
+                Banner.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = BannerVersion.query.order_by(BannerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = BannerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('banner_view.index'))
+            except():
+                return redirect(url_for('banner_view.index', message='Can not process'))
+        else:
+            results = Banner.query.order_by(Banner.id).all()
+            return render_template('banner/index.html', results=results)
     elif request.method == 'POST':
         try:
             filename = ''

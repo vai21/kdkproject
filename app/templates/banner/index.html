@@ -135,7 +135,7 @@
                             {% endif %}
                         </td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('banner_view.index') }}?delete=1&id={{ result.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>

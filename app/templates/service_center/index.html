@@ -62,11 +62,9 @@
                     </button>
                     <h4 class="modal-title" id="createServiceCenterTitle">Create Service Center</h4>
                 </div>
-                <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" class="form-horizontal accountForm">
+                <form action="{{ url_for('service_center_view.index') }}?service-center=1" method="post" class="form-horizontal">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
-                        <input type="hidden" name="accountId" value="" class="accountId" />
-                        <input type="hidden" name="typeAction" value="" class="typeAction" />
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -76,7 +74,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <label class="col-sm-2 control-label">Address:</label>
                                     <div class="col-sm-10">
                                         <input type="text" name="address" class="form-control" placeholder="address" />
                                     </div>
@@ -85,6 +83,9 @@
                                     <label class="col-sm-2 control-label">City:</label>
                                     <div class="col-sm-10">
                                         <select name="city" class="form-control">
+                                            {% for city in cities %}
+                                            <option value="{{ city.id }}">{{ city.name }}</option>
+                                            {% endfor %}
                                         </select>
                                     </div>
                                 </div>
@@ -110,11 +111,9 @@
                     </button>
                     <h4 class="modal-title" id="createDealerTitle">Create Dealer</h4>
                 </div>
-                <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" class="form-horizontal accountForm">
+                <form action="{{ url_for('service_center_view.index') }}?dealer=1" method="post" class="form-horizontal">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
-                        <input type="hidden" name="accountId" value="" class="accountId" />
-                        <input type="hidden" name="typeAction" value="" class="typeAction" />
                         <div class="row">
                             <div class="form-group">
                                 <label class="col-sm-2 control-label">Name:</label>
@@ -123,7 +122,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-sm-2 control-label">Image:</label>
+                                <label class="col-sm-2 control-label">Address:</label>
                                     <div class="col-sm-10">
                                         <input type="text" name="address" class="form-control" placeholder="address" />
                                     </div>
@@ -132,7 +131,100 @@
                                 <label class="col-sm-2 control-label">City:</label>
                                 <div class="col-sm-10">
                                     <select name="city" class="form-control">
+                                        {% for city in cities %}
+                                        <option value="{{ city.id }}">{{ city.name }}</option>
+                                        {% endfor %}
                                     </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal Create Phone / Fax Dealer -->
+    <div id="createPhoneDealer" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createPhoneDealer" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="createPhoneDealerTitle">Add Phone / Fax Dealer</h4>
+                </div>
+                <form action="{{ url_for('service_center_view.index') }}?phone-dealer=1" method="post" class="form-horizontal">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <input type="hidden" name="id" id="phoneId" />
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="number"class="form-control" placeholder="number" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Type:</label>
+                                    <div class="col-sm-10">
+                                        <select name="type" class="form-control">
+                                            <option value="Phone">Phone</option>
+                                            <option value="Fax">Fax</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal Create Phone / Fax Service Center -->
+    <div id="createPhoneServiceCenter" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createPhoneServiceCenter" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="createPhoneServiceCenterTitle">Add Phone / Fax Service Center</h4>
+                </div>
+                <form action="{{ url_for('service_center_view.index') }}?phone-service-center=1" method="post" class="form-horizontal">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <input type="hidden" name="id" id="phoneSCId" />
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" id="m" name="number" class="form-control" placeholder="number" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Type:</label>
+                                    <div class="col-sm-10">
+                                        <select name="type" class="form-control">
+                                            <option value="Phone">Phone</option>
+                                            <option value="Fax">Fax</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -259,7 +351,7 @@
                             {% endfor %}
                         </td>
                         <td class="city">{{ dealer.city }}</td>
-                        <td><a href="" class="btn btn-default">Add Phone / Fax</a></td>
+                        <td><a href="" class="btn btn-default createPhoneDealer" data-id="{{ dealer.id }}" data-toggle="modal" data-target="#createPhoneDealer">Add Phone / Fax</a></td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
                         <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
@@ -308,7 +400,7 @@
                             {% endfor %}
                         </td>
                         <td class="city">{{ service_center.city }}</td>
-                        <td><a href="" class="btn btn-default">Add Phone / Fax</a></td>
+                        <td><a href="" class="btn btn-default createPhoneServiceCenter" data-id="{{ service_center.id }}" data-toggle="modal" data-target="#createPhoneServiceCenter">Add Phone / Fax</a></td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
                         <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
@@ -324,6 +416,7 @@
 {% block js %}
     <script type="text/javascript" src="/static/themes/js/lib.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+<!-- List js  -->
     <script>
     var optionsCities = {
         valueNames: [ 'name' ],
@@ -345,5 +438,16 @@
         pagination: true
     };
     var serviceCentersList = new List('serviceCenters', optionsServiceCenters);
+    </script>
+<!-- modal data -->
+    <script>
+        $(document).on("click", ".createPhoneDealer", function () {
+             var myPhoneId = $(this).data('id');
+             $(".modal-body #phoneId").val( myPhoneId );
+        });
+         $(document).on("click", ".createPhoneServiceCenter", function () {
+             var myPhoneId = $(this).data('id');
+             $(".modal-body #phoneSCId").val( myPhoneId );
+        });
     </script>
 {% endblock %}

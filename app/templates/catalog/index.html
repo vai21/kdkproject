@@ -29,11 +29,9 @@
                     </button>
                     <h4 class="modal-title" id="createMainCategoryTitle">Create Main Category</h4>
                 </div>
-                <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" id="accountForm" class="form-horizontal accountForm">
+                <form action="{{ url_for('catalog_view.index') }}?main-category=1" method="post" id="accountForm" class="form-horizontal" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
-                        <input type="hidden" name="accountId" value="" class="accountId" />
-                        <input type="hidden" name="typeAction" id="typeAction" value="" class="typeAction" />
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -70,11 +68,9 @@
                     </button>
                     <h4 class="modal-title" id="createSubCategoryTitle">Create Sub Category</h4>
                 </div>
-                <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" class="form-horizontal accountForm">
+                <form action="{{ url_for('catalog_view.index') }}?sub-category=1" method="post" class="form-horizontal" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
-                        <input type="hidden" name="accountId" value="" class="accountId" />
-                        <input type="hidden" name="typeAction" value="" class="typeAction" />
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -101,7 +97,10 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Main Category:</label>
                                     <div class="col-sm-10">
-                                        <select name="mainCategory" class="form-control">
+                                        <select name="maincategory" class="form-control">
+                                            {% for main_category in main_categories %}
+                                            <option value="{{ main_category.id }}">{{ main_category.name}}</option>
+                                            {% endfor %}
                                         </select>
                                     </div>
                                 </div>
@@ -125,13 +124,11 @@
                     <button type="button" class="close" data-dismiss="modal">
                         <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
                     </button>
-                    <h4 class="modal-title" id="createModelTitle">Create Model Category</h4>
+                    <h4 class="modal-title" id="createModelTitle">Create Model</h4>
                 </div>
-                <form action="{{ url_for('accounts.accounts') }}" method="post" name="accountForm" class="form-horizontal accountForm">
+                <form action="{{ url_for('catalog_view.index') }}?model=1" method="post" class="form-horizontal" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
-                        <input type="hidden" name="accountId" value="" class="accountId" />
-                        <input type="hidden" name="typeAction" value="" class="typeAction" />
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -149,7 +146,10 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Sub Category:</label>
                                     <div class="col-sm-10">
-                                        <select name="mainCategory" class="form-control">
+                                        <select name="subcategory" class="form-control">
+                                            {% for sub_category in sub_categories %}
+                                            <option value="{{ sub_category.SubCategory.id }}">{{ sub_category.SubCategory.name }} - {{ sub_category.SubCategory.type }}</option>
+                                            {% endfor %}
                                         </select>
                                     </div>
                                 </div>
@@ -263,7 +263,7 @@
                             {% endif %}
                         </td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('catalog_view.index') }}?delete-main-category=1&id={{ main_category.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 <tbody>
@@ -308,7 +308,7 @@
                         </td>
                         <td>{{ sub_category.MainCategory.name }}</td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('catalog_view.index') }}?delete-sub-category=1&id={{ sub_category.SubCategory.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -365,7 +365,7 @@
                         </td>
                         <td>{{ model.SubCategory.name}}</td>
                         <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="{{ url_for('catalog_view.index' )}}?delete-model=1&id={{ model.Model.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>
