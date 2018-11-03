@@ -478,8 +478,9 @@
                     <th>Id</th>
                     <th>Name</th>
                     <th>Address</th>
-                    <th>Phone</th>
                     <th>City</th>
+                    <th>Phone</th>
+                    <th>Delete Phone</th>
                     <th colspan="3">Action</th>
                 </thead>
                 <tbody class="list">
@@ -488,6 +489,7 @@
                         <td>{{ dealer.id }}</td>
                         <td class="name">{{ dealer.name }}</td>
                         <td class="address">{{ dealer.address }}</td>
+                        <td class="city">{{ dealer.city }}</td>
                         <td class="phone">
                             {% for dp in dealer.phone %}
                                 Phone: {{ dp.phone }}<br>
@@ -496,7 +498,18 @@
                                 Fax: {{ df.fax }}<br>
                             {% endfor %}
                         </td>
-                        <td class="city">{{ dealer.city }}</td>
+                        <td >
+                            {% for dp in dealer.phone %}
+                                <a href="{{ url_for('service_center_view.index' )}}?delete-dp=1&id={{ dp.id }}" onclick="return confirm('Are you sure?')">
+                                    <img src="/static/assets/delete.png" width="20px"/>
+                                </a><br>
+                            {% endfor %}
+                            {% for df in dealer.fax %}
+                                <a href="{{ url_for('service_center_view.index' )}}?delete-df=1&id={{ df.id }}" onclick="return confirm('Are you sure?')">
+                                    <img src="/static/assets/delete.png" width="20px"/>
+                                </a><br>
+                            {% endfor %}
+                        </td>
                         <td><a href="#" class="btn btn-default createPhoneDealer" data-id="{{ dealer.id }}"
                                data-toggle="modal" data-target="#createPhoneDealer">Add Phone / Fax</a></td>
                         <td><a href="#" class="btn btn-blue editDealer" data-id="{{ dealer.id }}"
@@ -531,8 +544,9 @@
                     <th>Id</th>
                     <th>Name</th>
                     <th>Address</th>
-                    <th>Phone</th>
                     <th>City</th>
+                    <th>Phone</th>
+                    <th>Delete Phone</th>
                     <th colspan="3">Action</th>
                 </thead>
                 <tbody class="list">
@@ -541,15 +555,29 @@
                         <td>{{ service_center.id }}</td>
                         <td class="name">{{ service_center.name }}</td>
                         <td class="address">{{ service_center.address }}</td>
+                        <td class="city">{{ service_center.city }}</td>
                         <td class="phone">
                             {% for scp in service_center.phone %}
-                                Phone: {{ scp.phone }}<br>
+                            Phone: {{ scp.phone }} <br>
                             {% endfor %}
                             {% for scf in service_center.fax %}
-                                Fax: {{ scf.fax }}<br>
+                            Fax: {{ scf.fax }}<br>
                             {% endfor %}
                         </td>
-                        <td class="city">{{ service_center.city }}</td>
+                        <td>
+                            {% for scp in service_center.phone %}
+                            <a href="{{ url_for('service_center_view.index' )}}?delete-scp=1&id={{ scp.id }}" onclick="return confirm('Are you sure?')">
+                                <img src="/static/assets/delete.png" width="20px"/>
+                            </a>
+                            <br>
+                            {% endfor %}
+                            {% for scf in service_center.fax %}
+                             <a href="{{ url_for('service_center_view.index' )}}?delete-scf=1&id={{ scf.id }}" onclick="return confirm('Are you sure?')">
+                                <img src="/static/assets/delete.png" width="20px"/>
+                            </a>
+                            <br>
+                            {% endfor %}
+                        </td>
                         <td><a href="#" class="btn btn-default createPhoneServiceCenter" data-id="{{ service_center.id }}" data-toggle="modal" data-target="#createPhoneServiceCenter">Add Phone / Fax</a></td>
                         <td><a href="#" class="btn btn-blue editServiceCenter" data-id="{{ service_center.id }}" data-name="{{ service_center.name }}" data-address="{{ service_center.address }}" data-city="{{ service_center.city }}" data-toggle="modal" data-target="#editServiceCenter">Edit</a></td>
                         <td><a href="{{ url_for('service_center_view.index') }}?delete-service-center=1&id={{ service_center.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>

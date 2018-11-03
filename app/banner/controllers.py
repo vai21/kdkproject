@@ -1,14 +1,16 @@
 import json
 import os
 
-from flask import Blueprint, request, Response, render_template, url_for, redirect
+from flask import Blueprint, request, Response, render_template, url_for, redirect, session, g
 from sqlalchemy import desc
 from sqlalchemy.orm.exc import NoResultFound
 from werkzeug.utils import secure_filename
+
+from app import db
+from app.accounts.models import User
 from app.banner.models import Banner, BannerVersion
 from app.common import constants
-from app import db
-from app.common.decorators import allowed_file
+from app.common.decorators import allowed_file, requires_login
 
 mod = Blueprint('banner', __name__, url_prefix='/api/v2/banner')
 mod_view = Blueprint('banner_view', __name__, url_prefix='/banner')
@@ -45,7 +47,18 @@ def index():
     return Response(response=json.dumps(result), mimetype="application/json")
 
 
+@mod_view.before_request
+def before_request():
+    """
+    pull user's profile from the database before every request are treated
+    """
+    g.user = None
+    if 'user_id' in session:
+        g.user = User.query.get(session['user_id'])
+
+
 @mod_view.route('/', methods=['GET', 'POST'])
+@requires_login
 def index():
     if request.method == 'GET':
         delete = request.args.get('delete')

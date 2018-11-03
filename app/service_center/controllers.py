@@ -1,11 +1,13 @@
 import json
 
-from flask import Blueprint, request, Response, render_template, redirect, url_for
+from flask import Blueprint, request, Response, render_template, redirect, url_for, g, session
 from sqlalchemy import desc, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import NoResultFound
 
 from app import db
+from app.accounts.models import User
+from app.common.decorators import requires_login
 from app.dealer.models import Dealer, DealerPhone, DealerFax, DealerVersion
 from app.service_center.models import ServiceCenterVersion, City, ServiceCenter, ServiceCenterPhone, ServiceCenterFax
 
@@ -68,12 +70,28 @@ def index():
     return Response(response=json.dumps(result), mimetype="application/json")
 
 
+@mod_view.before_request
+def before_request():
+    """
+    pull user's profile from the database before every request are treated
+    """
+    g.user = None
+    if 'user_id' in session:
+        g.user = User.query.get(session['user_id'])
+
+
 @mod_view.route('/', methods=['GET', 'POST'])
+@requires_login
 def index():
     if request.method == 'GET':
         delete_city = request.args.get('delete-city')
         delete_dealer = request.args.get('delete-dealer')
         delete_service_center = request.args.get('delete-service-center')
+        delete_sc_phone = request.args.get('delete-scp')
+        delete_sc_fax = request.args.get('delete-scf')
+        delete_dealer_phone = request.args.get('delete-dp')
+        delete_dealer_fax = request.args.get('delete-df')
+
         if delete_city:
             try:
                 id = request.args.get('id')
@@ -145,6 +163,86 @@ def index():
                 db.session.commit()
                 return redirect(url_for('service_center_view.index'))
             except IntegrityError:
+                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+        elif delete_sc_phone:
+            try:
+                id = request.args.get('id')
+                ServiceCenterPhone.query.filter_by(id=id).delete()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except:
+                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+        elif delete_sc_fax:
+            try:
+                id = request.args.get('id')
+                ServiceCenterFax.query.filter_by(id=id).delete()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except:
+                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+        elif delete_dealer_phone:
+            try:
+                id = request.args.get('id')
+                DealerPhone.query.filter_by(id=id).delete()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except:
+                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+        elif delete_dealer_fax:
+            try:
+                id = request.args.get('id')
+                DealerFax.query.filter_by(id=id).delete()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('service_center_view.index'))
+            except:
                 return redirect(url_for('service_center_view.index', message='Delete Failed'))
         else:
             cities = City.query.order_by(City.id).all()
@@ -370,7 +468,7 @@ def index():
 
                 result = ServiceCenter.query.filter_by(id=id).first()
                 result.name = request.form['name']
-                result.address = request.form['name']
+                result.address = request.form['address']
                 result.city = request.form['city']
                 db.session.add(result)
                 db.session.commit()

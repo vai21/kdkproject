@@ -1,16 +1,17 @@
 import json
 import os
 
-from flask import Blueprint, Response, request, render_template, url_for
+from flask import Blueprint, Response, request, render_template, url_for, g, session
 from sqlalchemy import desc
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import NoResultFound
 from werkzeug.utils import secure_filename, redirect
 
-from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
 from app import db
+from app.accounts.models import User
+from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
 from app.common import constants
-from app.common.decorators import allowed_file
+from app.common.decorators import allowed_file, requires_login
 
 mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
 mod_view = Blueprint('catalog_view', __name__, url_prefix='/catalog')
@@ -100,7 +101,18 @@ def index():
     return Response(response=json.dumps(result), mimetype="application/json")
 
 
+@mod_view.before_request
+def before_request():
+    """
+    pull user's profile from the database before every request are treated
+    """
+    g.user = None
+    if 'user_id' in session:
+        g.user = User.query.get(session['user_id'])
+
+
 @mod_view.route('/', methods=['GET', 'POST'])
+@requires_login
 def index():
     if request.method == 'GET':
         delete_main_category = request.args.get('delete-main-category')
@@ -297,7 +309,7 @@ def index():
                     print('No selected file')
                 if file_dimensi and allowed_file(file_dimensi.filename):
                     filename_dimensi = secure_filename(file_dimensi.filename)
-                    file.save(os.path.join(constants.model_dimensi_path_insert, filename_dimensi))
+                    file_dimensi.save(os.path.join(constants.model_dimensi_path_insert, filename_dimensi))
 
                 if 'graph' not in request.files:
                     print('No file part')
@@ -306,7 +318,7 @@ def index():
                     print('No selected file')
                 if file_graph and allowed_file(file_graph.filename):
                     filename_graph = secure_filename(file_graph.filename)
-                    file.save(os.path.join(constants.model_graph_path_insert, filename_graph))
+                    file_graph.save(os.path.join(constants.model_graph_path_insert, filename_graph))
 
                 result = Model(
                     name=request.form['name'],
