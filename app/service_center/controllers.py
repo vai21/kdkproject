@@ -83,6 +83,8 @@ def before_request():
 @mod_view.route('/', methods=['GET', 'POST'])
 @requires_login
 def index():
+    user = g.user
+    super_user = user.level_user_id == 1
     if request.method == 'GET':
         delete_city = request.args.get('delete-city')
         delete_dealer = request.args.get('delete-dealer')
@@ -97,9 +99,9 @@ def index():
                 id = request.args.get('id')
                 City.query.filter_by(id=id).delete()
                 db.session.commit()
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except IntegrityError:
-                return redirect(url_for('service_center_view.index', message='This data have related data linked'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='This data have related data linked'))
         elif delete_dealer:
             try:
                 id = request.args.get('id')
@@ -129,9 +131,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except IntegrityError:
-                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_service_center:
             try:
                 id = request.args.get('id')
@@ -161,9 +163,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except IntegrityError:
-                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_sc_phone:
             try:
                 id = request.args.get('id')
@@ -181,9 +183,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except:
-                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_sc_fax:
             try:
                 id = request.args.get('id')
@@ -203,7 +205,7 @@ def index():
                 db.session.commit()
                 return redirect(url_for('service_center_view.index'))
             except:
-                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_dealer_phone:
             try:
                 id = request.args.get('id')
@@ -223,7 +225,7 @@ def index():
                 db.session.commit()
                 return redirect(url_for('service_center_view.index'))
             except:
-                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_dealer_fax:
             try:
                 id = request.args.get('id')
@@ -241,9 +243,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except:
-                return redirect(url_for('service_center_view.index', message='Delete Failed'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         else:
             cities = City.query.order_by(City.id).all()
             service_centers = db.session.query(ServiceCenter, City)\
@@ -278,7 +280,7 @@ def index():
                     'fax': rs_df,
                     'city': dealer.City.name
                 })
-            return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d)
+            return render_template('service_center/index.html', cities=cities, service_centers=res_sc, dealers=res_d, super_user=super_user)
     elif request.method == 'POST':
         city = request.args.get('city')
         dealer = request.args.get('dealer')
@@ -297,10 +299,10 @@ def index():
                 db.session.add(result)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
 
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif dealer:
             try:
                 result = Dealer(
@@ -325,9 +327,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif service_center:
             try:
                 result = ServiceCenter(
@@ -352,9 +354,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif phone_dealer:
             try:
                 type = request.form['type']
@@ -386,9 +388,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif phone_service_center:
             try:
                 type = request.form['type']
@@ -420,9 +422,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif edit_city:
             try:
                 id = request.form['id']
@@ -458,10 +460,10 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
 
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif edit_service_center:
             try:
                 id = request.form['id']
@@ -486,10 +488,10 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
 
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif edit_dealer:
             try:
                 id = request.form['id']
@@ -514,7 +516,7 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('service_center_view.index'))
+                return redirect(url_for('service_center_view.index', super_user=super_user))
 
             except():
-                return redirect(url_for('service_center_view.index', message='Can not process'))
+                return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))

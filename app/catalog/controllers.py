@@ -114,6 +114,8 @@ def before_request():
 @mod_view.route('/', methods=['GET', 'POST'])
 @requires_login
 def index():
+    user = g.user
+    super_user = user.level_user_id == 1
     if request.method == 'GET':
         delete_main_category = request.args.get('delete-main-category')
         delete_sub_category = request.args.get('delete-sub-category')
@@ -141,9 +143,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except IntegrityError:
-                return redirect(url_for('catalog_view.index', message='Delete Failed'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_sub_category:
             try:
                 id = request.args.get('id')
@@ -167,9 +169,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except IntegrityError:
-                return redirect(url_for('catalog_view.index', message='Delete Failed'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_model:
             try:
                 id = request.args.get('id')
@@ -200,9 +202,9 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         else:
             main_categories = MainCategory.query.order_by(MainCategory.id).all()
             sub_categories = db.session.query(SubCategory, MainCategory)\
@@ -210,7 +212,7 @@ def index():
             models = db.session.query(Model, SubCategory)\
                 .filter(Model.subcategory == SubCategory.id).order_by(Model.id).all()
             return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
-                                   models=models)
+                                   models=models, super_user=super_user)
     elif request.method == 'POST':
         main_category = request.args.get('main-category')
         sub_category = request.args.get('sub-category')
@@ -251,9 +253,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         elif sub_category:
             try:
                 filename = ''
@@ -288,9 +290,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         elif model:
             try:
                 if 'image' not in request.files:
@@ -345,9 +347,9 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         elif edit_main_category:
             try:
                 id = request.form['id']
@@ -382,10 +384,10 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
 
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         elif edit_sub_category:
             try:
                 id = request.form['id']
@@ -428,7 +430,7 @@ def index():
                 return redirect(url_for('catalog_view.index'))
 
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         elif edit_model:
             try:
                 id = request.form['id']
@@ -576,7 +578,7 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('catalog_view.index'))
+                return redirect(url_for('catalog_view.index', super_user=super_user))
 
             except():
-                return redirect(url_for('catalog_view.index', message='Can not process'))
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))

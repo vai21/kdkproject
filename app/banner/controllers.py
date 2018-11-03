@@ -60,6 +60,8 @@ def before_request():
 @mod_view.route('/', methods=['GET', 'POST'])
 @requires_login
 def index():
+    user = g.user
+    super_user = user.level_user_id == 1
     if request.method == 'GET':
         delete = request.args.get('delete')
         if delete:
@@ -84,12 +86,12 @@ def index():
                 )
                 db.session.add(update)
                 db.session.commit()
-                return redirect(url_for('banner_view.index'))
+                return redirect(url_for('banner_view.index', super_user=super_user))
             except():
-                return redirect(url_for('banner_view.index', message='Can not process'))
+                return redirect(url_for('banner_view.index', super_user=super_user, message='Can not process'))
         else:
             results = Banner.query.order_by(Banner.id).all()
-            return render_template('banner/index.html', results=results)
+            return render_template('banner/index.html', super_user=super_user, results=results)
     elif request.method == 'POST':
         edit = request.args.get('edit')
         if edit:
@@ -126,10 +128,10 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('banner_view.index'))
+                return redirect(url_for('banner_view.index', super_user=super_user))
 
-            except():
-                return redirect(url_for('banner_view.index', message='Can not process'))
+            except:
+                return redirect(url_for('banner_view.index', super_user=super_user, message='Can not process'))
         else:
             try:
                 filename = ''
@@ -162,7 +164,7 @@ def index():
                 db.session.add(update)
                 db.session.commit()
 
-                return redirect(url_for('banner_view.index'))
+                return redirect(url_for('banner_view.index', super_user=super_user))
 
-            except():
-                return redirect(url_for('banner_view.index', message='Can not process'))
+            except:
+                return redirect(url_for('banner_view.index', super_user=super_user, message='Can not process'))
