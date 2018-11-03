@@ -78,38 +78,78 @@ def index():
             results = Banner.query.order_by(Banner.id).all()
             return render_template('banner/index.html', results=results)
     elif request.method == 'POST':
-        try:
-            filename = ''
-            if 'src' not in request.files:
-                print('No file part')
-            file = request.files['src']
-            if file.filename == '':
-                print('No selected file')
-            if file and allowed_file(file.filename):
-                filename = secure_filename(file.filename)
-                file.save(os.path.join(constants.banner_path_insert, filename))
+        edit = request.args.get('edit')
+        if edit:
+            try:
+                id = request.form['id']
+                file = request.files['src']
+                if file.filename == '':
+                    print('No file part')
+                    result = Banner.query.filter_by(id=id).first()
+                    result.name = request.form['name']
+                    db.session.add(result)
+                    db.session.commit()
+                else:
+                    if file and allowed_file(file.filename):
+                        filename = secure_filename(file.filename)
+                        file.save(os.path.join(constants.banner_path_insert, filename))
 
-            result = Banner(
-                name=request.form['name'],
-                src=constants.banner_path_view + filename,
-            )
-            db.session.add(result)
-            db.session.commit()
+                        result = Banner.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.src = constants.banner_path_view + filename
+                        db.session.add(result)
+                        db.session.commit()
 
-            version = BannerVersion.query.order_by(BannerVersion.id.desc()).first()
-            version.current = False
-            db.session.add(version)
-            db.session.commit()
+                version = BannerVersion.query.order_by(BannerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
 
-            new_version = int(version.version) + 1
-            update = BannerVersion(
-                version=new_version,
-                current=True
-            )
-            db.session.add(update)
-            db.session.commit()
+                new_version = int(version.version) + 1
+                update = BannerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
 
-            return redirect(url_for('banner_view.index'))
+                return redirect(url_for('banner_view.index'))
 
-        except():
-            return redirect(url_for('banner_view.index', message='Can not process'))
+            except():
+                return redirect(url_for('banner_view.index', message='Can not process'))
+        else:
+            try:
+                filename = ''
+                if 'src' not in request.files:
+                    print('No file part')
+                file = request.files['src']
+                if file.filename == '':
+                    print('No selected file')
+                if file and allowed_file(file.filename):
+                    filename = secure_filename(file.filename)
+                    file.save(os.path.join(constants.banner_path_insert, filename))
+
+                result = Banner(
+                    name=request.form['name'],
+                    src=constants.banner_path_view + filename,
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = BannerVersion.query.order_by(BannerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = BannerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('banner_view.index'))
+
+            except():
+                return redirect(url_for('banner_view.index', message='Can not process'))

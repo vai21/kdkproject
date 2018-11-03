@@ -187,6 +187,10 @@ def index():
         service_center = request.args.get('service-center')
         phone_dealer = request.args.get('phone-dealer')
         phone_service_center = request.args.get('phone-service-center')
+        edit_city = request.args.get('edit-city')
+        edit_service_center = request.args.get('edit-service-center')
+        edit_dealer = request.args.get('edit-dealer')
+
         if city:
             try:
                 result = City(
@@ -319,5 +323,100 @@ def index():
                 db.session.commit()
 
                 return redirect(url_for('service_center_view.index'))
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif edit_city:
+            try:
+                id = request.form['id']
+
+                result = City.query.filter_by(id=id).first()
+                result.name = request.form['name']
+                db.session.add(result)
+                db.session.commit()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif edit_service_center:
+            try:
+                id = request.form['id']
+
+                result = ServiceCenter.query.filter_by(id=id).first()
+                result.name = request.form['name']
+                result.address = request.form['name']
+                result.city = request.form['city']
+                db.session.add(result)
+                db.session.commit()
+
+                version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ServiceCenterVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+
+            except():
+                return redirect(url_for('service_center_view.index', message='Can not process'))
+        elif edit_dealer:
+            try:
+                id = request.form['id']
+
+                result = Dealer.query.filter_by(id=id).first()
+                result.name = request.form['name']
+                result.address = request.form['name']
+                result.city = request.form['city']
+                db.session.add(result)
+                db.session.commit()
+
+                version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = DealerVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('service_center_view.index'))
+
             except():
                 return redirect(url_for('service_center_view.index', message='Can not process'))

@@ -58,8 +58,48 @@
         </div>
     </div>
 
+<!-- Modal Edit Category -->
+    <div id="editMainCategory" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editMainCategory" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="editMainCategoryTitle">Edit Main Category</h4>
+                </div>
+                <form action="{{ url_for('catalog_view.index') }}?edit-main-category=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <input type="hidden" id="mcId" name="id" />
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="name" id="mcName" class="form-control" placeholder="name" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="image" class="form-control" placeholder="Image" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
 <!-- Modal Sub Category -->
-    <div id="createSubCategory" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createMainCategory" aria-hidden="true">
+    <div id="createSubCategory" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createSubCategory" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -90,8 +130,79 @@
                                     <div class="col-sm-10">
                                         <select name="type" class="form-control">
                                             <option value="Home">Home</option>
-                                            <option value="Home">Industry</option>
+                                            <option value="Industry">Industry</option>
                                         </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Main Category:</label>
+                                    <div class="col-sm-10">
+                                        <select name="maincategory" class="form-control">
+                                            {% for main_category in main_categories %}
+                                            <option value="{{ main_category.id }}">{{ main_category.name}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal Edit Sub Category -->
+    <div id="editSubCategory" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editSubCategory" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="editSubCategoryTitle">Edit Sub Category</h4>
+                </div>
+                <form action="{{ url_for('catalog_view.index') }}?edit-sub-category=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="hidden" id="scId" name="id" />
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="name" id="scName" class="form-control" placeholder="name" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="image" class="form-control" placeholder="Image" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Current Type:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" id="scType" class="form-control" placeholder="type" disabled />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Type:</label>
+                                    <div class="col-sm-10">
+                                        <select name="type" class="form-control">
+                                            <option value="Home">Home</option>
+                                            <option value="Industry">Industry</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Current Main Category:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" id="scMainCategory" class="form-control" placeholder="main category" disabled />
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -189,6 +300,87 @@
         </div>
     </div>
 
+<!-- Modal Edit Model -->
+    <div id="editModel" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editModel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="editModelTitle">Edit Model</h4>
+                </div>
+                <form action="{{ url_for('catalog_view.index') }}?edit-model=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <input type="hidden" name="id" id="mId" />
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="name" id="mName" class="form-control" placeholder="name" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="image" class="form-control" placeholder="Image" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Current Sub Category:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" id="mSubCategory" class="form-control" placeholder="name" disabled />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Sub Category:</label>
+                                    <div class="col-sm-10">
+                                        <select name="subcategory" class="form-control">
+                                            {% for sub_category in sub_categories %}
+                                            <option value="{{ sub_category.SubCategory.id }}">{{ sub_category.SubCategory.name }} - {{ sub_category.SubCategory.type }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Description:</label>
+                                    <div class="col-sm-10">
+                                        <textarea name="description" id="mDescription" class="form-control" placeholder="description" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Dimension:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="dimension" class="form-control" placeholder="Dimension" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Specification:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="specification" id="mSpecification" class="form-control" placeholder="specification" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Graph:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="graph" class="form-control" placeholder="Graph" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
     <!-- Modal Success -->
     <div class="modal fade" id="modalRemove" tabindex="-1" role="dialog" aria-labelledby="modalRemove" aria-hidden="true">
       <div class="modal-dialog">
@@ -262,8 +454,13 @@
                             </a>
                             {% endif %}
                         </td>
-                        <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="{{ url_for('catalog_view.index') }}?delete-main-category=1&id={{ main_category.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="#" class="btn btn-blue editMainCategory" data-id="{{ main_category.id }}"
+                               data-name="{{ main_category.name }}" data-toggle="modal" data-target="#editMainCategory">
+                            Edit
+                        </a>
+                        </td>
+                        <td><a href="{{ url_for('catalog_view.index') }}?delete-main-category=1&id={{ main_category.id }}"
+                               class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 <tbody>
@@ -307,8 +504,14 @@
                             {% endif %}
                         </td>
                         <td>{{ sub_category.MainCategory.name }}</td>
-                        <td><a href="" class="btn btn-blue">Edit</a></td>
-                        <td><a href="{{ url_for('catalog_view.index') }}?delete-sub-category=1&id={{ sub_category.SubCategory.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                        <td><a href="#" class="btn btn-blue editSubCategory" data-id="{{ sub_category.SubCategory.id }}"
+                        data-name="{{ sub_category.SubCategory.name }}" data-type="{{ sub_category.SubCategory.type }}"
+                        data-main="{{ sub_category.MainCategory.name }}" data-toggle="modal" data-target="#editSubCategory">
+                            Edit
+                        </a>
+                        </td>
+                        <td><a href="{{ url_for('catalog_view.index') }}?delete-sub-category=1&id={{ sub_category.SubCategory.id }}"
+                               class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -349,7 +552,7 @@
                         <td class="name">{{ model.Model.name}}</td>
                         <td><img src="{{ model.Model.image}}" width="40px"/></td>
                         <td class="type">{{ model.SubCategory.type}}</td>
-                        <td>{{ model.Model.description}}</td>
+                        <td>{{ model.Model.description }}</td>
                         <td>{% if model.Model.dimension != None %}
                             <a href="{{ model.Model.dimension}}" target="_blank">
                                 <img src="{{ model.Model.dimension}}" width="40px"/>
@@ -364,7 +567,13 @@
                             {% endif %}
                         </td>
                         <td>{{ model.SubCategory.name}}</td>
-                        <td><a href="" class="btn btn-blue">Edit</a></td>
+                        <td><a href="#" class="btn btn-blue editModel" data-id="{{ model.Model.id}}"
+                                data-name="{{ model.Model.name}}" data-sc="{{ model.SubCategory.name }} - {{ model.SubCategory.type}}"
+                                data-description="{{ model.Model.description }}" data-specification="{{ model.Model.specification}}"
+                                data-toggle="modal" data-target="#editModel">
+                                Edit
+                            </a>
+                        </td>
                         <td><a href="{{ url_for('catalog_view.index' )}}?delete-model=1&id={{ model.Model.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 {% endfor %}
@@ -398,5 +607,36 @@
         pagination: true
     };
     var modelList = new List('models', optionsModels);
+    </script>
+    <!-- edit -->
+    <script>
+        $(document).on("click", ".editMainCategory", function () {
+             var mcId = $(this).data('id');
+             var mcName = $(this).data('name');
+             $(".modal-body #mcId").val( mcId );
+             $(".modal-body #mcName").val( mcName );
+        });
+         $(document).on("click", ".editSubCategory", function () {
+             var scId = $(this).data('id');
+             var scName = $(this).data('name');
+             var scType = $(this).data('type');
+             var scMainCategory = $(this).data('main');
+             $(".modal-body #scId").val( scId );
+             $(".modal-body #scName").val( scName );
+             $(".modal-body #scType").val( scType );
+             $(".modal-body #scMainCategory").val( scMainCategory );
+        });
+        $(document).on("click", ".editModel", function () {
+             var mId = $(this).data('id');
+             var mName = $(this).data('name');
+             var mSubCategory = $(this).data('sc');
+             var mDescription = $(this).data('description');
+             var mSpecification = $(this).data('specification');
+             $(".modal-body #mId").val( mId );
+             $(".modal-body #mName").val( mName );
+             $(".modal-body #mSubCategory").val( mSubCategory );
+             $(".modal-body #mDescription").val( mDescription );
+             $(".modal-body #mSpecification").val( mSpecification );
+        });
     </script>
 {% endblock %}

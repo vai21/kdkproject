@@ -74,7 +74,7 @@
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
                         <div class="row">
-                            <input type="hidden" id="bannerId" />
+                            <input type="hidden" name="id" id="bannerId" />
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Name:</label>
@@ -95,7 +95,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-blue">Save changes</button>
+                        <input type="submit" class="btn btn-blue" value="Save changes">
                     </div>
                 </form>
             </div>
