@@ -537,12 +537,12 @@
                     <th>Id</th>
                     <th>Name</th>
                     <th>Image</th>
+                    <th>Sub Category</th>
                     <th>Type</th>
                     <th>Description</th>
                     <th>Dimension</th>
                     <th>Specification</th>
                     <th>Graph</th>
-                    <th>Sub Category</th>
                     <th colspan="2">Action</th>
                 </thead>
                 <tbody class="list">
@@ -555,6 +555,7 @@
                                 <img src="{{ model.Model.image}}" width="40px"/>
                             </a>
                         </td>
+                        <td>{{ model.SubCategory.name}}</td>
                         <td class="type">{{ model.SubCategory.type}}</td>
                         <td>{{ model.Model.description }}</td>
                         <td>{% if model.Model.dimension != None %}
@@ -570,7 +571,6 @@
                             </a>
                             {% endif %}
                         </td>
-                        <td>{{ model.SubCategory.name}}</td>
                         <td><a href="#" class="btn btn-blue editModel" data-id="{{ model.Model.id}}"
                                 data-name="{{ model.Model.name}}" data-sc="{{ model.SubCategory.name }} - {{ model.SubCategory.type}}"
                                 data-description="{{ model.Model.description }}" data-specification="{{ model.Model.specification}}"
