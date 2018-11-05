@@ -164,15 +164,9 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">Current City:</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" id="scCity" class="form-control" placeholder="city" disabled/>
-                                    </div>
-                                </div>
-                                <div class="form-group">
                                     <label class="col-sm-2 control-label">City:</label>
                                     <div class="col-sm-10">
-                                        <select name="city" class="form-control">
+                                        <select name="city" id="scCity" class="form-control">
                                             {% for city in cities %}
                                             <option value="{{ city.id }}">{{ city.name }}</option>
                                             {% endfor %}
@@ -266,15 +260,9 @@
                                     </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-sm-2 control-label">Current City:</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" id="dCity" class="form-control" placeholder="city" disabled />
-                                    </div>
-                            </div>
-                            <div class="form-group">
                                 <label class="col-sm-2 control-label">City:</label>
                                 <div class="col-sm-10">
-                                    <select name="city" class="form-control">
+                                    <select name="city" id="dCity" class="form-control">
                                         {% for city in cities %}
                                         <option value="{{ city.id }}">{{ city.name }}</option>
                                         {% endfor %}
@@ -641,7 +629,8 @@
              $(".modal-body #scId").val( scId );
              $(".modal-body #scName").val( scName );
              $(".modal-body #scAddress").val( scAddress );
-             $(".modal-body #scCity").val( scCity );
+             dd = document.getElementById ('scCity');
+             dd.selectedIndex = [...dd.options].findIndex (option => option.text === scCity);
         });
         $(document).on("click", ".editDealer", function () {
              var dId = $(this).data('id');
@@ -651,7 +640,8 @@
              $(".modal-body #dId").val( dId );
              $(".modal-body #dName").val( dName );
              $(".modal-body #dAddress").val( dAddress );
-             $(".modal-body #dCity").val( dCity );
+             dd = document.getElementById ('dCity');
+             dd.selectedIndex = [...dd.options].findIndex (option => option.text === dCity);
         });
     </script>
 {% endblock %}
