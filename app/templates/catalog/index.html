@@ -550,7 +550,11 @@
                     <tr>
                         <td>{{ model.Model.id}}</td>
                         <td class="name">{{ model.Model.name}}</td>
-                        <td><img src="{{ model.Model.image}}" width="40px"/></td>
+                        <td>
+                            <a href="{{ model.Model.image}}" target="_blank">
+                                <img src="{{ model.Model.image}}" width="40px"/>
+                            </a>
+                        </td>
                         <td class="type">{{ model.SubCategory.type}}</td>
                         <td>{{ model.Model.description }}</td>
                         <td>{% if model.Model.dimension != None %}
