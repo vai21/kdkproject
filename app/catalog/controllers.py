@@ -293,63 +293,6 @@ def index():
                 return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
                 return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
-        elif model:
-            try:
-                if 'image' not in request.files:
-                    print('No file part')
-                file = request.files['image']
-                if file.filename == '':
-                    print('No selected file')
-                if file and allowed_file(file.filename):
-                    filename = secure_filename(file.filename)
-                    file.save(os.path.join(constants.model_path_insert, filename))
-
-                if 'dimension' not in request.files:
-                    print('No file part')
-                file_dimensi = request.files['dimension']
-                if file_dimensi.filename == '':
-                    print('No selected file')
-                if file_dimensi and allowed_file(file_dimensi.filename):
-                    filename_dimensi = secure_filename(file_dimensi.filename)
-                    file_dimensi.save(os.path.join(constants.model_dimensi_path_insert, filename_dimensi))
-
-                if 'graph' not in request.files:
-                    print('No file part')
-                file_graph = request.files['graph']
-                if file_graph.filename == '':
-                    print('No selected file')
-                if file_graph and allowed_file(file_graph.filename):
-                    filename_graph = secure_filename(file_graph.filename)
-                    file_graph.save(os.path.join(constants.model_graph_path_insert, filename_graph))
-
-                result = Model(
-                    name=request.form['name'],
-                    image=constants.model_path_view + filename,
-                    dimension=constants.model_dimensi_path_view + filename_dimensi,
-                    graph=constants.model_graph_path_view + filename_graph,
-                    description=request.form['description'],
-                    specification=request.form['specification'],
-                    subcategory=request.form['subcategory']
-                )
-                db.session.add(result)
-                db.session.commit()
-
-                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
-                version.current = False
-                db.session.add(version)
-                db.session.commit()
-
-                new_version = int(version.version) + 1
-                update = CatalogVersion(
-                    version=new_version,
-                    current=True
-                )
-                db.session.add(update)
-                db.session.commit()
-
-                return redirect(url_for('catalog_view.index', super_user=super_user))
-            except():
-                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         elif edit_main_category:
             try:
                 id = request.form['id']
@@ -437,8 +380,9 @@ def index():
                 file = request.files['image']
                 dimension = request.files['dimension']
                 graph = request.files['graph']
+                specification = request.files['specification']
 
-                if file.filename == '' and dimension.filename == '' and graph.filename == '':
+                if file.filename == '' and dimension.filename == '' and graph.filename == '' and specification.filename == '':
                     print('No file part')
                     result = Model.query.filter_by(id=id).first()
                     result.name = request.form['name']
@@ -448,6 +392,33 @@ def index():
 
                     db.session.add(result)
                     db.session.commit()
+                elif file.filename != '' and dimension.filename != '' and graph.filename != '' and specification.filename != '':
+                    if file and allowed_file(file.filename):
+                        filename = secure_filename(file.filename)
+                        file.save(os.path.join(constants.model_path_insert, filename))
+
+                    if dimension and allowed_file(dimension.filename):
+                        dimension_filename = secure_filename(dimension.filename)
+                        dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+
+                    if graph and allowed_file(graph.filename):
+                        graph_filename = secure_filename(graph.filename)
+                        graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
+
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.image = constants.model_path_view + filename
+                        result.dimension = constants.model_dimensi_path_view + dimension_filename
+                        result.specification = constants.model_spesification_path_view + specification_filename
+                        result.graph = constants.model_graph_path_view + graph_filename
+                        db.session.add(result)
+                        db.session.commit()
                 elif file.filename != '' and dimension.filename != '' and graph.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
@@ -468,6 +439,73 @@ def index():
                         result.specification = request.form['specification']
                         result.image = constants.model_path_view + filename
                         result.dimension = constants.model_dimensi_path_view + dimension_filename
+                        result.dimension = constants.model_graph_path_view + graph_filename
+                        db.session.add(result)
+                        db.session.commit()
+                elif file.filename != '' and dimension.filename != '' and specification.filename != '':
+                    if file and allowed_file(file.filename):
+                        filename = secure_filename(file.filename)
+                        file.save(os.path.join(constants.model_path_insert, filename))
+
+                    if dimension and allowed_file(dimension.filename):
+                        dimension_filename = secure_filename(dimension.filename)
+                        dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.specification = request.form['specification']
+                        result.image = constants.model_path_view + filename
+                        result.dimension = constants.model_dimensi_path_view + dimension_filename
+                        result.specification = constants.model_spesification_path_view + specification_filename
+                        db.session.add(result)
+                        db.session.commit()
+                elif file.filename != '' and graph.filename != '' and specification.filename != '':
+                    if file and allowed_file(file.filename):
+                        filename = secure_filename(file.filename)
+                        file.save(os.path.join(constants.model_path_insert, filename))
+
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+
+                    if graph and allowed_file(graph.filename):
+                        graph_filename = secure_filename(graph.filename)
+                        graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.image = constants.model_path_view + filename
+                        result.specification = constants.model_spesification_path_view + specification_filename
+                        result.graph = constants.model_graph_path_view + graph_filename
+                        db.session.add(result)
+                        db.session.commit()
+                elif dimension.filename != '' and graph.filename != '' and specification.filename != '':
+                    if dimension and allowed_file(dimension.filename):
+                        dimension_filename = secure_filename(dimension.filename)
+                        dimension.save(os.path.join(constants.model_path_insert, dimension_filename))
+
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+
+                    if graph and allowed_file(graph.filename):
+                        graph_filename = secure_filename(graph.filename)
+                        graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.dimension = constants.model_dimensi_path_view + dimension_filename
+                        result.specification = constants.model_spesification_path_view + specification_filename
                         result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
                         db.session.commit()
@@ -525,6 +563,57 @@ def index():
                         result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
                         db.session.commit()
+                elif file.filename != '' and specification.filename != '':
+                    if file and allowed_file(file.filename):
+                        filename = secure_filename(file.filename)
+                        file.save(os.path.join(constants.model_path_insert, filename))
+
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_spesification_path_insert, specification_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.image = constants.model_path_view + filename
+                        result.specification = constants.model_dimensi_path_view + specification_filename
+                        db.session.add(result)
+                        db.session.commit()
+                elif specification.filename != '' and graph.filename != '':
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_spesification_path_insert, specification_filename))
+
+                    if graph and allowed_file(graph.filename):
+                        graph_filename = secure_filename(graph.filename)
+                        graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.specification = constants.model_spesification_path_view + specification_filename
+                        result.graph = constants.model_graph_path_view + graph_filename
+                        db.session.add(result)
+                        db.session.commit()
+                elif specification.filename != '' and dimension.filename != '':
+                    if specification and allowed_file(specification.filename):
+                        specification_filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_spesification_path_insert, specification_filename))
+
+                    if dimension and allowed_file(dimension.filename):
+                        dimension_filename = secure_filename(dimension.filename)
+                        dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.specification = constants.model_spesification_path_view + specification_filename
+                        result.dimension = constants.model_dimensi_path_view + dimension_filename
+                        db.session.add(result)
+                        db.session.commit()
                 elif file.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
@@ -564,6 +653,18 @@ def index():
                         result.graph = constants.model_graph_path_view + filename
                         db.session.add(result)
                         db.session.commit()
+                elif specification.filename != '':
+                    if specification and allowed_file(specification.filename):
+                        filename = secure_filename(specification.filename)
+                        specification.save(os.path.join(constants.model_graph_path_insert, filename))
+
+                        result = Model.query.filter_by(id=id).first()
+                        result.name = request.form['name']
+                        result.subcategory = request.form['subcategory']
+                        result.description = request.form['description']
+                        result.specification = constants.model_graph_path_view + filename
+                        db.session.add(result)
+                        db.session.commit()
 
                 version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
                 version.current = False
@@ -580,5 +681,71 @@ def index():
 
                 return redirect(url_for('catalog_view.index', super_user=super_user))
 
+            except():
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
+        elif model:
+            try:
+                if 'image' not in request.files:
+                    print('No file part')
+                file = request.files['image']
+                if file.filename == '':
+                    print('No selected file')
+                if file and allowed_file(file.filename):
+                    filename = secure_filename(file.filename)
+                    file.save(os.path.join(constants.model_path_insert, filename))
+
+                if 'dimension' not in request.files:
+                    print('No file part')
+                file_dimensi = request.files['dimension']
+                if file_dimensi.filename == '':
+                    print('No selected file')
+                if file_dimensi and allowed_file(file_dimensi.filename):
+                    filename_dimensi = secure_filename(file_dimensi.filename)
+                    file_dimensi.save(os.path.join(constants.model_dimensi_path_insert, filename_dimensi))
+
+                if 'spesification' not in request.files:
+                    print('No file part')
+                file_spesification = request.files['spesification']
+                if file_spesification.filename == '':
+                    print('No selected file')
+                if file_spesification and allowed_file(file_spesification.filename):
+                    filename_spesification = secure_filename(file_spesification.filename)
+                    file_spesification.save(os.path.join(constants.model_dimensi_path_insert, filename_spesification))
+
+                if 'graph' not in request.files:
+                    print('No file part')
+                file_graph = request.files['graph']
+                if file_graph.filename == '':
+                    print('No selected file')
+                if file_graph and allowed_file(file_graph.filename):
+                    filename_graph = secure_filename(file_graph.filename)
+                    file_graph.save(os.path.join(constants.model_graph_path_insert, filename_graph))
+
+                result = Model(
+                    name=request.form['name'],
+                    image=constants.model_path_view + filename,
+                    dimension=constants.model_dimensi_path_view + filename_dimensi,
+                    graph=constants.model_graph_path_view + filename_graph,
+                    description=request.form['description'],
+                    specification=constants.model_spesification_path_view + filename_spesification,
+                    subcategory=request.form['subcategory']
+                )
+                db.session.add(result)
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+
+                return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
                 return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))

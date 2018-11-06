@@ -267,7 +267,7 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Specification:</label>
                                     <div class="col-sm-10">
-                                        <input type="text" name="specification" class="form-control" placeholder="specification" />
+                                        <input type="file" name="specification" class="form-control" placeholder="Specification" />
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -341,7 +341,7 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Specification:</label>
                                     <div class="col-sm-10">
-                                        <input type="text" name="specification" id="mSpecification" class="form-control" placeholder="specification" />
+                                        <input type="file" name="specification" class="form-control" placeholder="specification" />
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -546,7 +546,12 @@
                             </a>
                             {% endif %}
                         </td>
-                        <td>{% if model.Model.specification != None %}{{ model.Model.specification}}{% endif %}</td>
+                        <td>{% if model.Model.specification != None %}
+                            <a href="{{ model.Model.specification}}" target="_blank">
+                                <img src="{{ model.Model.specification}}" width="40px" />
+                            </a>
+                            {% endif %}
+                        </td>
                         <td>{% if model.Model.graph != None %}
                             <a href="{{ model.Model.graph}}" target="_blank">
                                 <img src="{{ model.Model.graph}}" width="40px" />
