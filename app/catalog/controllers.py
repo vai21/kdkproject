@@ -76,7 +76,7 @@ def index():
                         res_sub_category_industry.append({
                             'id': result_sub_category_industry.id,
                             'name': result_sub_category_industry.name,
-                            'image': result_sub_category_industry.name,
+                            'image': result_sub_category_industry.image,
                             'models': res_model_industry
                         })
 
