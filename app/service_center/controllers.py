@@ -498,7 +498,7 @@ def index():
 
                 result = Dealer.query.filter_by(id=id).first()
                 result.name = request.form['name']
-                result.address = request.form['name']
+                result.address = request.form['address']
                 result.city = request.form['city']
                 db.session.add(result)
                 db.session.commit()
