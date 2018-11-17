@@ -98,6 +98,8 @@ SECRET_KEY_API = 'cyanlabs!-_32^l2l*@nap6ezr1&d=!1qwxl&f@ew@m-!k#kmw1+ywmd05kdk'
 ALLOWED_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif']
 banner_path_insert = 'app/static/assets/banner/'
 banner_path_view = '/static/assets/banner/'
+spec_path_insert = 'app/static/assets/specification/'
+spec_path_view = '/static/assets/specification/'
 main_category_path_insert = 'app/static/assets/main-category/'
 main_category_path_view = '/static/assets/main-category/'
 sub_category_path_insert = 'app/static/assets/sub-category/'
