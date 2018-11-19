@@ -8,13 +8,16 @@ from sqlalchemy.exc import IntegrityError
 
 from app import db, csrf
 from app.accounts.models import User
+from app.catalog.models import Model, SubCategory
 from app.common import constants
 from app.common.decorators import requires_login, nocache
+from app.dealer.models import Dealer
 from app.guaranty.models import Guaranty, Comment
 from app.common.crypto import CipherPy
 import string
 import logging
 
+from app.service_center.models import City
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +39,7 @@ def before_request():
 @mod.route('/', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
 @mod.route('/search', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
 @mod.route('/add', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
-@mod.route('/view', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
+@mod.route('/view', methods=['PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
 @mod.route('/view/<int:page>', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
 @mod.route('/comment', methods=['GET', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
 @mod.route('/export_filter', methods=['POST', 'PUT', 'PATCH', 'OPTIONS', 'DELETE', 'HEAD'])
@@ -132,7 +135,7 @@ def add_comment():
     return redirect(url_for('.guaranty_search'))
 
 
-@mod.route('/view', methods=['GET'], defaults={'page': 1})
+@mod.route('/view', methods=['GET', 'POST'], defaults={'page': 1})
 @mod.route('/view/<int:page>', methods=['GET'])
 @requires_login
 @nocache
@@ -142,6 +145,38 @@ def guaranty_view(page):
 
     if not super_user:
         return redirect(url_for('index'))
+
+    if request.method == 'POST':
+        try:
+            dealer_id = request.form['dealer']
+            model_id = request.form['model']
+            rs_dealer = Dealer.query.filter_by(id=dealer_id).first()
+            rs_model = Model.query.filter_by(id=model_id).first()
+            rs_sub_category = SubCategory.query.filter_by(id=rs_model.subcategory).first()
+
+            result = Guaranty(
+                kd_number=request.form['kd_number'],
+                name=request.form['name'],
+                address=request.form['address'],
+                phone=request.form['phone'],
+                store_name=rs_dealer.name,
+                store_address=rs_dealer.address,
+                item_type=rs_sub_category.name,
+                item_model=rs_model.name,
+                serial_number=request.form['serial_number'],
+                reg_number=request.form['reg_number'],
+                buying_date=request.form['buying_date'],
+                city=request.form['city']
+            )
+            db.session.add(result)
+            db.session.commit()
+            return redirect(url_for('guaranty.guaranty_view', super_user=super_user))
+        except:
+            return redirect(url_for('guaranty.guaranty_view', super_user=super_user, message='Can not process'))
+
+    dealers = Dealer.query.order_by(Dealer.id).all()
+    models = Model.query.order_by(Model.id).all()
+    cities = City.query.order_by(City.id).all()
 
     str_from_date = request.args.get('fromDate', None)
     str_to_date = request.args.get('toDate', None)
@@ -176,7 +211,7 @@ def guaranty_view(page):
             guaranties = pagination.items
 
     return render_template('guaranty/guaranty_view.html', guaranties=guaranties, pagination=pagination,
-                           super_user=super_user)
+                           super_user=super_user, dealers=dealers, models=models, cities=cities)
 
 
 @mod.route('/comment', methods=['POST'])
