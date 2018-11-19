@@ -17,3 +17,19 @@ class BannerVersion(Base):
     id = db.Column(db.Integer, primary_key=True)
     version = db.Column(db.Integer)
     current = db.Column(db.Boolean)
+
+
+class Specification(Base):
+    __tablename__ = 'specification'
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String())
+    src = db.Column(db.String())
+
+
+class SpecificationVersion(Base):
+    __tablename__ = 'specificationversion'
+
+    id = db.Column(db.Integer, primary_key=True)
+    version = db.Column(db.Integer)
+    current = db.Column(db.Boolean)

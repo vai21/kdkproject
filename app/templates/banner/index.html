@@ -163,6 +163,132 @@
     </div>
 
 
+<!-- Modal Create Specification -->
+    <div id="createSpecification" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createSpecification" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="createSpecificationTitle">Create Specification</h4>
+                </div>
+                <form action="{{ url_for('banner_view.index' )}}?spec=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="name" class="form-control" placeholder="name" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="src" class="form-control" placeholder="Image" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal Edit Specification -->
+    <div id="editSpecification" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editSpecification" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="editSpecificationTitle">Edit Specification</h4>
+                </div>
+                <form action="{{ url_for('banner_view.index' )}}?edit-spec=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <input type="hidden" name="id" id="specificationId" />
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="name" class="form-control" id="specificationName" placeholder="name" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Image:</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="src" class="form-control" placeholder="Image" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <input type="submit" class="btn btn-blue" value="Save changes">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- data Specification -->
+    <div class="row">
+        <h3>Specification</h3>
+        <!--<button class="btn btn-primary btn-lg createData" data-toggle="modal" data-target="#createSpecification">-->
+            <!--Create Specification-->
+        <!--</button>-->
+
+        <div class="row">&nbsp;</div>
+
+        <div class="table-responsive" id="specifications">
+            <!--<input class="search" placeholder="search" />-->
+            <!--<button class="sort" data-sort="name">-->
+                <!--Sort by Specification Name-->
+            <!--</button>-->
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                </thead>
+                <tbody class="list">
+                {% for result_spec in results_spec %}
+                    <tr>
+                        <td>{{ result_spec.id }}</td>
+                        <td class="name">{{ result_spec.name}}</td>
+                        <td>
+                            {% if result_spec.src != None %}
+                            <a href="{{ result_spec.src }}" target="_blank">
+                                <img src="{{ result_spec.src }}" width="40px">
+                            </a>
+                            {% endif %}
+                        </td>
+                        <td><a href="#" class="btn btn-blue editSpecification" data-id="{{ result_spec.id }}" data-name="{{ result_spec.name }}" data-toggle="modal" data-target="#editSpecification">Edit</a></td>
+                        <!--<td><a href="{{ url_for('banner_view.index') }}?delete-spec=1&id={{ result_spec.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>-->
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <!--<ul class="pagination"></ul>-->
+        </div>
+    </div>
+
 {% endblock %}
 
 
@@ -176,6 +302,13 @@
         pagination: true
     };
     var bannersList = new List('banners', optionsBanners);
+
+    var optionsSpecifications = {
+        valueNames: [ 'name' ],
+        page: 10,
+        pagination: true
+    };
+    var specificationsList = new List('specifications', optionsSpecifications);
     </script>
     <!-- modal -->
     <script>
@@ -184,6 +317,13 @@
              var bannerName = $(this).data('name');
              $(".modal-body #bannerId").val( bannerId );
              $(".modal-body #bannerName").val( bannerName );
+        });
+
+        $(document).on("click", ".editSpecification", function () {
+             var specificationId = $(this).data('id');
+             var specificationName = $(this).data('name');
+             $(".modal-body #specificationId").val( specificationId );
+             $(".modal-body #specificationName").val( specificationName );
         });
     </script>
     {% if request.args.get('message') %}

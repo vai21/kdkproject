@@ -88,8 +88,6 @@ app.register_blueprint(mod_service_center_view_module)
 
 from app.banner.controllers import mod_view as mod_dealer_view_module
 app.register_blueprint(mod_dealer_view_module)
-# Later on you'll import the other blueprints the same way:
-# from app.comments.views import mod as commentsModule
-#from app.posts.views import mod as postsModule
-#app.register_blueprint(commentsModule)
-#app.register_blueprint(postsModule)
+
+from app.banner.controllers import mod_spec as mod_spec_module
+app.register_blueprint(mod_spec_module)
