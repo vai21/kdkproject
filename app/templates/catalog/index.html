@@ -362,6 +362,95 @@
         </div>
     </div>
 
+<!-- Modal Create Model Made -->
+    <div id="createModelMade" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="createModelMade" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="createModelMadeTitle">Create Model Type</h4>
+                </div>
+                <form action="{{ url_for('catalog_view.index') }}?made=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <select name="model" class="form-control">
+                                            {% for create_made in create_mades %}
+                                            <option value="{{ create_made.name }}">{{ create_made.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Type:</label>
+                                    <div class="col-sm-10">
+                                        <select name="madein" class="form-control">
+                                            <option value="import">import</option>
+                                            <option value="local">local</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal Edit Model Made -->
+    <div id="editModelMade" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="editMainCategory" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <h4 class="modal-title" id="editModelMadeTitle">Edit Model Type</h4>
+                </div>
+                <form action="{{ url_for('catalog_view.index') }}?edit-main-category=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <div class="modal-body">
+                        <div class="row">
+                            <input type="hidden" id="mmId" name="id" />
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Name:</label>
+                                    <div class="col-sm-10">
+                                        <input disabled type="text" name="model" id="mmName" class="form-control" placeholder="name" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Type:</label>
+                                    <div class="col-sm-10">
+                                        <select name="madein" id="mmType" class="form-control">
+                                            <option value="import">import</option>
+                                            <option value="local">local</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-blue">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Error -->
     <div class="modal fade" id="modalError" tabindex="-1" role="dialog" aria-labelledby="modalError" aria-hidden="true">
       <div class="modal-dialog">
@@ -548,6 +637,46 @@
             <ul class="pagination"></ul>
         </div>
     </div>
+<!-- Data Model Type -->
+    <div class="row">
+        <button class="btn btn-primary btn-lg createData" data-toggle="modal" data-target="#createModelMade">
+            Create Model Type
+        </button>
+
+        <div class="row">&nbsp;</div>
+
+        <div class="table-responsive" id="mades">
+            <input class="search" placeholder="search" />
+            <button class="sort" data-sort="name">
+                Sort by Model Name
+            </button>
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th colspan="2">Action</th>
+                </thead>
+                <tbody class="list">
+                {% for made in mades %}
+                    <tr>
+                        <td>{{ made.id}}</td>
+                        <td class="name">{{ made.model}}</td>
+                        <td>{{ made.madein}}</td>
+                        <td><a href="#" class="btn btn-blue editModelMade" data-id="{{ made.id}}"
+                                data-name="{{ made.model}}" data-type="{{ made.madein }}"
+                                data-toggle="modal" data-target="#editModelMade">
+                                Edit
+                            </a>
+                        </td>
+                        <td><a href="{{ url_for('catalog_view.index' )}}?delete-made=1&id={{ made.id }}" class="btn btn-red" onclick="return confirm('Are you sure?')">Delete</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <ul class="pagination"></ul>
+        </div>
+    </div>
 {% endblock %}
 
 
@@ -573,6 +702,12 @@
         pagination: true
     };
     var modelList = new List('models', optionsModels);
+    var optionsMades = {
+        valueNames: [ 'name', 'type' ],
+        page: 10,
+        pagination: true
+    };
+    var madeList = new List('mades', optionsMades);
     </script>
     <!-- edit -->
     <script>
@@ -606,6 +741,16 @@
              $(".modal-body #mSpecification").val( mSpecification );
              dd = document.getElementById ('mSubCategory');
              dd.selectedIndex = [...dd.options].findIndex (option => option.text === mSubCategory);
+        });
+
+        $(document).on("click", ".editModelMade", function () {
+             var mmId = $(this).data('id');
+             var mmName = $(this).data('name');
+             var mmType = $(this).data('type');
+             $(".modal-body #mmId").val( mmId );
+             $(".modal-body #mmName").val( mmName );
+             dd = document.getElementById ('mmType');
+             dd.selectedIndex = [...dd.options].findIndex (option => option.text === mmType);
         });
     </script>
     {% if request.args.get('message') %}

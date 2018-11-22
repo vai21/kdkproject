@@ -12,6 +12,7 @@ from app.accounts.models import User
 from app.catalog.models import MainCategory, SubCategory, Model, CatalogVersion
 from app.common import constants
 from app.common.decorators import allowed_file, requires_login
+from app.model_made.models import ModelMade, ModelMadeVersion
 
 mod = Blueprint('catalog', __name__, url_prefix='/api/v2/category')
 mod_view = Blueprint('catalog_view', __name__, url_prefix='/catalog')
@@ -211,12 +212,16 @@ def index():
                 .filter(SubCategory.maincategory == MainCategory.id).order_by(SubCategory.id).all()
             models = db.session.query(Model, SubCategory)\
                 .filter(Model.subcategory == SubCategory.id).order_by(Model.id).all()
+            mades = ModelMade.query.order_by(ModelMade.id).all()
+            subquery = db.session.query(ModelMade.model).all()
+            create_mades = Model.query.filter(Model.name.notin_(subquery)).all()
             return render_template('catalog/index.html', main_categories=main_categories, sub_categories=sub_categories,
-                                   models=models, super_user=super_user)
+                                   models=models, mades=mades, create_mades=create_mades, super_user=super_user)
     elif request.method == 'POST':
         main_category = request.args.get('main-category')
         sub_category = request.args.get('sub-category')
         model = request.args.get('model')
+        made = request.args.get('made')
         edit_main_category = request.args.get('edit-main-category')
         edit_sub_category = request.args.get('edit-sub-category')
         edit_model = request.args.get('edit-model')
@@ -744,4 +749,29 @@ def index():
 
                 return redirect(url_for('catalog_view.index', super_user=super_user))
             except():
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
+        elif made:
+            try:
+                result = ModelMade(
+                    model=request.form['model'],
+                    madein=request.form['madein']
+                )
+
+                db.session.add(result)
+                db.session.commit()
+
+                version = ModelMadeVersion.query.order_by(ModelMadeVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ModelMadeVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('catalog_view.index', super_user=super_user))
+            except:
                 return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
