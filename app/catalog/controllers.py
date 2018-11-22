@@ -214,13 +214,13 @@ def index():
                 ModelMade.query.filter_by(id=id).delete()
                 db.session.commit()
 
-                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version = ModelMadeVersion.query.order_by(ModelMadeVersion.id.desc()).first()
                 version.current = False
                 db.session.add(version)
                 db.session.commit()
 
                 new_version = int(version.version) + 1
-                update = CatalogVersion(
+                update = ModelMadeVersion(
                     version=new_version,
                     current=True
                 )
