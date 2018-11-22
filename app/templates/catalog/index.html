@@ -418,7 +418,7 @@
                     </button>
                     <h4 class="modal-title" id="editModelMadeTitle">Edit Model Type</h4>
                 </div>
-                <form action="{{ url_for('catalog_view.index') }}?edit-main-category=1" method="post" class="form-horizontal" enctype="multipart/form-data">
+                <form action="{{ url_for('catalog_view.index') }}?edit-made=1" method="post" class="form-horizontal" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
                     <div class="modal-body">
                         <div class="row">

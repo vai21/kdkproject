@@ -121,6 +121,8 @@ def index():
         delete_main_category = request.args.get('delete-main-category')
         delete_sub_category = request.args.get('delete-sub-category')
         delete_model = request.args.get('delete-model')
+        delete_made = request.args.get('delete-made')
+
         if delete_main_category:
             try:
                 id = request.args.get('id')
@@ -204,7 +206,28 @@ def index():
                 db.session.add(update)
                 db.session.commit()
                 return redirect(url_for('catalog_view.index', super_user=super_user))
-            except():
+            except:
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
+        elif delete_made:
+            try:
+                id = request.args.get('id')
+                ModelMade.query.filter_by(id=id).delete()
+                db.session.commit()
+
+                version = CatalogVersion.query.order_by(CatalogVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = CatalogVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('catalog_view.index', super_user=super_user))
+            except:
                 return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
         else:
             main_categories = MainCategory.query.order_by(MainCategory.id).all()
@@ -225,6 +248,7 @@ def index():
         edit_main_category = request.args.get('edit-main-category')
         edit_sub_category = request.args.get('edit-sub-category')
         edit_model = request.args.get('edit-model')
+        edit_made = request.args.get('edit-made')
 
         if main_category:
             try:
@@ -757,6 +781,29 @@ def index():
                     madein=request.form['madein']
                 )
 
+                db.session.add(result)
+                db.session.commit()
+
+                version = ModelMadeVersion.query.order_by(ModelMadeVersion.id.desc()).first()
+                version.current = False
+                db.session.add(version)
+                db.session.commit()
+
+                new_version = int(version.version) + 1
+                update = ModelMadeVersion(
+                    version=new_version,
+                    current=True
+                )
+                db.session.add(update)
+                db.session.commit()
+                return redirect(url_for('catalog_view.index', super_user=super_user))
+            except:
+                return redirect(url_for('catalog_view.index', super_user=super_user, message='Can not process'))
+        elif edit_made:
+            try:
+                id = request.form['id']
+                result = ModelMade.query.filter_by(id=id).first()
+                result.madein = request.form['madein']
                 db.session.add(result)
                 db.session.commit()
 
