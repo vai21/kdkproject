@@ -464,13 +464,12 @@ def index():
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.specification = request.form['specification']
                         result.image = constants.model_path_view + filename
                         result.dimension = constants.model_dimensi_path_view + dimension_filename
-                        result.dimension = constants.model_graph_path_view + graph_filename
+                        result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
                         db.session.commit()
-                elif file.filename != '' and dimension.filename != '' and specification.filename != '':
+                if file.filename != '' and dimension.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
                         file.save(os.path.join(constants.model_path_insert, filename))
@@ -481,13 +480,12 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
-                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+                        specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                         result = Model.query.filter_by(id=id).first()
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.specification = request.form['specification']
                         result.image = constants.model_path_view + filename
                         result.dimension = constants.model_dimensi_path_view + dimension_filename
                         result.specification = constants.model_specification_path_view + specification_filename
@@ -500,7 +498,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
-                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+                        specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
@@ -518,11 +516,11 @@ def index():
                 elif dimension.filename != '' and graph.filename != '' and specification.filename != '':
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
-                        dimension.save(os.path.join(constants.model_path_insert, dimension_filename))
+                        dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
-                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+                        specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
@@ -550,7 +548,6 @@ def index():
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.specification = request.form['specification']
                         result.image = constants.model_path_view + filename
                         result.dimension = constants.model_dimensi_path_view + dimension_filename
                         db.session.add(result)
@@ -568,7 +565,6 @@ def index():
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.specification = request.form['specification']
                         result.image = constants.model_path_view + filename
                         result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
@@ -586,7 +582,6 @@ def index():
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.specification = request.form['specification']
                         result.dimension = constants.model_dimensi_path_view + filename
                         result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
