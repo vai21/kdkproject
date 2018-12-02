@@ -62,6 +62,10 @@ def before_request():
 def index():
     user = g.user
     super_user = user.level_user_id == 1
+
+    if not super_user:
+        return redirect(url_for('index'))
+    
     if request.method == 'GET':
         delete = request.args.get('delete')
         delete_spec = request.args.get('delete-spec')

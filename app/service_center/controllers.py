@@ -85,6 +85,10 @@ def before_request():
 def index():
     user = g.user
     super_user = user.level_user_id == 1
+
+    if not super_user:
+        return redirect(url_for('index'))
+
     if request.method == 'GET':
         delete_city = request.args.get('delete-city')
         delete_dealer = request.args.get('delete-dealer')
