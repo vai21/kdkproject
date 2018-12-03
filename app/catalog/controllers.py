@@ -439,7 +439,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
-                        specification.save(os.path.join(constants.model_graph_path_insert, specification_filename))
+                        specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                         result = Model.query.filter_by(id=id).first()
                         result.name = request.form['name']
