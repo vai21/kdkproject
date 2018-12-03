@@ -1,5 +1,6 @@
 import json
 import os
+import time
 
 from flask import Blueprint, Response, request, render_template, url_for, g, session
 from sqlalchemy import desc
@@ -427,6 +428,7 @@ def index():
                 elif file.filename != '' and dimension.filename != '' and graph.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -434,6 +436,7 @@ def index():
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
@@ -441,6 +444,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -449,6 +453,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -468,6 +473,7 @@ def index():
                 elif file.filename != '' and dimension.filename != '' and graph.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -475,6 +481,7 @@ def index():
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -483,6 +490,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -501,6 +509,7 @@ def index():
                 if file.filename != '' and dimension.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -508,6 +517,7 @@ def index():
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -516,6 +526,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -534,6 +545,7 @@ def index():
                 elif file.filename != '' and graph.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -541,6 +553,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -549,6 +562,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -567,6 +581,7 @@ def index():
                 elif dimension.filename != '' and graph.filename != '' and specification.filename != '':
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -575,6 +590,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -583,6 +599,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -601,6 +618,7 @@ def index():
                 elif file.filename != '' and dimension.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -608,6 +626,7 @@ def index():
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -625,6 +644,7 @@ def index():
                 elif file.filename != '' and graph.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -632,6 +652,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -649,6 +670,7 @@ def index():
                 elif dimension.filename != '' and graph.filename != '':
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -657,6 +679,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -674,6 +697,7 @@ def index():
                 elif file.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -681,6 +705,7 @@ def index():
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -698,6 +723,7 @@ def index():
                 elif specification.filename != '' and graph.filename != '':
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -706,6 +732,7 @@ def index():
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -723,6 +750,7 @@ def index():
                 elif specification.filename != '' and dimension.filename != '':
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
@@ -731,6 +759,7 @@ def index():
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -748,6 +777,7 @@ def index():
                 elif file.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
                         if check_file:
                             os.remove(os.path.join(constants.model_path_insert, filename))
@@ -763,6 +793,7 @@ def index():
                 elif dimension.filename != '':
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         if check_file:
@@ -779,6 +810,7 @@ def index():
                 elif graph.filename != '':
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_graph_path_insert, graph_filename))
                         if check_file:
@@ -795,6 +827,7 @@ def index():
                 elif specification.filename != '':
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        time.sleep(1)
                         check_file = os.path.isfile(
                             os.path.join(constants.model_specification_path_insert, specification_filename))
                         if check_file:
