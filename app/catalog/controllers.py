@@ -427,18 +427,32 @@ def index():
                 elif file.filename != '' and dimension.filename != '' and graph.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -454,14 +468,25 @@ def index():
                 elif file.filename != '' and dimension.filename != '' and graph.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -476,14 +501,25 @@ def index():
                 if file.filename != '' and dimension.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -498,14 +534,25 @@ def index():
                 elif file.filename != '' and graph.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -520,14 +567,26 @@ def index():
                 elif dimension.filename != '' and graph.filename != '' and specification.filename != '':
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -542,10 +601,17 @@ def index():
                 elif file.filename != '' and dimension.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -559,10 +625,17 @@ def index():
                 elif file.filename != '' and graph.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -575,28 +648,43 @@ def index():
                         db.session.commit()
                 elif dimension.filename != '' and graph.filename != '':
                     if dimension and allowed_file(dimension.filename):
-                        filename = secure_filename(dimension.filename)
-                        dimension.save(os.path.join(constants.model_dimensi_path_insert, filename))
+                        dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.dimension = constants.model_dimensi_path_view + filename
+                        result.dimension = constants.model_dimensi_path_view + dimension_filename
                         result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
                         db.session.commit()
                 elif file.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -610,10 +698,18 @@ def index():
                 elif specification.filename != '' and graph.filename != '':
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                     if graph and allowed_file(graph.filename):
                         graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
                         graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -627,10 +723,18 @@ def index():
                 elif specification.filename != '' and dimension.filename != '':
                     if specification and allowed_file(specification.filename):
                         specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
                         specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                     if dimension and allowed_file(dimension.filename):
                         dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
                         dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -644,6 +748,9 @@ def index():
                 elif file.filename != '':
                     if file and allowed_file(file.filename):
                         filename = secure_filename(file.filename)
+                        check_file = os.path.isfile(os.path.join(constants.model_path_insert, filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_path_insert, filename))
                         file.save(os.path.join(constants.model_path_insert, filename))
 
                         result = Model.query.filter_by(id=id).first()
@@ -655,38 +762,50 @@ def index():
                         db.session.commit()
                 elif dimension.filename != '':
                     if dimension and allowed_file(dimension.filename):
-                        filename = secure_filename(dimension.filename)
-                        dimension.save(os.path.join(constants.model_dimensi_path_insert, filename))
+                        dimension_filename = secure_filename(dimension.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
+                        dimension.save(os.path.join(constants.model_dimensi_path_insert, dimension_filename))
 
                         result = Model.query.filter_by(id=id).first()
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.dimension = constants.model_dimensi_path_view + filename
+                        result.dimension = constants.model_dimensi_path_view + dimension_filename
                         db.session.add(result)
                         db.session.commit()
                 elif graph.filename != '':
                     if graph and allowed_file(graph.filename):
-                        filename = secure_filename(graph.filename)
-                        graph.save(os.path.join(constants.model_graph_path_insert, filename))
+                        graph_filename = secure_filename(graph.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_graph_path_insert, graph_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_graph_path_insert, graph_filename))
+                        graph.save(os.path.join(constants.model_graph_path_insert, graph_filename))
 
                         result = Model.query.filter_by(id=id).first()
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.graph = constants.model_graph_path_view + filename
+                        result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
                         db.session.commit()
                 elif specification.filename != '':
                     if specification and allowed_file(specification.filename):
-                        filename = secure_filename(specification.filename)
-                        specification.save(os.path.join(constants.model_specification_path_insert, filename))
+                        specification_filename = secure_filename(specification.filename)
+                        check_file = os.path.isfile(
+                            os.path.join(constants.model_specification_path_insert, specification_filename))
+                        if check_file:
+                            os.remove(os.path.join(constants.model_specification_path_insert, specification_filename))
+                        specification.save(os.path.join(constants.model_specification_path_insert, specification_filename))
 
                         result = Model.query.filter_by(id=id).first()
                         result.name = request.form['name']
                         result.subcategory = request.form['subcategory']
                         result.description = request.form['description']
-                        result.specification = constants.model_specification_path_view + filename
+                        result.specification = constants.model_specification_path_view + specification_filename
                         db.session.add(result)
                         db.session.commit()
 
