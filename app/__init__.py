@@ -91,3 +91,7 @@ app.register_blueprint(mod_dealer_view_module)
 
 from app.banner.controllers import mod_spec as mod_spec_module
 app.register_blueprint(mod_spec_module)
+
+from app.banner.controllers import mod_pp as mod_pp_module
+app.register_blueprint(mod_pp_module)
+

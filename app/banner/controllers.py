@@ -14,6 +14,7 @@ from app.common.decorators import allowed_file, requires_login
 
 mod = Blueprint('banner', __name__, url_prefix='/api/v2/banner')
 mod_view = Blueprint('banner_view', __name__, url_prefix='/banner')
+mod_pp = Blueprint('pp', __name__, url_prefix='/privacy-policy')
 
 
 @mod.route('/', methods=['GET'])
@@ -311,3 +312,9 @@ def index():
     except NoResultFound:
         response = {'status': 'failed', 'code': 200, 'messages': 'Version not found'}
     return Response(response=json.dumps(response), mimetype="application/json")
+
+
+@mod_pp.route('/', methods=['GET'])
+def index():
+
+    return render_template('banner/pp.html')
