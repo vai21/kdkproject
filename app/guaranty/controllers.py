@@ -277,97 +277,97 @@ def export_filter():
 @csrf.exempt
 @mod.route('/api/add_warranty', methods=['POST'])
 def api_add_guaranty():
-    kd_number = request.form.get('kd_number', None)
-    name = request.form.get('name', None)
-    address = request.form.get('address', None)
-    phone = request.form.get('phone', None)
-    city = request.form.get('city', None)
-    str_buying_date = request.form.get('buying_date', None)
-    store_name = request.form.get('store_name', None)
-    store_address = request.form.get('store_address', None)
-    item_type = request.form.get('item_type', None)
-    item_model = request.form.get('item_model', None)
-    serial_number = request.form.get('serial_number', None)
-    reg_number = request.form.get('reg_number', None)
-    secret = request.form.get('secret', None)
-
-    from app.common.crypto import CipherPy
-    cipher = CipherPy()
-    secret_decrypt = filter(string.printable.__contains__, cipher.decrypt(secret))
-
-    if secret_decrypt != constants.SECRET_KEY_API:
-        return jsonify(message=constants.MESSAGE_YOU_NOT_AUTHORIZE)
-
-    if not kd_number:
-        return jsonify(message=constants.MESSAGE_KD_NUMBER_MUST_BE_FILLED)
-    if len(kd_number) > 100:
-        return jsonify(message=constants.MESSAGE_KD_NUMBER_GREATER_THAN)
-    elif not name:
-        return jsonify(message=constants.MESSAGE_NAME_MUST_BE_FILLED)
-    if len(name) > 100:
-        return jsonify(message=constants.MESSAGE_NAME_GREATER_THAN)
-    elif not address:
-        return jsonify(message=constants.MESSAGE_ADDRESS_MUST_BE_FILLED)
-    elif not phone:
-        return jsonify(message=constants.MESSAGE_PHONE_MUST_BE_FILLED)
-    if len(phone) > 50:
-        return jsonify(message=constants.MESSAGE_PHONE_GREATER_THAN)
-    elif not city:
-        return jsonify(message=constants.MESSAGE_CITY_MUST_BE_FILLED)
-    if len(city) > 100:
-        return jsonify(message=constants.MESSAGE_CITY_GREATER_THAN)
-    elif not str_buying_date:
-        return jsonify(message=constants.MESSAGE_BUYING_DATE_MUST_BE_FILLED)
-    elif not store_name:
-        return jsonify(message=constants.MESSAGE_STORE_NAME_MUST_BE_FILLED)
-    if len(store_name) > 100:
-        return jsonify(message=constants.MESSAGE_STORE_NAME_GREATER_THAN)
-    elif not store_address:
-        return jsonify(message=constants.MESSAGE_STORE_ADDRESS_MUST_BE_FILLED)
-    elif not item_type:
-        return jsonify(message=constants.MESSAGE_ITEM_TYPE_MUST_BE_FILLED)
-    if len(item_type) > 100:
-        return jsonify(message=constants.MESSAGE_ITEM_TYPE_GREATER_THAN)
-    elif not item_model:
-        return jsonify(message=constants.MESSAGE_ITEM_MODEL_MUST_BE_FILLED)
-    if len(item_model) > 100:
-        return jsonify(message=constants.MESSAGE_ITEM_MODEL_GREATER_THAN)
-    else:
-        if serial_number and len(serial_number) > 100:
-            return jsonify(message=constants.MESSAGE_SERIAL_NUMBER_GREATER_THAN)
-
-        if reg_number and len(reg_number) > 100:
-            return jsonify(message=constants.MESSAGE_REG_NUMBER_GREATER_THAN)
-
-        try:
-            import datetime
-            buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
-        except Exception as e:
-            logger.exception(e)
-            return jsonify(message=constants.MESSAGE_BUYING_DATE_FORMAT_NOT_VALID)
-
-        try:
-            check_guaranty = Guaranty.query.filter(Guaranty.kd_number == kd_number).first()
-
-            if check_guaranty:
-                return jsonify(message=constants.MESSAGE_KD_NUMBER_HAS_BEEN_USED)
-
-            if city:
-                city = city.lower()
-
-            if address:
-                address = address.lower()
-
-            guaranty = Guaranty(kd_number=kd_number, name=name, address=address, phone=phone,
-                                buying_date=buying_date, store_name=store_name, store_address=store_address,
-                                item_type=item_type, item_model=item_model, serial_number=serial_number,
-                                reg_number=reg_number, city=city)
-            db.session.add(guaranty)
-            db.session.commit()
-        except Exception as e:
-            logger.exception(e)
-            db.session.rollback()
-            return jsonify(message=constants.MESSAGE_SERVER_PROBLEM)
+    # kd_number = request.form.get('kd_number', None)
+    # name = request.form.get('name', None)
+    # address = request.form.get('address', None)
+    # phone = request.form.get('phone', None)
+    # city = request.form.get('city', None)
+    # str_buying_date = request.form.get('buying_date', None)
+    # store_name = request.form.get('store_name', None)
+    # store_address = request.form.get('store_address', None)
+    # item_type = request.form.get('item_type', None)
+    # item_model = request.form.get('item_model', None)
+    # serial_number = request.form.get('serial_number', None)
+    # reg_number = request.form.get('reg_number', None)
+    # secret = request.form.get('secret', None)
+    #
+    # from app.common.crypto import CipherPy
+    # cipher = CipherPy()
+    # secret_decrypt = filter(string.printable.__contains__, cipher.decrypt(secret))
+    #
+    # if secret_decrypt != constants.SECRET_KEY_API:
+    #     return jsonify(message=constants.MESSAGE_YOU_NOT_AUTHORIZE)
+    #
+    # if not kd_number:
+    #     return jsonify(message=constants.MESSAGE_KD_NUMBER_MUST_BE_FILLED)
+    # if len(kd_number) > 100:
+    #     return jsonify(message=constants.MESSAGE_KD_NUMBER_GREATER_THAN)
+    # elif not name:
+    #     return jsonify(message=constants.MESSAGE_NAME_MUST_BE_FILLED)
+    # if len(name) > 100:
+    #     return jsonify(message=constants.MESSAGE_NAME_GREATER_THAN)
+    # elif not address:
+    #     return jsonify(message=constants.MESSAGE_ADDRESS_MUST_BE_FILLED)
+    # elif not phone:
+    #     return jsonify(message=constants.MESSAGE_PHONE_MUST_BE_FILLED)
+    # if len(phone) > 50:
+    #     return jsonify(message=constants.MESSAGE_PHONE_GREATER_THAN)
+    # elif not city:
+    #     return jsonify(message=constants.MESSAGE_CITY_MUST_BE_FILLED)
+    # if len(city) > 100:
+    #     return jsonify(message=constants.MESSAGE_CITY_GREATER_THAN)
+    # elif not str_buying_date:
+    #     return jsonify(message=constants.MESSAGE_BUYING_DATE_MUST_BE_FILLED)
+    # elif not store_name:
+    #     return jsonify(message=constants.MESSAGE_STORE_NAME_MUST_BE_FILLED)
+    # if len(store_name) > 100:
+    #     return jsonify(message=constants.MESSAGE_STORE_NAME_GREATER_THAN)
+    # elif not store_address:
+    #     return jsonify(message=constants.MESSAGE_STORE_ADDRESS_MUST_BE_FILLED)
+    # elif not item_type:
+    #     return jsonify(message=constants.MESSAGE_ITEM_TYPE_MUST_BE_FILLED)
+    # if len(item_type) > 100:
+    #     return jsonify(message=constants.MESSAGE_ITEM_TYPE_GREATER_THAN)
+    # elif not item_model:
+    #     return jsonify(message=constants.MESSAGE_ITEM_MODEL_MUST_BE_FILLED)
+    # if len(item_model) > 100:
+    #     return jsonify(message=constants.MESSAGE_ITEM_MODEL_GREATER_THAN)
+    # else:
+    #     if serial_number and len(serial_number) > 100:
+    #         return jsonify(message=constants.MESSAGE_SERIAL_NUMBER_GREATER_THAN)
+    #
+    #     if reg_number and len(reg_number) > 100:
+    #         return jsonify(message=constants.MESSAGE_REG_NUMBER_GREATER_THAN)
+    #
+    #     try:
+    #         import datetime
+    #         buying_date = datetime.datetime.strptime(str_buying_date, '%d/%m/%Y').date()
+    #     except Exception as e:
+    #         logger.exception(e)
+    #         return jsonify(message=constants.MESSAGE_BUYING_DATE_FORMAT_NOT_VALID)
+    #
+    #     try:
+    #         check_guaranty = Guaranty.query.filter(Guaranty.kd_number == kd_number).first()
+    #
+    #         if check_guaranty:
+    #             return jsonify(message=constants.MESSAGE_KD_NUMBER_HAS_BEEN_USED)
+    #
+    #         if city:
+    #             city = city.lower()
+    #
+    #         if address:
+    #             address = address.lower()
+    #
+    #         guaranty = Guaranty(kd_number=kd_number, name=name, address=address, phone=phone,
+    #                             buying_date=buying_date, store_name=store_name, store_address=store_address,
+    #                             item_type=item_type, item_model=item_model, serial_number=serial_number,
+    #                             reg_number=reg_number, city=city)
+    #         db.session.add(guaranty)
+    #         db.session.commit()
+    #     except Exception as e:
+    #         logger.exception(e)
+    #         db.session.rollback()
+    #         return jsonify(message=constants.MESSAGE_SERVER_PROBLEM)
 
     return jsonify(message=constants.MESSAGE_GUARANTY_ADD_SUCCESS)
 
