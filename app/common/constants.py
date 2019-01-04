@@ -62,7 +62,7 @@ MESSAGE_ITEM_MODEL_GREATER_THAN = "Model Item tidak boleh lebih dari 100 karakte
 MESSAGE_SN_OR_RN_MUST_BE_FILLED = "Nomor Serial dan Nomor Reg harus di isi"
 MESSAGE_SERIAL_NUMBER_GREATER_THAN = "Nomor Serial tidak boleh lebih dari 100 karakter"
 MESSAGE_REG_NUMBER_GREATER_THAN = "Nomor Reg tidak boleh lebih dari 100 karakter"
-MESSAGE_GUARANTY_ADD_SUCCESS = "Please download new version at play store: KDK Indonesia"
+MESSAGE_GUARANTY_ADD_SUCCESS = "Please download new version at play store / app store: KDK Indonesia. And re-submit your warranty."
 # MESSAGE_GUARANTY_ADD_SUCCESS = "Berhasil"
 
 """
