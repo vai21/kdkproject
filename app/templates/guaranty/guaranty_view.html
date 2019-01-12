@@ -28,7 +28,7 @@
                     <button type="button" class="close" data-dismiss="modal">
                         <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
                     </button>
-                    <h4 class="modal-title" id="createWarrantyTitle">Create Banner</h4>
+                    <h4 class="modal-title" id="createWarrantyTitle">Create Warranty</h4>
                 </div>
                 <form action="{{ url_for('guaranty.guaranty_view' )}}" method="post" class="form-horizontal" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
