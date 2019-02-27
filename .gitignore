@@ -62,3 +62,5 @@ target/
 
 # Ignore media folder
 media/
+
+venv/

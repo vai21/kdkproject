@@ -1,4 +1,4 @@
-from flask import render_template, Blueprint, request, url_for, redirect, session, g, jsonify, Response
+from flask import render_template, Blueprint, request, make_response, url_for, redirect, session, g, jsonify, Response
 from sqlalchemy import and_, desc, cast, Date
 from wtforms.validators import Email, ValidationError
 from app import app, db, recaptcha
@@ -18,15 +18,21 @@ def index():
 
     if request.method == 'POST':
         if not recaptcha.verify():
-            return redirect(url_for('index', messages=constants.MESSAGE_CAPTCHA_NOT_VALID))
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_CAPTCHA_NOT_VALID))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
         username = request.form.get('username', None)
         password = request.form.get('password', None)
 
         if not username:
-            return redirect(url_for('index', messages=constants.MESSAGE_USERNAME_MUST_BE_FILLED))
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_USERNAME_MUST_BE_FILLED))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
         elif not password:
-            return redirect(url_for('index', messages=constants.MESSAGE_PASSWORD_MUST_BE_FILLED))
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_PASSWORD_MUST_BE_FILLED))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
         user = User.query.filter_by(username=username.lower()).first()
         if user and user.check_password(password):
@@ -36,10 +42,14 @@ def index():
             PixUtil.generate_log(admin, constants.DESCRIPTION_LOG_LOGIN)
             return redirect(url_for('guaranty.guaranty_search'))
         else:
-            return redirect(url_for('index', messages=constants.MESSAGE_USERNAME_OR_PASS_NOT_VALID))
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_USERNAME_OR_PASS_NOT_VALID))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
     elif request.method == 'GET':
-        return render_template('login.html')
+        response = make_response(render_template('login.html'))
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        return response
 
 
 @app.route('/logout')

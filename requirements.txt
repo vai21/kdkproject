@@ -21,10 +21,10 @@ argparse==1.2.1
 future==0.14.3
 gunicorn==19.3.0
 itsdangerous==0.24
-jdcal==1.0
+jdcal
 openpyxl==2.2.2
 pony==0.7.6
-psycopg2==2.6
+psycopg2
 pycrypto==2.6.1
 pyexcel==0.1.5
 pyexcel-io==0.0.4
@@ -41,3 +41,4 @@ texttable==0.8.3
 wsgiref==0.1.2
 xlrd==0.9.3
 xlwt-future==0.8.0
+pyjwt
