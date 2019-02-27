@@ -42,4 +42,4 @@ target/
 # Ignore media folder
 media/
 
-pony_model/migrate.py
+venv/
