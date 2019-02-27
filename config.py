@@ -21,7 +21,7 @@ class Config(object):
     CSRF_ENABLED = True
     SECRET_KEY = SECRET_KEY_VALUE
     # SQLALCHEMY_DATABASE_URI = os.environ['DATABASE_URL']
-    SQLALCHEMY_DATABASE_URI = 'postgresql://localhost:5433/kdk?user=postgres&password=12345678'
+    SQLALCHEMY_DATABASE_URI = 'postgresql://localhost:5432/kdk?user=cyan&password=5S8hgRj6bgVwRW'
     SESSION_COOKIE_SECURE = False
     RECAPTCHA_SITE_KEY = RECAPTCHA_SITE_KEY_VALUE
     RECAPTCHA_SECRET_KEY = RECAPTCHA_SECRET_KEY_VALUE
