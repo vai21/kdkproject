@@ -64,7 +64,7 @@ MESSAGE_SERIAL_NUMBER_GREATER_THAN = "Nomor Serial tidak boleh lebih dari 100 ka
 MESSAGE_REG_NUMBER_GREATER_THAN = "Nomor Reg tidak boleh lebih dari 100 karakter"
 MESSAGE_GUARANTY_ADD_SUCCESS = "Please download new version at play store / app store: KDK Indonesia. And re-submit your warranty."
 # MESSAGE_GUARANTY_ADD_SUCCESS = "Berhasil"
-
+MESSAGE_NOT_SAFE = "Data tidak valid"
 """
     Description for log admin
 """

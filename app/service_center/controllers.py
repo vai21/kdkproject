@@ -1,11 +1,12 @@
 import json
 
-from flask import Blueprint, request, Response, render_template, redirect, url_for, g, session
+from flask import Blueprint, request, Response, render_template, redirect, url_for, g, session, make_response
 from sqlalchemy import desc, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import NoResultFound
 
-from app import db
+from app import db, app, not_safe
+from app.common import constants
 from app.accounts.models import User
 from app.common.decorators import requires_login
 from app.dealer.models import Dealer, DealerPhone, DealerFax, DealerVersion
@@ -18,6 +19,10 @@ mod_view = Blueprint('service_center_view', __name__, url_prefix='/dealer-servic
 @mod.route('/', methods=['GET'])
 def index():
     version = request.args.get('version')
+    if version in not_safe:
+        app.logger.info('not safe')
+        result = {'status': 'failed', 'code': 400, 'messages': 'version is not safe'}
+        return Response(response=json.dumps(result), mimetype="application/json")
     try:
         version_result_current = ServiceCenterVersion.query.order_by(desc(ServiceCenterVersion.id)).first()
         if int(version) == int(version_result_current.version):
@@ -98,6 +103,14 @@ def index():
         delete_dealer_phone = request.args.get('delete-dp')
         delete_dealer_fax = request.args.get('delete-df')
 
+        if (delete_city in not_safe) or (delete_dealer in not_safe) or (delete_service_center in not_safe) \
+                or (delete_sc_phone in not_safe) or (delete_sc_fax in not_safe) or (delete_dealer_phone in not_safe) \
+                or (delete_dealer_fax in not_safe):
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
+
         if delete_city:
             try:
                 id = request.args.get('id')
@@ -141,6 +154,11 @@ def index():
         elif delete_service_center:
             try:
                 id = request.args.get('id')
+                if id in not_safe:
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
 
                 count_service_center_phone = db.session.query(func.count(ServiceCenterPhone.id)).filter_by(servicecenter=id).scalar()
                 if count_service_center_phone > 0:
@@ -173,6 +191,11 @@ def index():
         elif delete_sc_phone:
             try:
                 id = request.args.get('id')
+                if id in not_safe:
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
                 ServiceCenterPhone.query.filter_by(id=id).delete()
 
                 version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
@@ -193,6 +216,11 @@ def index():
         elif delete_sc_fax:
             try:
                 id = request.args.get('id')
+                if id in not_safe:
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
                 ServiceCenterFax.query.filter_by(id=id).delete()
 
                 version = ServiceCenterVersion.query.order_by(ServiceCenterVersion.id.desc()).first()
@@ -213,6 +241,11 @@ def index():
         elif delete_dealer_phone:
             try:
                 id = request.args.get('id')
+                if id in not_safe:
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
                 DealerPhone.query.filter_by(id=id).delete()
 
                 version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
@@ -233,6 +266,11 @@ def index():
         elif delete_dealer_fax:
             try:
                 id = request.args.get('id')
+                if id in not_safe:
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
                 DealerFax.query.filter_by(id=id).delete()
 
                 version = DealerVersion.query.order_by(DealerVersion.id.desc()).first()
@@ -295,6 +333,14 @@ def index():
         edit_service_center = request.args.get('edit-service-center')
         edit_dealer = request.args.get('edit-dealer')
 
+        if (city in not_safe) or (dealer in not_safe) or (service_center in not_safe) or (phone_dealer in not_safe) \
+                or (phone_service_center in not_safe) or (edit_city in not_safe) or (edit_service_center in not_safe) \
+                or (edit_dealer in not_safe):
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
+
         if city:
             try:
                 result = City(
@@ -309,10 +355,20 @@ def index():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif dealer:
             try:
+                name = request.form['name']
+                address = request.form['address']
+                city = request.form['city']
+
+                if (name in not_safe) or (address in not_safe) or (city in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
+
                 result = Dealer(
-                    name=request.form['name'],
-                    address=request.form['address'],
-                    city=request.form['city'],
+                    name=name,
+                    address=address,
+                    city=city,
                     phone=" "
                 )
                 db.session.add(result)
@@ -336,10 +392,20 @@ def index():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif service_center:
             try:
+                name = request.form['name']
+                address = request.form['address']
+                city = request.form['city']
+
+                if (name in not_safe) or (address in not_safe) or (city in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
+
                 result = ServiceCenter(
-                    name=request.form['name'],
-                    address=request.form['address'],
-                    city=request.form['city'],
+                    name=name,
+                    address=address,
+                    city=city,
                     phone=" "
                 )
                 db.session.add(result)
@@ -364,17 +430,26 @@ def index():
         elif phone_dealer:
             try:
                 type = request.form['type']
+                number = request.form['number']
+                id = request.form['id']
+
+                if (type in not_safe) or (number in not_safe) or (id in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
+
                 if type == 'Phone':
                     result = DealerPhone(
-                        phone=request.form['number'],
-                        dealer=request.form['id']
+                        phone=number,
+                        dealer=id
                     )
                     db.session.add(result)
                     db.session.commit()
                 elif type == 'Fax':
                     result = DealerFax(
-                        fax=request.form['number'],
-                        dealer=request.form['id']
+                        fax=number,
+                        dealer=id
                     )
                     db.session.add(result)
                     db.session.commit()
@@ -398,17 +473,26 @@ def index():
         elif phone_service_center:
             try:
                 type = request.form['type']
+                number = request.form['number']
+                id = request.form['id']
+
+                if (type in not_safe) or (number in not_safe) or (id in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
+
                 if type == 'Phone':
                     result = ServiceCenterPhone(
-                        phone=request.form['number'],
-                        servicecenter=request.form['id']
+                        phone=number,
+                        servicecenter=id
                     )
                     db.session.add(result)
                     db.session.commit()
                 elif type == 'Fax':
                     result = ServiceCenterFax(
-                        fax=request.form['number'],
-                        servicecenter=request.form['id']
+                        fax=number,
+                        servicecenter=id
                     )
                     db.session.add(result)
                     db.session.commit()
@@ -432,9 +516,16 @@ def index():
         elif edit_city:
             try:
                 id = request.form['id']
+                name = request.form['name']
+
+                if (name in not_safe) or (id in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
 
                 result = City.query.filter_by(id=id).first()
-                result.name = request.form['name']
+                result.name = name
                 db.session.add(result)
                 db.session.commit()
 
@@ -471,11 +562,20 @@ def index():
         elif edit_service_center:
             try:
                 id = request.form['id']
+                name = request.form['name']
+                address = request.form['address']
+                city = request.form['city']
+
+                if (name in not_safe) or (id in not_safe) or (address in not_safe) or (city in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
 
                 result = ServiceCenter.query.filter_by(id=id).first()
-                result.name = request.form['name']
-                result.address = request.form['address']
-                result.city = request.form['city']
+                result.name = name
+                result.address = address
+                result.city = city
                 db.session.add(result)
                 db.session.commit()
 
@@ -499,11 +599,20 @@ def index():
         elif edit_dealer:
             try:
                 id = request.form['id']
+                name = request.form['name']
+                address = request.form['address']
+                city = request.form['city']
+
+                if (name in not_safe) or (id in not_safe) or (address in not_safe) or (city in not_safe):
+                    app.logger.info('not safe')
+                    response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                    response.headers['X-XSS-Protection'] = '1; mode=block'
+                    return response
 
                 result = Dealer.query.filter_by(id=id).first()
-                result.name = request.form['name']
-                result.address = request.form['address']
-                result.city = request.form['city']
+                result.name = name
+                result.address = address
+                result.city = city
                 db.session.add(result)
                 db.session.commit()
 

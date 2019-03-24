@@ -1,7 +1,7 @@
 from flask import render_template, Blueprint, request, make_response, url_for, redirect, session, g, jsonify, Response
 from sqlalchemy import and_, desc, cast, Date
 from wtforms.validators import Email, ValidationError
-from app import app, db, recaptcha
+from app import app, db, recaptcha, not_safe
 from app.accounts.models import User, LevelUser, LogAdmin
 from app.common import constants
 import logging
@@ -24,6 +24,12 @@ def index():
 
         username = request.form.get('username', None)
         password = request.form.get('password', None)
+
+        if username in not_safe:
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
         if not username:
             response = make_response(render_template('login.html', messages=constants.MESSAGE_USERNAME_MUST_BE_FILLED))
@@ -97,6 +103,12 @@ def check_username():
         username = request.form.get('username', None)
         accountid = g.user.id
         # accountid = request.form.get('accountid', None)
+
+        if username in not_safe:
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
         try:
             accountid = int(accountid)
@@ -180,6 +192,14 @@ def accounts(page):
         leveluserid = request.form.get('leveluser', None)
         address = request.form.get('address', None)
         action = request.form.get('typeAction', None)
+
+        if (username in not_safe) or (accountid in not_safe) or (email in not_safe) or (password in not_safe)\
+                or (password2 in not_safe) or (leveluserid in not_safe) or (address in not_safe) \
+                or (action in not_safe):
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
         if action == "DELETE":
             if not accountid:
@@ -309,8 +329,10 @@ def accounts(page):
     users = pagination.items
     level_users = db.session.query(LevelUser).all()
 
-    return render_template('accounts/accounts.html', users=users, level_users=level_users, pagination=pagination,
-                           super_user=super_user)
+    response = make_response(render_template('accounts/accounts.html', users=users, level_users=level_users, pagination=pagination,
+                           super_user=super_user))
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    return response
 
 
 @mod.route('/log', methods=['GET'], defaults={'page': 1})
@@ -326,6 +348,11 @@ def log_view(page):
 
     str_from_date = request.args.get('fromDate', None)
     str_to_date = request.args.get('toDate', None)
+    if (str_from_date in not_safe) or (str_to_date in not_safe):
+        app.logger.info('not safe')
+        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        return response
 
     if str_from_date and str_to_date:
         try:
@@ -356,5 +383,7 @@ def log_view(page):
             pagination = LogAdmin.query.order_by(desc(LogAdmin.id)).paginate(1, constants.PAGING_PER_PAGE)
             log_admin = pagination.items
 
-    return render_template('accounts/log_view.html', log_admin=log_admin, pagination=pagination,
-                           super_user=super_user)
+    response = make_response(render_template('accounts/log_view.html', log_admin=log_admin, pagination=pagination,
+                           super_user=super_user))
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    return response

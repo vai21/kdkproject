@@ -1,4 +1,6 @@
 import os
+from dotenv import load_dotenv
+load_dotenv()
 
 SECRET_KEY_VALUE = 'cyanukuviwhp1d8p0cp#(gjnyc48qsfu9*2oxjpq3ip6l8b!+57$1+labsid'
 
@@ -20,7 +22,7 @@ class Config(object):
     TESTING = False
     CSRF_ENABLED = True
     SECRET_KEY = SECRET_KEY_VALUE
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SESSION_COOKIE_SECURE = False
     RECAPTCHA_SITE_KEY = RECAPTCHA_SITE_KEY_VALUE
     RECAPTCHA_SECRET_KEY = RECAPTCHA_SECRET_KEY_VALUE
