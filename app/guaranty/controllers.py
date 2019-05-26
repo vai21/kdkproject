@@ -2,11 +2,11 @@ import json
 
 import jwt
 from flask import Blueprint, render_template, request, jsonify,\
-    redirect, url_for, session, g, Response
+    redirect, url_for, session, g, Response, make_response
 from sqlalchemy import and_, desc, cast, Date
 from sqlalchemy.exc import IntegrityError
 
-from app import db, csrf
+from app import app, db, csrf, not_safe
 from app.accounts.models import User
 from app.catalog.models import Model, SubCategory
 from app.common import constants
@@ -61,6 +61,13 @@ def guaranty_search():
         address = request.form.get('address', None)
         city = request.form.get('city', None)
 
+        if (phone_number in not_safe) or (guaranty_number in not_safe) or (serial_number in not_safe)\
+                or (address in not_safe) or (city in not_safe):
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
+
         if guaranty_number is not "":
             target = "No Kartu Garansi = {}".format(guaranty_number)
         elif serial_number is not "":
@@ -114,6 +121,12 @@ def add_comment():
     comment_str = request.form.get('comment', None)
     guarantyid = request.form.get('guarantyId', None)
 
+    if (comment_str in not_safe) or (guarantyid in not_safe):
+        app.logger.info('not safe')
+        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        return response
+
     if not guarantyid:
         return redirect(url_for('.guaranty_search', messages=constants.MESSAGE_SERVER_PROBLEM))
     elif not comment_str:
@@ -154,6 +167,12 @@ def guaranty_view(page):
             rs_model = Model.query.filter_by(id=model_id).first()
             rs_sub_category = SubCategory.query.filter_by(id=rs_model.subcategory).first()
 
+            if (dealer_id in not_safe) or (model_id in not_safe):
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
+
             result = Guaranty(
                 kd_number=request.form['kd_number'],
                 name=request.form['name'],
@@ -180,6 +199,12 @@ def guaranty_view(page):
 
     str_from_date = request.args.get('fromDate', None)
     str_to_date = request.args.get('toDate', None)
+
+    if (str_from_date in not_safe) or (str_to_date in not_safe):
+        app.logger.info('not safe')
+        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        return response
 
     if str_from_date and str_to_date:
         try:
@@ -219,6 +244,12 @@ def guaranty_view(page):
 def comment_search():
     if request.is_xhr:
         guarantyid = request.form.get('guarantyId', None)
+
+        if guarantyid in not_safe:
+            app.logger.info('not safe')
+            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+            response.headers['X-XSS-Protection'] = '1; mode=block'
+            return response
 
         comments = None
         if guarantyid:
@@ -500,6 +531,15 @@ def api_add_guaranty_v2():
     reg_number = jsons['reg_number'] or None
     secret = jsons['secret'] or None
 
+    if (kd_number in not_safe) or (name in not_safe) or (address in not_safe) or (phone in not_safe)\
+            or (city in not_safe) or (str_buying_date in not_safe) or (store_name in not_safe)\
+            or (store_address in not_safe) or (item_type in not_safe) or (item_model in not_safe)\
+            or (serial_number in not_safe) or (reg_number in not_safe) or (secret in not_safe):
+        app.logger.info('not safe')
+        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        return response
+
     target = cipher.decrypt(secret)
     secret_decrypt = filter(string.printable.__contains__, target)
 
@@ -588,19 +628,40 @@ def index():
             req_data = request.get_json()
             data = req_data['payload']
             decode = jwt.decode(data, 'ljkhdfsaklhfjdksahlkvjhdasflkjhfdalkjshhfuiweqhrfdjkzalsksfhaligyufdaslhlfgjdlkashfoquiwyehrlashfuaiowehflqwi432ry98eayfrhuailwh4932yrhefadjkslklfhfhaslkjh827934y32hlfidafslkfaf', algorithms=['HS256'])
+
+            kd_number = str(decode.get('kd_number'))
+            name = str(decode.get('name'))
+            address = str(decode.get('address'))
+            phone = str(decode.get('phone'))
+            city = str(decode.get('city'))
+            buying_date = str(decode.get('buying_date'))
+            store_name = str(decode.get('store_name'))
+            store_address = str(decode.get('store_address'))
+            item_type = str(decode.get('item_type'))
+            item_model = str(decode.get('item_model'))
+            serial_number = str(decode.get('serial_number'))
+            reg_number = str(decode.get('reg_number'))
+
+            if (kd_number in not_safe) or (name in not_safe) or (address in not_safe) or (phone in not_safe) \
+                    or (city in not_safe) or (buying_date in not_safe) or (store_name in not_safe) \
+                    or (store_address in not_safe) or (item_type in not_safe) or (item_model in not_safe) \
+                    or (serial_number in not_safe) or (reg_number in not_safe):
+                result = {'status': 'failed', 'code': 400, 'messages': 'data is not safe'}
+                return Response(response=json.dumps(result), mimetype="application/json")
+
             guaranty = Guaranty(
-                kd_number=str(decode.get('kd_number')),
-                name=str(decode.get('name')),
-                address=str(decode.get('address')),
-                phone=str(decode.get('phone')),
-                buying_date=str(decode.get('buying_date')),
-                store_name=str(decode.get('store_name')),
-                store_address=str(decode.get('store_address')),
-                item_type=str(decode.get('item_type')),
-                item_model=str(decode.get('item_model')),
-                serial_number=str(decode.get('serial_number')),
-                reg_number=str(decode.get('reg_number')),
-                city=str(decode.get('city'))
+                kd_number=kd_number,
+                name=name,
+                address=address,
+                phone=phone,
+                buying_date=buying_date,
+                store_name=store_name,
+                store_address=store_address,
+                item_type=item_type,
+                item_model=item_model,
+                serial_number=serial_number,
+                reg_number=reg_number,
+                city=city
             )
             db.session.add(guaranty)
             db.session.commit()

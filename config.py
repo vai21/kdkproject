@@ -1,4 +1,6 @@
 import os
+from dotenv import load_dotenv
+load_dotenv()
 
 SECRET_KEY_VALUE = 'cyanukuviwhp1d8p0cp#(gjnyc48qsfu9*2oxjpq3ip6l8b!+57$1+labsid'
 
@@ -20,8 +22,8 @@ class Config(object):
     TESTING = True
     CSRF_ENABLED = True
     SECRET_KEY = SECRET_KEY_VALUE
-    SQLALCHEMY_DATABASE_URI = 'postgresql://localhost:5432/kdk?user=cyan&password=5S8hgRj6bgVwRW'
-    COOKIE_SECURE = False
+    SQLALCHEMY_DATABASE_URI = 'postgres://postgres:usman@103.43.44.107/kdk'
+    SESSION_COOKIE_SECURE = False
     RECAPTCHA_SITE_KEY = RECAPTCHA_SITE_KEY_VALUE
     RECAPTCHA_SECRET_KEY = RECAPTCHA_SECRET_KEY_VALUE
 
