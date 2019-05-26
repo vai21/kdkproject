@@ -103,15 +103,12 @@ def index():
         delete_dealer_phone = request.args.get('delete-dp')
         delete_dealer_fax = request.args.get('delete-df')
 
-        if (delete_city in not_safe) or (delete_dealer in not_safe) or (delete_service_center in not_safe) \
-                or (delete_sc_phone in not_safe) or (delete_sc_fax in not_safe) or (delete_dealer_phone in not_safe) \
-                or (delete_dealer_fax in not_safe):
-            app.logger.info('not safe')
-            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
-            return response
-
         if delete_city:
+            if delete_city in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
                 City.query.filter_by(id=id).delete()
@@ -120,6 +117,11 @@ def index():
             except IntegrityError:
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='This data have related data linked'))
         elif delete_dealer:
+            if delete_dealer in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
 
@@ -152,6 +154,11 @@ def index():
             except IntegrityError:
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_service_center:
+            if delete_service_center in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
                 if id in not_safe:
@@ -189,6 +196,11 @@ def index():
             except IntegrityError:
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_sc_phone:
+            if delete_sc_phone in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
                 if id in not_safe:
@@ -214,6 +226,11 @@ def index():
             except:
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_sc_fax:
+            if delete_sc_fax in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
                 if id in not_safe:
@@ -239,6 +256,11 @@ def index():
             except:
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_dealer_phone:
+            if delete_dealer_phone in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
                 if id in not_safe:
@@ -264,6 +286,11 @@ def index():
             except:
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Delete Failed'))
         elif delete_dealer_fax:
+            if delete_dealer_fax in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.args.get('id')
                 if id in not_safe:
@@ -333,15 +360,12 @@ def index():
         edit_service_center = request.args.get('edit-service-center')
         edit_dealer = request.args.get('edit-dealer')
 
-        if (city in not_safe) or (dealer in not_safe) or (service_center in not_safe) or (phone_dealer in not_safe) \
-                or (phone_service_center in not_safe) or (edit_city in not_safe) or (edit_service_center in not_safe) \
-                or (edit_dealer in not_safe):
-            app.logger.info('not safe')
-            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
-            return response
-
         if city:
+            if city in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 result = City(
                     name=request.form['name']
@@ -354,6 +378,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif dealer:
+            if dealer in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 name = request.form['name']
                 address = request.form['address']
@@ -391,6 +420,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif service_center:
+            if service_center in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 name = request.form['name']
                 address = request.form['address']
@@ -428,6 +462,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif phone_dealer:
+            if phone_dealer in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 type = request.form['type']
                 number = request.form['number']
@@ -471,6 +510,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif phone_service_center:
+            if phone_service_center in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 type = request.form['type']
                 number = request.form['number']
@@ -514,6 +558,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif edit_city:
+            if edit_city in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.form['id']
                 name = request.form['name']
@@ -560,6 +609,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif edit_service_center:
+            if edit_service_center in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.form['id']
                 name = request.form['name']
@@ -597,6 +651,11 @@ def index():
             except():
                 return redirect(url_for('service_center_view.index', super_user=super_user, message='Can not process'))
         elif edit_dealer:
+            if edit_dealer in not_safe:
+                app.logger.info('not safe')
+                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
+                response.headers['X-XSS-Protection'] = '1; mode=block'
+                return response
             try:
                 id = request.form['id']
                 name = request.form['name']
