@@ -43,3 +43,5 @@ target/
 media/
 
 venv/
+
+app/static/assets/*
