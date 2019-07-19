@@ -45,3 +45,7 @@ media/
 venv/
 
 app/static/assets/*
+
+.env
+
+wsgi.py
