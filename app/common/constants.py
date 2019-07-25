@@ -95,6 +95,7 @@ MODEL_EMAIL_MAX_LENGTH = 100
 PAGING_PER_PAGE = 50
 
 SECRET_KEY_API = 'cyanlabs!-_32^l2l*@nap6ezr1&d=!1qwxl&f@ew@m-!k#kmw1+ywmd05kdk'
+SECRET_JWT_KEY = 'ljkhdfsaklhfjdksahlkvjhdasflkjhfdalkjshhfuiweqhrfdjkzalsksfhaligyufdaslhlfgjdlkashfoquiwyehrlashfuaiowehflqwi432ry98eayfrhuailwh4932yrhefadjkslklfhfhaslkjh827934y32hlfidafslkfaf'
 
 ALLOWED_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif']
 banner_path_insert = 'app/static/assets/banner/'

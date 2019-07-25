@@ -627,7 +627,7 @@ def index():
         try:
             req_data = request.get_json()
             data = req_data['payload']
-            decode = jwt.decode(data, 'ljkhdfsaklhfjdksahlkvjhdasflkjhfdalkjshhfuiweqhrfdjkzalsksfhaligyufdaslhlfgjdlkashfoquiwyehrlashfuaiowehflqwi432ry98eayfrhuailwh4932yrhefadjkslklfhfhaslkjh827934y32hlfidafslkfaf', algorithms=['HS256'])
+            decode = jwt.decode(data, constants.SECRET_JWT_KEY, algorithms=['HS256'])
 
             kd_number = str(decode.get('kd_number'))
             name = str(decode.get('name'))
