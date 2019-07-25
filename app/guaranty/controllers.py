@@ -642,13 +642,6 @@ def index():
             serial_number = str(decode.get('serial_number'))
             reg_number = str(decode.get('reg_number'))
 
-            if (kd_number in not_safe) or (name in not_safe) or (address in not_safe) or (phone in not_safe) \
-                    or (city in not_safe) or (buying_date in not_safe) or (store_name in not_safe) \
-                    or (store_address in not_safe) or (item_type in not_safe) or (item_model in not_safe) \
-                    or (serial_number in not_safe) or (reg_number in not_safe):
-                result = {'status': 'failed', 'code': 400, 'messages': 'data is not safe'}
-                return Response(response=json.dumps(result), mimetype="application/json")
-
             guaranty = Guaranty(
                 kd_number=kd_number,
                 name=name,
