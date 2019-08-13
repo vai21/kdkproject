@@ -61,13 +61,6 @@ def guaranty_search():
         address = request.form.get('address', None)
         city = request.form.get('city', None)
 
-        if (phone_number in not_safe) or (guaranty_number in not_safe) or (serial_number in not_safe)\
-                or (address in not_safe) or (city in not_safe):
-            app.logger.info('not safe')
-            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
-            return response
-
         if guaranty_number is not "":
             target = "No Kartu Garansi = {}".format(guaranty_number)
         elif serial_number is not "":
@@ -199,12 +192,6 @@ def guaranty_view(page):
 
     str_from_date = request.args.get('fromDate', None)
     str_to_date = request.args.get('toDate', None)
-
-    if (str_from_date in not_safe) or (str_to_date in not_safe):
-        app.logger.info('not safe')
-        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-        response.headers['X-XSS-Protection'] = '1; mode=block'
-        return response
 
     if str_from_date and str_to_date:
         try:

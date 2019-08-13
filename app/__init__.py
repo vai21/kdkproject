@@ -15,7 +15,7 @@ db = SQLAlchemy(app)
 csrf = CsrfProtect(app)
 recaptcha = ReCaptcha(app=app)
 
-not_safe = "';\;<>;();script;svg;alert;confirm;promptonload;onmouseover;onfocus;onerror"
+not_safe = "';\;<>{}[]"
 
 @app.before_request
 def before_request():

@@ -135,9 +135,6 @@ def index():
             try:
                 id = request.args.get('id')
                 result = MainCategory.query.filter_by(id=id).first()
-                filename = result.image
-                if os.path.exists('app' + str(filename)):
-                    os.remove('app' + str(filename))
 
                 MainCategory.query.filter_by(id=id).delete()
                 db.session.commit()

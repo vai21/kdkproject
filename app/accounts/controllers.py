@@ -348,11 +348,6 @@ def log_view(page):
 
     str_from_date = request.args.get('fromDate', None)
     str_to_date = request.args.get('toDate', None)
-    if (str_from_date in not_safe) or (str_to_date in not_safe):
-        app.logger.info('not safe')
-        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-        response.headers['X-XSS-Protection'] = '1; mode=block'
-        return response
 
     if str_from_date and str_to_date:
         try:
