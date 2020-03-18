@@ -15,7 +15,7 @@ db = SQLAlchemy(app)
 csrf = CsrfProtect(app)
 recaptcha = ReCaptcha(app=app)
 
-not_safe = "';\;<>{}[]"
+not_safe = "';\<>{}[]"
 
 @app.before_request
 def before_request():
@@ -23,6 +23,10 @@ def before_request():
     app.permanent_session_lifetime = timedelta(hours=8)
     session.modified = True
 
+@app.after_request
+def apply_caching(response):
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    return response
 
 ########################
 # Configure Secret Key #
