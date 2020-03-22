@@ -6,7 +6,7 @@ from flask import Blueprint, render_template, request, jsonify,\
 from sqlalchemy import and_, desc, cast, Date
 from sqlalchemy.exc import IntegrityError
 
-from app import app, db, csrf, not_safe
+from app import app, db, csrf, check_input
 from app.accounts.models import User
 from app.catalog.models import Model, SubCategory
 from app.common import constants
@@ -114,11 +114,9 @@ def add_comment():
     comment_str = request.form.get('comment', None)
     guarantyid = request.form.get('guarantyId', None)
 
-    if (comment_str in not_safe) or (guarantyid in not_safe):
+    if not check_input(comment_str) or not check_input(guarantyid):
         app.logger.info('not safe')
-        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-        response.headers['X-XSS-Protection'] = '1; mode=block'
-        return response
+        return redirect(url_for('.guaranty_search', messages=constants.MESSAGE_NOT_SAFE))
 
     if not guarantyid:
         return redirect(url_for('.guaranty_search', messages=constants.MESSAGE_SERVER_PROBLEM))
@@ -160,11 +158,9 @@ def guaranty_view(page):
             rs_model = Model.query.filter_by(id=model_id).first()
             rs_sub_category = SubCategory.query.filter_by(id=rs_model.subcategory).first()
 
-            if (dealer_id in not_safe) or (model_id in not_safe):
+            if not check_input(dealer_id) or not check_input(model_id):
                 app.logger.info('not safe')
-                response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-                response.headers['X-XSS-Protection'] = '1; mode=block'
-                return response
+                return redirect(url_for('.guaranty.guaranty_view', messages=constants.MESSAGE_NOT_SAFE))
 
             result = Guaranty(
                 kd_number=request.form['kd_number'],
@@ -232,11 +228,9 @@ def comment_search():
     if request.is_xhr:
         guarantyid = request.form.get('guarantyId', None)
 
-        if guarantyid in not_safe:
+        if not check_input(guarantyid):
             app.logger.info('not safe')
-            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
-            return response
+            return jsonify(messages=constants.MESSAGE_NOT_SAFE)
 
         comments = None
         if guarantyid:
@@ -518,14 +512,12 @@ def api_add_guaranty_v2():
     reg_number = jsons['reg_number'] or None
     secret = jsons['secret'] or None
 
-    if (kd_number in not_safe) or (name in not_safe) or (address in not_safe) or (phone in not_safe)\
-            or (city in not_safe) or (str_buying_date in not_safe) or (store_name in not_safe)\
-            or (store_address in not_safe) or (item_type in not_safe) or (item_model in not_safe)\
-            or (serial_number in not_safe) or (reg_number in not_safe) or (secret in not_safe):
+    if not check_input(kd_number) or not check_input(name) or not check_input(address) or not check_input(phone)\
+            or not check_input(city) or not check_input(str_buying_date) or not check_input(store_name)\
+            or not check_input(store_address) or not check_input(item_type) or not check_input(item_model)\
+            or not check_input(serial_number) or not check_input(reg_number) or not check_input(secret):
         app.logger.info('not safe')
-        response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-        response.headers['X-XSS-Protection'] = '1; mode=block'
-        return response
+        return jsonify(message=cipher.encrypt(constants.MESSAGE_NOT_SAFE))
 
     target = cipher.decrypt(secret)
     secret_decrypt = filter(string.printable.__contains__, target)

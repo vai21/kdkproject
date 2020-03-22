@@ -1,7 +1,7 @@
 from flask import render_template, Blueprint, request, make_response, url_for, redirect, session, g, jsonify, Response
 from sqlalchemy import and_, desc, cast, Date
 from wtforms.validators import Email, ValidationError
-from app import app, db, recaptcha, not_safe
+from app import app, db, recaptcha, check_input
 from app.accounts.models import User, LevelUser, LogAdmin
 from app.common import constants
 import logging
@@ -19,25 +19,21 @@ def index():
     if request.method == 'POST':
         if not recaptcha.verify():
             response = make_response(render_template('login.html', messages=constants.MESSAGE_CAPTCHA_NOT_VALID))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
             return response
 
         username = request.form.get('username', None)
         password = request.form.get('password', None)
 
-        if username in not_safe:
+        if not check_input(username):
             app.logger.info('not safe')
             response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
             return response
 
         if not username:
             response = make_response(render_template('login.html', messages=constants.MESSAGE_USERNAME_MUST_BE_FILLED))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
             return response
         elif not password:
             response = make_response(render_template('login.html', messages=constants.MESSAGE_PASSWORD_MUST_BE_FILLED))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
             return response
 
         user = User.query.filter_by(username=username.lower()).first()
@@ -49,12 +45,10 @@ def index():
             return redirect(url_for('guaranty.guaranty_search'))
         else:
             response = make_response(render_template('login.html', messages=constants.MESSAGE_USERNAME_OR_PASS_NOT_VALID))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
             return response
 
     elif request.method == 'GET':
         response = make_response(render_template('login.html'))
-        response.headers['X-XSS-Protection'] = '1; mode=block'
         return response
 
 
@@ -104,10 +98,9 @@ def check_username():
         accountid = g.user.id
         # accountid = request.form.get('accountid', None)
 
-        if username in not_safe:
+        if not check_input(username):
             app.logger.info('not safe')
             response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
             return response
 
         try:
@@ -193,13 +186,9 @@ def accounts(page):
         address = request.form.get('address', None)
         action = request.form.get('typeAction', None)
 
-        if (username in not_safe) or (accountid in not_safe) or (email in not_safe) or (password in not_safe)\
-                or (password2 in not_safe) or (leveluserid in not_safe) or (address in not_safe) \
-                or (action in not_safe):
+        if not check_input(username) or not check_input(email) or not check_input(address):
             app.logger.info('not safe')
-            response = make_response(render_template('login.html', messages=constants.MESSAGE_NOT_SAFE))
-            response.headers['X-XSS-Protection'] = '1; mode=block'
-            return response
+            return redirect(url_for('.accounts', messages=constants.MESSAGE_NOT_SAFE))
 
         if action == "DELETE":
             if not accountid:
@@ -331,7 +320,6 @@ def accounts(page):
 
     response = make_response(render_template('accounts/accounts.html', users=users, level_users=level_users, pagination=pagination,
                            super_user=super_user))
-    response.headers['X-XSS-Protection'] = '1; mode=block'
     return response
 
 
@@ -380,5 +368,4 @@ def log_view(page):
 
     response = make_response(render_template('accounts/log_view.html', log_admin=log_admin, pagination=pagination,
                            super_user=super_user))
-    response.headers['X-XSS-Protection'] = '1; mode=block'
     return response

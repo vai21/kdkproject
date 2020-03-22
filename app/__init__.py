@@ -15,7 +15,14 @@ db = SQLAlchemy(app)
 csrf = CsrfProtect(app)
 recaptcha = ReCaptcha(app=app)
 
-not_safe = "';\<>{}[]"
+not_safe_words = [';', "'", '"', '<', '>', '(', ')', ',', 'script', 'svg', 'alert',
+            'confirm', 'prompt', 'onload', 'onmouseover', 'onfocus', 'onerror']
+
+def check_input(input):
+    for not_safe_word in not_safe_words:
+        if input.find(not_safe_word) != -1:
+            return False
+    return True
 
 @app.before_request
 def before_request():
@@ -26,6 +33,7 @@ def before_request():
 @app.after_request
 def apply_caching(response):
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers['X-XSS-Protection'] = '1; mode=block'
     return response
 
 ########################
