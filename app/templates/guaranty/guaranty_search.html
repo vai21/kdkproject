@@ -371,6 +371,43 @@
                 var address = $("#address").val();
                 var city = $("#city").val();
 
+                let alertTxt = 'Search Error\n Please fulfill one of these:';
+                let validateErr = false;
+                let fulfill = 0;
+                if (phoneNumber.length < 10) {
+                    alertTxt+= '\n\u2022Phone number length minimal is 10!';
+                    validateErr = true;
+                } else {
+                    fulfill += 1;
+                }
+                if (guarantyNumber.length < 4) {
+                    alertTxt+= '\n\u2022Guaranty number length minimal is 4!';
+                    validateErr = true;
+                } else {
+                    fulfill += 1;
+                }
+                if (serialNumber.length < 10) {
+                    alertTxt+= '\n\u2022Serial number length minimal is 10!';
+                    validateErr = true;
+                } else {
+                    fulfill += 1;
+                }
+                if (address.length < 4) {
+                    alertTxt+= '\n\u2022Address length minimal is 4!';
+                    validateErr = true;
+                } else {
+                    fulfill += 1;
+                }
+                if (city.length < 4) {
+                    alertTxt+= '\n\u2022City number length minimal is 4!';
+                    validateErr = true;
+                } else {
+                    fulfill += 1;
+                }
+                if (validateErr && fulfill == 0) {
+                    return alert(alertTxt);
+                }
+
                 var request = $.ajax({
                     url: '{{ url_for('guaranty.guaranty_search') }}',
                     type: "POST",
