@@ -42,11 +42,5 @@ texttable==0.8.3
 wsgiref==0.1.2
 xlrd==0.9.3
 xlwt-future==0.8.0
-<<<<<<< HEAD
-=======
 pyjwt
-<<<<<<< HEAD
->>>>>>> 2ccf4b6ff0b0c661f234ac131e2405ba19588785
-=======
 python-dotenv
->>>>>>> 08cf7b39d48392adbd38c9745b951bf49e28406c
