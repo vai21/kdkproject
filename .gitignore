@@ -49,3 +49,5 @@ app/static/assets/*
 .env
 
 wsgi.py
+
+credentials.py

@@ -159,8 +159,8 @@ def index():
                 id = request.args.get('id')
                 result = SubCategory.query.filter_by(id=id).first()
                 filename = result.image
-                if os.path.exists('app' + str(filename)):
-                    os.remove('app' + str(filename))
+                if os.path.exists(os.path.join(constants.sub_category_path_insert, filename)):
+                    os.remove(os.path.join(constants.sub_category_path_insert, filename))
 
                 SubCategory.query.filter_by(id=id).delete()
                 db.session.commit()
@@ -187,13 +187,6 @@ def index():
                 image = result.image
                 dimension = result.dimension
                 graph = result.graph
-
-                if os.path.exists('app' + str(image)):
-                    os.remove('app' + str(image))
-                if os.path.exists('app' + str(dimension)):
-                    os.remove('app' + str(dimension))
-                if os.path.exists('app' + str(graph)):
-                    os.remove('app' + str(graph))
 
                 Model.query.filter_by(id=id).delete()
                 db.session.commit()
@@ -919,6 +912,7 @@ def index():
                 file = request.files['image']
                 if file.filename == '':
                     print('No selected file')
+                filename = ''
                 if file and allowed_file(file.filename):
                     filename = ''.join(random.choice(string.ascii_lowercase + string.digits)
                                        for _ in range(6)) + '.' + get_file_extension(file.filename)
@@ -929,6 +923,7 @@ def index():
                 file_dimensi = request.files['dimension']
                 if file_dimensi.filename == '':
                     print('No selected file')
+                filename_dimensi = ''
                 if file_dimensi and allowed_file(file_dimensi.filename):
                     filename_dimensi = ''.join(random.choice(string.ascii_lowercase + string.digits)
                                                  for _ in range(6)) + '.' + get_file_extension(file_dimensi.filename)
@@ -940,6 +935,7 @@ def index():
                 file_specification = request.files['specification']
                 if file_specification.filename == '':
                     print('No selected file')
+                filename_specification = ''
                 if file_specification and allowed_file(file_specification.filename):
                     filename_specification = ''.join(random.choice(string.ascii_lowercase + string.digits)
                                                  for _ in range(6)) + '.' + get_file_extension(file_specification.filename)
@@ -951,6 +947,7 @@ def index():
                 file_graph = request.files['graph']
                 if file_graph.filename == '':
                     print('No selected file')
+                filename_graph = ''
                 if file_graph and allowed_file(file_graph.filename):
                     filename_graph = ''.join(random.choice(string.ascii_lowercase + string.digits)
                                                      for _ in range(6)) + '.' + get_file_extension(
