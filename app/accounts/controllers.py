@@ -1,7 +1,7 @@
 from flask import render_template, Blueprint, request, make_response, url_for, redirect, session, g, jsonify, Response
 from sqlalchemy import and_, desc, cast, Date
 from wtforms.validators import Email, ValidationError
-from app import app, db, recaptcha, check_input
+from app import app, db, recaptcha, check_input, csrf
 from app.accounts.models import User, LevelUser, LogAdmin
 from app.common import constants
 import logging
@@ -169,6 +169,7 @@ def check_password():
 @mod.route('/<int:page>', methods=['GET', 'POST'])
 @requires_login
 @nocache
+@csrf.exempt
 def accounts(page):
     user = g.user
     super_user = user.level_user_id == 1
@@ -185,10 +186,6 @@ def accounts(page):
         leveluserid = request.form.get('leveluser', None)
         address = request.form.get('address', None)
         action = request.form.get('typeAction', None)
-
-        if not check_input(username) or not check_input(email) or not check_input(address):
-            app.logger.info('not safe')
-            return redirect(url_for('.accounts', messages=constants.MESSAGE_NOT_SAFE))
 
         if action == "DELETE":
             if not accountid:
