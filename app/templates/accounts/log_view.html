@@ -101,7 +101,7 @@
                     <tr>
                         <input type="hidden" class="guarantyId" value="{{ log.id }}" />
 {#                        <td><input type="checkbox" /></td>#}
-                        <td class="address">{% if log.created_at %}{{ log.created_at.strftime('%H:%M %p %A, %d %b %Y') }}{% endif %}</td>
+                        <td class="address">{% if log.created_at %}{{ (log.created_at + timedelta(hours=7)).strftime('%H:%M %p %A, %d %b %Y') }}{% endif %}</td>
                         <td class="kd_number">{% if log.username %}{{ log.username }}{% endif %}</td>
                         <td class="name">{% if log.description %}{{ log.description }}{% endif %}</td>
                     </tr>

@@ -1,5 +1,6 @@
 from flask import render_template, Blueprint, request, make_response, url_for, redirect, session, g, jsonify, Response
 from sqlalchemy import and_, desc, cast, Date
+from datetime import timedelta
 from wtforms.validators import Email, ValidationError
 from app import app, db, recaptcha, check_input, csrf
 from app.accounts.models import User, LevelUser, LogAdmin
@@ -364,5 +365,5 @@ def log_view(page):
             log_admin = pagination.items
 
     response = make_response(render_template('accounts/log_view.html', log_admin=log_admin, pagination=pagination,
-                           super_user=super_user))
+                           super_user=super_user, timedelta=timedelta))
     return response
