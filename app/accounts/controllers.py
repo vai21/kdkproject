@@ -96,8 +96,8 @@ def not_allowed(*args, **kwargs):
 def check_username():
     if request.method == 'POST' and request.is_xhr:
         username = request.form.get('username', None)
-        accountid = g.user.id
-        # accountid = request.form.get('accountid', None)
+        # accountid = g.user.id
+        accountid = request.form.get('accountid', g.user.id)
 
         if not check_input(username):
             app.logger.info('not safe')
@@ -187,6 +187,11 @@ def accounts(page):
         leveluserid = request.form.get('leveluser', None)
         address = request.form.get('address', None)
         action = request.form.get('typeAction', None)
+        print(accountid)
+        print(username)
+        print(email)
+        print(address)
+        print(leveluserid)
 
         if action == "DELETE":
             if not accountid:
