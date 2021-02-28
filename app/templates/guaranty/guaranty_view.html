@@ -84,7 +84,7 @@
                                     <div class="col-sm-10">
                                         <select name="model" class="form-control">
                                             {% for model in models %}
-                                            <option value="{{ model.id }}">{{ model.name }}</option>
+                                            <option value="{{ model.id }}">{{ model.model }}</option>
                                             {% endfor %}
                                         </select>
                                     </div>
@@ -118,11 +118,7 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Customer City:</label>
                                     <div class="col-sm-10">
-                                        <select name="city" class="form-control">
-                                            {% for city in cities %}
-                                            <option value="{{ city.name }}">{{ city.name }}</option>
-                                            {% endfor %}
-                                        </select>
+                                        <input type="text" name="city" class="form-control" placeholder="City Name" />
                                     </div>
                                 </div>
                             </div>

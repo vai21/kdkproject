@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from app import app, db, csrf, check_input
 from app.accounts.models import User
 from app.catalog.models import Model, SubCategory
+from app.model_made.models import ModelMade
 from app.common import constants
 from app.common.decorators import requires_login, nocache
 from app.dealer.models import Dealer
@@ -183,7 +184,8 @@ def guaranty_view(page):
             return redirect(url_for('guaranty.guaranty_view', super_user=super_user, message='Can not process'))
 
     dealers = Dealer.query.order_by(Dealer.id).all()
-    models = Model.query.order_by(Model.id).all()
+    # models = Model.query.order_by(Model.id).all()
+    models_made = ModelMade.query.order_by(ModelMade.id).all()
     cities = City.query.order_by(City.id).all()
 
     str_from_date = request.args.get('fromDate', None)
@@ -219,7 +221,7 @@ def guaranty_view(page):
             guaranties = pagination.items
 
     return render_template('guaranty/guaranty_view.html', guaranties=guaranties, pagination=pagination,
-                           super_user=super_user, dealers=dealers, models=models, cities=cities)
+                           super_user=super_user, dealers=dealers, models=models_made, cities=cities)
 
 
 @mod.route('/comment', methods=['POST'])
