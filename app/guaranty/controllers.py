@@ -185,7 +185,7 @@ def guaranty_view(page):
 
     dealers = Dealer.query.order_by(Dealer.id).all()
     # models = Model.query.order_by(Model.id).all()
-    models_made = ModelMade.query.order_by(ModelMade.id).all()
+    models_made = ModelMade.query.order_by(ModelMade.model).all()
     cities = City.query.order_by(City.id).all()
 
     str_from_date = request.args.get('fromDate', None)
