@@ -153,23 +153,17 @@ def guaranty_view(page):
 
     if request.method == 'POST':
         try:
-            dealer_id = request.form['dealer']
             model_id = request.form['model']
-            rs_dealer = Dealer.query.filter_by(id=dealer_id).first()
             rs_model = Model.query.filter_by(id=model_id).first()
             rs_sub_category = SubCategory.query.filter_by(id=rs_model.subcategory).first()
-
-            if not check_input(dealer_id) or not check_input(model_id):
-                app.logger.info('not safe')
-                return redirect(url_for('.guaranty.guaranty_view', messages=constants.MESSAGE_NOT_SAFE))
 
             result = Guaranty(
                 kd_number=request.form['kd_number'],
                 name=request.form['name'],
                 address=request.form['address'],
                 phone=request.form['phone'],
-                store_name=rs_dealer.name,
-                store_address=rs_dealer.address,
+                store_name=request.form['store_name'],
+                store_address=request.form['store_address'],
                 item_type=rs_sub_category.name,
                 item_model=rs_model.name,
                 serial_number=request.form['serial_number'],
@@ -180,7 +174,8 @@ def guaranty_view(page):
             db.session.add(result)
             db.session.commit()
             return redirect(url_for('guaranty.guaranty_view', super_user=super_user))
-        except:
+        except Exception as e:
+            logger.exception(e)
             return redirect(url_for('guaranty.guaranty_view', super_user=super_user, message='Can not process'))
 
     dealers = Dealer.query.order_by(Dealer.id).all()

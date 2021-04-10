@@ -60,6 +60,14 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
+                                    <label class="col-sm-2 control-label">Customer City:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="city" class="form-control" placeholder="City Name" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
                                     <label class="col-sm-2 control-label">Customer Phone:</label>
                                     <div class="col-sm-10">
                                         <input type="text" name="phone" class="form-control" placeholder="Customer Phone" />
@@ -68,13 +76,25 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">Store:</label>
+                                    <label class="col-sm-2 control-label">Store Name:</label>
                                     <div class="col-sm-10">
-                                        <select name="dealer" class="form-control">
-                                            {% for dealer in dealers %}
-                                            <option value="{{ dealer.id }}">{{ dealer.name }} - {{ dealer.address }}</option>
-                                            {% endfor %}
-                                        </select>
+                                        <input type="text" name="store_name" class="form-control" placeholder="Store Name" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Buying Date:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="buying_date" class="form-control" placeholder="DD-MM-YYY" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">Store Address:</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" name="store_address" class="form-control" placeholder="Store Address" />
                                     </div>
                                 </div>
                             </div>
@@ -103,22 +123,6 @@
                                     <label class="col-sm-2 control-label">Registration Number:</label>
                                     <div class="col-sm-10">
                                         <input type="text" name="reg_number" class="form-control" placeholder="Registration Number" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label class="col-sm-2 control-label">Buying Date:</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" name="buying_date" class="form-control" placeholder="DD-MM-YYY" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label class="col-sm-2 control-label">Customer City:</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" name="city" class="form-control" placeholder="City Name" />
                                     </div>
                                 </div>
                             </div>
