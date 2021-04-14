@@ -134,7 +134,7 @@ def add_comment():
             PixUtil.generate_log(user.username, guaranty.kd_number, constants.DESCRIPTION_LOG_COMMENT)
             return redirect(url_for('guaranty.guaranty_search'))
         except Exception as e:
-            logger.exception(e)
+            app.logger.exception(e)
             db.session.rollback()
 
     return redirect(url_for('.guaranty_search'))
@@ -153,9 +153,13 @@ def guaranty_view(page):
 
     if request.method == 'POST':
         try:
-            model_id = request.form['model']
-            rs_model = Model.query.filter_by(id=model_id).first()
-            rs_sub_category = SubCategory.query.filter_by(id=rs_model.subcategory).first()
+            model_name = request.form['model']
+            rs_model = Model.query.filter_by(name=model_name).first()
+            if rs_model:
+                rs_sub_category = SubCategory.query.filter_by(id=rs_model.subcategory).first()
+                subcategory_name = rs_sub_category.name
+            else:
+                subcategory_name = '-'
 
             result = Guaranty(
                 kd_number=request.form['kd_number'],
@@ -164,8 +168,8 @@ def guaranty_view(page):
                 phone=request.form['phone'],
                 store_name=request.form['store_name'],
                 store_address=request.form['store_address'],
-                item_type=rs_sub_category.name,
-                item_model=rs_model.name,
+                item_type=subcategory_name,
+                item_model=model_name,
                 serial_number=request.form['serial_number'],
                 reg_number=request.form['reg_number'],
                 buying_date=request.form['buying_date'],
@@ -175,7 +179,7 @@ def guaranty_view(page):
             db.session.commit()
             return redirect(url_for('guaranty.guaranty_view', super_user=super_user))
         except Exception as e:
-            logger.exception(e)
+            app.logger.exception(e)
             return redirect(url_for('guaranty.guaranty_view', super_user=super_user, message='Can not process'))
 
     dealers = Dealer.query.order_by(Dealer.id).all()
