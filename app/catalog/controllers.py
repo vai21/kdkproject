@@ -722,7 +722,7 @@ def index():
                         result.graph = constants.model_graph_path_view + graph_filename
                         db.session.add(result)
                         db.session.commit()
-                elif file.filename != '' and specification.filename != '':
+                elif dimension.filename != '' and specification.filename != '':
                     if file and allowed_file(file.filename):
                         filename = ''.join(random.choice(string.ascii_lowercase + string.digits)
                                            for _ in range(6)) + '.' + get_file_extension(file.filename)
