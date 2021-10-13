@@ -62,8 +62,10 @@ class Guaranty(Base):
     @property
     def locale_buying_date(self):
         if self.buying_date:
-            return self.buying_date.strftime("%d/%m/%Y")
-
+            try:
+                return self.buying_date.strftime("%d/%m/%Y")
+            except:
+                return self.buying_date
         return ""
 
     @property
