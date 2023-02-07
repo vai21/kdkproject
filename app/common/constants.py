@@ -19,7 +19,7 @@ MESSAGE_SERVER_PROBLEM = "There is problem on server, please contact our adminis
 MESSAGE_SERVICE_ACCESS_NOT_ALLOWED = "You're not allowed to access this service."
 MESSAGE_USERNAME_OR_PASS_NOT_VALID = "Your username or password not valid."
 MESSAGE_USERNAME_MUST_BE_FILLED = "Username must be filled"
-MESSAGE_USERNAME_LESS_THAN = "Username Must Be At Least 8 Characters"
+MESSAGE_USERNAME_LESS_THAN = "Username Must Be At Least 5 Characters"
 MESSAGE_USERNAME_GREATER_THAN = "Username cannot more than 100 characters"
 MESSAGE_USERNAME_ALREADY_EXISTS = "Your username already register"
 MESSAGE_EMAIL_MUST_BE_FILLED = "Email must be filled"
@@ -86,7 +86,7 @@ DESCRIPTION_LOG_WARRANTY_EXPORT = "Export to Excel"
 """
 
 MODEL_USERNAME_MAX_LENGTH = 100
-MODEL_USERNAME_MIN_LENGTH = 6
+MODEL_USERNAME_MIN_LENGTH = 5
 MODEL_PASSWORD_MAX_LENGTH = 25
 MODEL_PASSWORD_MIN_LENGTH = 8
 MODEL_EMAIL_MAX_LENGTH = 100
